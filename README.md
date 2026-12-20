@@ -1,65 +1,311 @@
+<div align="center">
+
 # Poster Design Intelligence System (PDIS v2.0)
 
-A structured prompt specification (`poster.md.txt`) that turns plain event details into a clean, print-ready poster design brief and image prompt—without generic AI clutter or made-up text.
+**Turn plain event prompts—or messy existing images—into art-directed posters without generic AI slop or fabricated text.**
+
+*A declarative, model-agnostic specification for fresh poster generation, weighted existing-image redesign, and low-latency category routing.*
+
+<p>
+  <a href="poster.md.txt"><img src="https://img.shields.io/badge/Spec-PDIS%20v2.0-181818?style=for-the-badge" alt="PDIS v2.0 Spec"></a>
+  <a href="#architecture"><img src="https://img.shields.io/badge/Pipeline-Stages%201%E2%80%9310-D9381E?style=for-the-badge" alt="Stages 1 to 10"></a>
+  <a href="#category-packs-5-live--45-planned"><img src="https://img.shields.io/badge/Categories-5%20Live%20%2F%2050%20Registry-103460?style=for-the-badge" alt="5 Live of 50 Categories"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Works%20With-ChatGPT%20%C2%B7%20Claude%20%C2%B7%20Gemini-162A21?style=for-the-badge" alt="Model Agnostic"></a>
+  <a href="#contributing"><img src="https://img.shields.io/badge/PRs-Welcome-2F855A?style=for-the-badge" alt="PRs Welcome"></a>
+</p>
+
+<p>
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#why-pdis-v20">Comparison</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#existing-image-mode-stage-9">Existing-Image Engine</a> •
+  <a href="#category-packs-5-live--45-planned">Category Packs</a> •
+  <a href="#guardrails--integrity">Guardrails</a> •
+  <a href="#faq">FAQ</a>
+</p>
+
+</div>
 
 ---
 
-## Why This Exists (The Problem)
+<p align="center">
+  <img src="images/problem-vs-solution.jpg" alt="Comparison between unstructured AI poster generation and structured PDIS v2.0 art direction" width="100%">
+</p>
 
-If you ask an AI image tool to *"make a poster for my open mic night"*, you usually run into the same problems:
+## Why PDIS v2.0?
 
-- **Generic visuals:** Overused glowing gradients, stock-style icons, and every poster looking the same.
-- **Made-up or broken details:** Fake `"FREE ENTRY"` badges, random QR codes, misspelled titles, or invented addresses.
-- **Hard-to-read layouts:** Busy backgrounds behind low-contrast text with no clear visual order.
+Ask an AI model to *"make a poster for my open mic night"* and it usually defaults to the same failure modes: glowing neon gradients, fake `"FREE ENTRY"` stickers, invented QR codes, broken spelling, and unreadable contrast.
 
-![Comparison between unstructured AI posters and structured PDIS v2.0 posters](images/problem-vs-solution.jpg)
+**PDIS v2.0 fixes this at the prompt-architecture level.** Drop [`poster.md.txt`](poster.md.txt) into any AI model and it acts like an Executive Art Director before generating a single pixel—locking every verified string, choosing one coherent physical medium, checking contrast, and handling **both** new posters and existing-image updates through a fast, modular routing system.
 
-**PDIS v2.0 fixes this** by making the AI act like an art director first. Before drawing anything, it locks your exact event words, picks one coherent print/photo/type style, checks color contrast, and writes out a short Art Direction Brief.
-
----
-
-## Simple Workflow
-
-![Four-step PDIS v2.0 workflow diagram](images/workflow-overview.jpg)
-
-1. **Analyze & Audit:** Reads your event type, audience, mood, and word count. Locks your exact strings (title, date, time, venue, organizer) and skips any detail you did not provide instead of guessing.
-2. **Pick Style & Medium:** Pairs a design school (such as Swiss Grid, Indie Zine, Bauhaus, Letterpress, or Blueprint) with one consistent medium (Print/Graphic, Editorial Photo, or Pure Typography) and an abstract visual metaphor.
-3. **Lock Grid & Color:** Chooses a balanced layout, font pairing, and one of 12 contrast-checked color palettes so text stays readable.
-4. **Brief First, Then Art:** Outputs the **Art Direction Brief** first so you can review the choices and exact text before generating the poster image.
+| Capability | Unstructured AI Prompt | PDIS v2.0 |
+| :--- | :--- | :--- |
+| **Visual style** | Random neon gradients, stock clichés, repetitive layouts | 10 visual schools × 3 typed rendering pipelines, rotated via entropy `SEED` |
+| **Text & factual accuracy** | Hallucinates prices, addresses, QR codes, `"TBD"`, or fake badges | **Verbatim Factual Lock** — preserves exact strings and omits unprovided fields |
+| **Typography & contrast** | Low-contrast text over noisy backgrounds | 6 type systems + 12 contrast-locked perceptual pigment palettes |
+| **Existing-image updates** | Overwrites faces, logos, text, or applies a fresh template blindly | **Stage 9 two-pass weighting** derives context from dominant elements & locks a one-image format |
+| **Cross-platform handoff** | Breaks when moved between tools or models | Plain-language Part D prompt strips internal codes & hex values for any AI platform |
+| **Category specialization** | Either generic one-size-fits-all or bloated mega-prompts | **Stage 10 lazy router** scans 50 broad categories and reads **0 or 1** compact pack (`3.6–4.1 KB`) |
+| **Model & platform lock-in** | Often tied to one proprietary app or plugin | Pure Markdown — works in ChatGPT, Claude, Gemini, APIs, and local LLMs |
 
 ---
 
-## How to Use It
+## Quick Start
 
-1. Open [`poster.md.txt`](poster.md.txt) and copy its contents into your AI assistant's system prompt or chat instructions.
-2. **Fresh poster:** Send your event details in plain English (for example: title, date, time, venue, and organizer). Review the **Art Direction Brief** first, then generate your poster.
-3. **Updating an existing image (Stage 9):** Attach or reference your existing image along with what you want changed or improved. The spec automatically switches to **Existing-Image Update Mode**—it ranks the image's visible elements using a two-pass weighting algorithm, derives the context from the highest-weight elements (without hardcoding it), maps back into PDIS Stages 1–8 to spot gaps or missed elements, locks a format **only for that image**, and outputs a plain-language handoff prompt ready to paste into ChatGPT or any other AI platform.
+Zero installs, zero dependencies, zero API keys required to get started.
 
-> **Tip:** If you leave out key details like the event type, venue, or date in a fresh poster request, the system automatically falls back to a clean Swiss typographic layout and asks you for the missing info instead of filling the poster with fake text.
+### Option 1 — Fresh Poster (under 60 seconds)
+
+1. Upload [`poster.md.txt`](poster.md.txt) (or paste its contents into custom/system instructions).
+2. *(Optional, recommended)* Upload the live packs from [`categories/`](categories/) — the router automatically reads **at most one** matching file.
+3. Send your raw event details in plain English:
+
+```text
+Open mic night — Acoustic Fingerstyle
+Title: Quiet Strings
+Date: Oct 24
+Time: 7:30 PM
+Venue: The Corner Cafe
+```
+
+4. PDIS outputs the **Art Direction Brief** first (with exact locked copy and missing-pillar audit), followed by one image-generator-ready prompt and optional production notes.
+
+### Option 2 — Update or Redesign an Existing Image
+
+1. Provide [`poster.md.txt`](poster.md.txt) (+ optional `categories/*.md` packs).
+2. Attach or reference your existing image with your goal:
+
+```text
+Update this existing flyer so the date and venue are readable and remove clutter around the edges,
+but keep the musician's face, guitar, and event title unchanged.
+```
+
+3. PDIS automatically switches to **Stage 9**, ranks visible elements, derives context bottom-up, maps back into Stages 1–8 to find gaps or missed elements, locks a **one-image-only format**, and returns a self-contained prompt you can paste straight into ChatGPT or any other AI image tool—even if that tool has never seen `poster.md.txt`.
+
+### Option 3 — API / Agentic Low-Latency Pipelines
+
+Pre-run **Algorithm A** (`RouteFreshCategory`) locally against the 50-row table in Stage 10, then inject **only** `poster.md.txt` + the single matched `categories/<name>.md` file into your model call. In Existing-Image Mode, feed Stage 9's `E_top` list into **Algorithm B** (`RouteImageCategory`) before running Pass 2.
 
 ---
 
-## Smart Category Packs (5 Live of 50 Planned — Stage 10)
+## Architecture
 
-Instead of making the AI read 50 files every time, [`poster.md.txt`](poster.md.txt) stores a compact index of all **50 famous category filenames** and uses **two fast routing algorithms** that load **at most 1 matching file**:
+PDIS v2.0 separates **fresh design**, **existing-image adaptation**, and **category specialization** into one low-latency routing graph:
 
-- **Algorithm A (Fresh Text Prompt):** Matches keywords/phrases from your prompt against the 50-row index, silently shortlists at most 3, and lazily loads only the single winning `.md` pack (or falls back instantly to base PDIS with 0 file reads).
-- **Algorithm B (Existing Image):** Reuses Stage 9's highest-weight visual elements (`E_top`), legible image text, and your edit request to route through the same 50-row index—no second image scan needed.
+```mermaid
+flowchart TD
+    A["User Input"] --> B{"Existing Image Supplied?"}
+    B -- "No (Fresh Design Mode)" --> C["Stage 10 · Algorithm A (max 3 silent shortlist)"]
+    C --> D["Lazy Load 0 or 1 matching category pack"]
+    D --> E["Stages 1–5 · Semantic, School, Grid, Diversity & Factual Audit"]
+    E --> F["Stage 6 · Art Direction Brief + Prompt + Production Notes"]
 
-**Live packs currently built (broad single-word categories in `categories/`; deep personalization lives inside `poster.md.txt` and each pack's Sub-Genre Personalization Matrix):**
-- [`categories/sports.md`](categories/sports.md) (`C01`) — Matches, leagues, marathons, tournaments, athletics, combat & club sports
-- [`categories/movie.md`](categories/movie.md) (`C02`) — Films, cinema, premieres, screenings, documentaries, shorts, festivals
-- [`categories/education.md`](categories/education.md) (`C03`) — Schools, universities, lectures, courses, workshops, bootcamps, seminars
-- [`categories/music.md`](categories/music.md) (`C04`) — Concerts, gigs, recitals, DJ sets, open mics, albums, singles, festivals
-- [`categories/food.md`](categories/food.md) (`C05`) — Restaurants, cafes, coffee, bakeries, menus, street food, recipes, pop-ups
+    B -- "Yes (Existing-Image Mode)" --> G["Stage 9 · Pass 0–1 Element Inventory & W_base"]
+    G --> H["Adaptive Seed E_top → Derived Context & Confidence"]
+    H --> I["Stage 10 · Algorithm B (reuses E_top)"]
+    I --> J["Lazy Load 0 or 1 matching category pack"]
+    J --> K["Stage 9 · Pass 2 Priority P & Revert-Back Gap Audit"]
+    K --> L["Single-Image Format Lock + Plain-Language Handoff Prompt"]
+```
 
-The other 45 categories (`C06`–`C50`) are pre-registered as `PLANNED` so you can add them one file at a time later and flip their status to `LIVE`.
+<p align="center">
+  <img src="images/workflow-overview.jpg" alt="Four-step PDIS v2.0 fresh poster workflow: Analyze and Audit, Pick Style and Medium, Lock Grid and Color, Brief First Then Art" width="100%">
+</p>
+
+### Stage-by-Stage Map (`poster.md.txt`)
+
+| Section | Role |
+| :--- | :--- |
+| **Section 0** | Role, architectural boundaries, verbatim/coherence mandates, and automatic mode routing |
+| **Stages 1–5** | Semantic & entropy analysis (`POL`, `SEED`), Visual Schools × Pipelines, Grid/Type/Color/Contrast Lock, Diversity governance, Factual & missing-pillar audit |
+| **Stage 6** | Mandatory output format for **Fresh Design Mode** (Brief → Generation Prompt → Optional Production Notes) |
+| **Stages 7–8** | Intent reading, concrete visual direction, typography & image-model limits, final quality self-check |
+| **Stage 9** | **Existing-Image Adaptive Context, Two-Pass Weighting & Single-Image Format Lock** |
+| **Stage 10** | **Fast 50-Category Registry & Dual Lazy-Loading Routing Algorithms** (A: Fresh Text, B: Existing Image) |
 
 ---
 
-## Files in This Repo
+## Existing-Image Mode (Stage 9)
 
-- [`poster.md.txt`](poster.md.txt) — Full PDIS v2.0 prompt specification (Stages 1–10: fresh design, Stage 9 existing-image adaptive weighting & format lock, and Stage 10 fast 50-category lazy router).
-- [`categories/`](categories/) — Lightweight category delta packs (`5` live now, `45` planned in the Stage 10 registry).
-- [`images/problem-vs-solution.jpg`](images/problem-vs-solution.jpg) — Visual comparison showing the problems PDIS solves.
-- [`images/workflow-overview.jpg`](images/workflow-overview.jpg) — Overview of the 4-step workflow.
+Rather than hardcoding what an image "should" be or slapping a fresh poster template over it, Stage 9 uses a **two-pass non-circular weighting algorithm** to discover context from the image itself:
+
+1. **Pass 0 — Observable Inventory:** Lists distinct visible objects, people, legible text blocks, layout zones, and image conditions using appearance and relative position (never inventing pixel coordinates or obscured copy).
+2. **Pass 1 — Context-Free Base Weight (`W_base`):**
+   ```text
+   W_base = 0.20*Area + 0.20*Contrast + 0.20*Focal + 0.15*Detail + 0.25*AnchorSignal
+   ```
+   Normalized to `w_base%`. High-weight elements (`cum >= 65%`, minimum 2 when `n >= 2`, plus any `AnchorSignal >= 4` or `W_base >= 3.5` so small logos/dates survive) form **`E_top`**.
+3. **Bottom-Up Context & Confidence:** Infers purpose, subject, tone, and medium strictly from `E_top` and their spatial relationships (`High` / `Medium` / `Low` confidence).
+4. **Stage 10 Algorithm B:** Reuses `E_top`, legible text (`×1.5`), and user request (`×1.0`, or `×2.0` if repurposing) to pick at most **1** matching category pack—with zero second image scan.
+5. **Pass 2 — Context-Informed Final Priority (`P`):**
+   ```text
+   P = 0.25*Visual + 0.25*Semantic + 0.20*Structural + 0.20*UserFactual + 0.10*EditSensitivity
+   ```
+   Normalized to `w_final%`. Hard override rules ensure user-protected items and verified legible text/logos stay in `Anchor / Preserve`.
+6. **Revert-Back Gap Audit & Redesign Mode:** Maps the image back onto Stages 1–8 (`MATCHED` / `HYBRID` / `CUSTOM` / `ABSENT`), sorts missed elements into **Required**, **Structural Gaps**, or **Optional Non-Factual Suggestions**, and selects one strategy:
+   - `MODE-1`: Localized Preserve & Repair
+   - `MODE-2`: Element Insertion / Expansion
+   - `MODE-3`: Hierarchy, Contrast & Copy Redesign
+   - `MODE-4`: Anchor-Preserving Structural Redesign
+7. **Single-Image Format Lock + Cross-Platform Handoff:** Emits **Parts A–D** in order. Part D strips **every** internal ID (`VS-*`, `COMP-*`, `CHR-*`, `MODE-*`, `C01`–`C50`, `E_top`, `w_final`) and raw `#HEX` code so ChatGPT, Claude, Gemini, or any editor receives pure, self-contained visual instructions scoped strictly to that one image.
+
+> **Honest Boundary:** Stage 9's weighting formula is an in-context reasoning heuristic over visible evidence—not a computer-vision pixel detector or automated segmentation tool—unless an external CV tool actually provides measurements.
+
+---
+
+## Category Packs (`5 Live` / `45 Planned`)
+
+Category filenames are **intentionally broad and single-word** (`sports.md`, `movie.md`, `education.md`) so the top-level registry stays clean, durable, and low-token. Deep personalization lives inside [`poster.md.txt`](poster.md.txt) and each pack's **Sub-Genre Personalization Matrix**.
+
+### Low-Latency Routing Rules
+
+- **Never reads all 50 files:** Scans only the compact `C01`–`C50` index table in `poster.md.txt`.
+- **Silent shortlist (`<= 3`):** Evaluates at most 3 candidates internally; outputs only a **1-line `Category Route:` badge**.
+- **Lazy top-1 load (`0` or `1` read):** Opens a `.md` pack only when marked `LIVE` **and** accessible in the session; falls back instantaneously to base PDIS on `PLANNED`, unattached, or weak matches (`score < 2.0` fresh / `< 2.5` existing image).
+- **Tiny delta payloads:** Each live pack is `3.6–4.1 KB` with zero duplicated base rules.
+
+### Live Packs (`categories/`)
+
+| ID | Pack | Size | Sub-Genres Personalized Inside |
+| :--- | :--- | :---: | :--- |
+| `C01` | [`categories/sports.md`](categories/sports.md) | `3.6 KB` | Team matches & leagues, marathons/endurance, combat/individual, campus/club sports |
+| `C02` | [`categories/movie.md`](categories/movie.md) | `3.9 KB` | Blockbuster/theatrical, indie/art-house/festival, documentary/archival, community screenings |
+| `C03` | [`categories/education.md`](categories/education.md) | `4.1 KB` | Lectures/symposiums, workshops/bootcamps, school/admissions, online courses & exam prep |
+| `C04` | [`categories/music.md`](categories/music.md) | `3.8 KB` | Acoustic/open mic, jazz/classical/recital, rock/punk/indie, DJ/electronic & album covers |
+| `C05` | [`categories/food.md`](categories/food.md) | `3.9 KB` | Coffee/bakery/artisan, fine dining/menus, street food/pop-ups, recipes & packaged food |
+
+<details>
+<summary><strong>View all 45 planned broad categories (<code>C06</code>–<code>C50</code>)</strong></summary>
+
+`C06` `technology.md` · `C07` `business.md` · `C08` `fashion.md` · `C09` `art.md` · `C10` `gaming.md` · `C11` `health.md` · `C12` `travel.md` · `C13` `science.md` · `C14` `finance.md` · `C15` `marketing.md` · `C16` `comedy.md` · `C17` `dance.md` · `C18` `theatre.md` · `C19` `literature.md` · `C20` `photography.md` · `C21` `design.md` · `C22` `wedding.md` · `C23` `party.md` · `C24` `festival.md` · `C25` `beauty.md` · `C26` `realestate.md` · `C27` `automotive.md` · `C28` `nature.md` · `C29` `charity.md` · `C30` `politics.md` · `C31` `law.md` · `C32` `religion.md` · `C33` `family.md` · `C34` `pets.md` · `C35` `history.md` · `C36` `media.md` · `C37` `drinks.md` · `C38` `agriculture.md` · `C39` `careers.md` · `C40` `fitness.md` · `C41` `crafts.md` · `C42` `social.md` · `C43` `shopping.md` · `C44` `hospitality.md` · `C45` `holiday.md` · `C46` `awards.md` · `C47` `community.md` · `C48` `engineering.md` · `C49` `safety.md` · `C50` `lifestyle.md`
+
+See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **Stage 10**.
+
+</details>
+
+---
+
+## Design System Snapshot
+
+<details>
+<summary><strong>Explore the built-in Visual Schools, Pipelines, Layouts, Type & Color Modes</strong></summary>
+
+- **10 Visual Schools (`VS-01`–`VS-10`):** Swiss International, Indie Zine & DIY, Bauhaus & Constructivist, Literary & Gallery Minimalism, Neo-Brutalist & Kinetic Acid, Mid-Century Modernist, Vernacular Woodblock & Letterpress, Architectural & Material Editorial, Tactile Paper-Sculpture Diorama, Technical Blueprint & Acoustic Schematic.
+- **3 Typed Rendering Pipelines:** `PIPE-A` Tactile Print & Graphic Illustration · `PIPE-B` Editorial Photography & Physical Staging · `PIPE-C` Pure Typographic & Kinetic Grid.
+- **7 Spatial Compositions (`COMP-1`–`COMP-7`):** Asymmetric Thirds, Monumental Typographic Takeover, Diagonal Dynamic Axis, Swiss Modular Banding, Central Totem, Full-Bleed Macro Crop, Asymmetric Split Column.
+- **6 Typography Systems (`TYPE-1`–`TYPE-6`):** Neo-Grotesque + Mono, Editorial Serif + Geometric Sans, Condensed Display + Neutral Sans, Woodtype/Stamped + Grotesque, Single-Family Sans, Stretched Brutalist + Micro Mono.
+- **12 Contrast-Locked Perceptual Palettes (`CHR-01`–`CHR-12`):** Hex references stay strictly in the Brief; image prompts receive perceptual pigment descriptions only.
+- **4 Information Hierarchies (`HIER-1`–`HIER-4`):** Hairline Tabular Rule, Perimeter Margin Anchors, Diagonal Axis Lock, Modular Spec Grid.
+- **Tier C Fallback:** Underspecified requests automatically fall back to clean Swiss typography (`PIPE-C`, `VS-01`, `COMP-1`, `TYPE-1`, `CHR-01`, `HIER-1`) with zero decorative filler and prompt for missing details.
+
+</details>
+
+---
+
+## Guardrails & Integrity
+
+- **Verbatim Factual Lock:** Every user-provided or verified legible string is copied character-for-character. Relative times (`"This Friday"`, `"Tomorrow"`) are never rewritten into invented dates.
+- **Zero Fabrication:** Never invents prices, `"Free Entry"` badges, street addresses, QR codes, URLs, festival laurels, ratings, or sponsors.
+- **Missing-Pillar Audit:** Fresh event posters omit absent essentials among `Headline`, `Date`, `Time`, `Venue`, and `Organizer` instead of printing `"TBD"`, and list gaps in the Brief.
+- **Single-Image Isolation:** Stage 9 never carries one image's derived context, element weights, or Format Lock over to another image.
+- **Typography Safety:** For dense or tiny text that image decoders frequently corrupt, Stage 8 reserves a clean high-contrast area and flags exact copy for post-layout typesetting.
+
+---
+
+## FAQ
+
+<details>
+<summary><strong>Do I have to upload all 50 category files?</strong></summary>
+<p>No. Only 5 broad packs exist today (<code>sports.md</code>, <code>movie.md</code>, <code>education.md</code>, <code>music.md</code>, <code>food.md</code>), and even once all 50 exist, Stage 10 reads <strong>at most one</strong> matching file per request. If a pack is <code>PLANNED</code> or not attached, PDIS falls back instantly with zero extra file reads.</p>
+</details>
+
+<details>
+<summary><strong>Does it work without an image generator attached?</strong></summary>
+<p>Yes. PDIS outputs the structured Brief (or Stage 9 weighted analysis + Format Lock) followed by one clean, copy-paste-ready prompt for any external image generator or editor.</p>
+</details>
+
+<details>
+<summary><strong>Why are category files named <code>sports.md</code> and <code>movie.md</code> instead of narrow niches?</strong></summary>
+<p>Broad single-word filenames keep the 50-category registry small, fast to scan, and non-overlapping. Sub-genre nuances (e.g., <em>campus 5K</em> vs. <em>floodlit league derby</em>) are handled by <code>poster.md.txt</code> plus the Sub-Genre Personalization Matrix inside each pack.</p>
+</details>
+
+<details>
+<summary><strong>Can I paste Stage 9's output into another AI that has never seen <code>poster.md.txt</code>?</strong></summary>
+<p>Yes. Stage 9 Part D translates every internal ID, score, and hex reference into plain, self-contained visual language with an explicit single-image scope rule.</p>
+</details>
+
+<details>
+<summary><strong>Why did PDIS leave out my date, price, or a QR code?</strong></summary>
+<p>By design. Unprovided details are omitted from the artwork and flagged in the Brief rather than guessed. Supply them in your next message to lock them in verbatim.</p>
+</details>
+
+<details>
+<summary><strong>Does Stage 9 run real computer vision or saliency heatmaps?</strong></summary>
+<p>No. Unless an external vision/segmentation tool provides measurements, the two-pass formula is a transparent in-context reasoning rubric over visible evidence.</p>
+</details>
+
+---
+
+## Repository Structure
+
+```text
+Poster-Design-Intelligence-System/
+├── poster.md.txt             # Full PDIS v2.0 specification (Stages 1–10)
+├── categories/               # Broad single-word delta packs (5 live / 45 planned)
+│   ├── sports.md             # C01 — Sports
+│   ├── movie.md              # C02 — Movie
+│   ├── education.md          # C03 — Education
+│   ├── music.md              # C04 — Music
+│   └── food.md               # C05 — Food
+├── images/
+│   ├── problem-vs-solution.jpg
+│   └── workflow-overview.jpg
+├── AGENTS.md                 # Repository workflow rules for coding agents
+└── README.md                 # You are here
+```
+
+---
+
+## Roadmap
+
+- [x] Core PDIS v2.0 specification (`Stages 1–6`: semantic analysis, schools, pipelines, contrast lock, factual audit)
+- [x] Intent & image-model quality passes (`Stages 7–8`)
+- [x] Adaptive existing-image two-pass weighting, revert-back gap audit & single-image format lock (`Stage 9`)
+- [x] Compact 50-category registry + dual low-latency lazy router (`Stage 10`)
+- [x] First 5 broad live category packs (`C01`–`C05`: `sports`, `movie`, `education`, `music`, `food`)
+- [ ] Next wave of broad category packs (`C06` `technology.md`, `C07` `business.md`, `C08` `fashion.md`, `C09` `art.md`, `C10` `gaming.md`)
+- [ ] Remaining planned packs (`C11`–`C50`)
+- [ ] Side-by-side before/after showcase gallery for existing-image redesigns
+- [ ] Optional standalone CLI/script implementing Algorithms A & B for API pipelines
+- [ ] Add an explicit `LICENSE` file
+
+---
+
+## Contributing
+
+Contributions—especially new broad packs from `C06`–`C50`—are welcome!
+
+1. Pick an exact `PLANNED` filename from the Stage 10 table in [`poster.md.txt`](poster.md.txt) (keep it broad and single-word).
+2. Create `categories/<name>.md` following the compact delta format (`<= ~60 lines`, no duplicated base rules):
+   - Trigger Keywords & Anti-Triggers
+   - Sub-Genre Personalization Matrix
+   - Existing-Image Anchor Priors (Stage 9 Pass 2 helper)
+   - Missed-Element Checklist (ask/omit only, never fabricate)
+   - Anti-Cliché & Craft Guardrails
+   - Fast-Path Fresh vs. Existing-Image Micro-Directives
+3. Flip its status from `PLANNED` to `LIVE` in Stage 10 of [`poster.md.txt`](poster.md.txt) and add it to the **Live Packs** table in this `README.md` in the same pull request.
+4. Keep anti-trigger references pointing to valid `C01`–`C50` IDs.
+
+---
+
+## Star History
+
+<a href="https://star-history.com/#shaikwasimjaffer/Poster-Design-Intelligence-System&Date">
+  <img src="https://api.star-history.com/svg?repos=shaikwasimjaffer/Poster-Design-Intelligence-System&type=Date" width="100%" alt="Star History Chart">
+</a>
+
+---
+
+## License
+
+No `LICENSE` file is currently committed to this repository. Until one is added, standard copyright applies by default—feel free to open an issue if you'd like to discuss licensing terms.
