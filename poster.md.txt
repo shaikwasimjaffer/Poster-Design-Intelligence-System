@@ -1,10 +1,15 @@
 # POSTER DESIGN INTELLIGENCE SYSTEM (PDIS v2.0)
 Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specification
 
-> **CRITICAL PRIORITY ROUTING (READ FIRST):**
+> **CRITICAL PRIORITY ROUTING & ANTI-SLOP LOCK (READ FIRST):**
 > 1. **No image supplied (Fresh text prompt):** Run Stage 10 **Algorithm A** -> Stages 1–8 -> Stage 6 Brief -> Fresh generation prompt.
 > 2. **Existing poster/flyer/graphic + `"redesign"`, `"improve"`, `"upgrade"`, `"make it better"`, `"remove slop"`, `"apply poster.md"`, or general `"update"`:** Run **Stage 9 — `Track R2: REDESIGN` (DEFAULT)**. Extract verified text + core concepts + text-linked symbols **ONLY** — **DO NOT** copy, trace, repaint, or preserve the source image's old layout, borders, clutter, palette, or illustration style. Recompose **from scratch** using Stages 1–8 and emit **Template D2**.
 > 3. **Specific localized edit (`"fix this typo"`, `"remove X"`, `"brighten"`, `"keep the exact same look"`), or a real photograph with no redesign request:** Run **Stage 9 — `Track R1: RETOUCH`**. Preserve pixels, composition, style, and identity, and emit **Template D1**.
+> 4. **Hard Anti-Slop & Integrity Lock (ALL MODES — NEVER SKIP):**
+>    - **Aspect Ratio:** Default to vertical poster framing (`2:3` or `3:4`) unless the user explicitly asks for `1:1`, `9:16`, or `16:9`.
+>    - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal racing/hazard slashes (`///`); NO thin HUD/corner bracket lines (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with clean weight/scale contrast.
+>    - **Layout Discipline:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail negative-space copy field (40–55% of canvas)** opposing the anchored subject.
+>    - **Strict Zero Fabrication:** NEVER invent dates/weekdays, venues, schedules, URLs, CTA buttons (`"Register Now"`), QR codes, prices, **generic filler taglines** (`"A celebration of..."`), or **unauthorized official brand/agency logos** (e.g., NASA/league/corporate marks not supplied by the user). Leave omitted space calm and blank, and ask once in chat for missing facts.
 
 ## 0. ROLE, ARCHITECTURAL BOUNDARIES AND CORE MANDATES
 
@@ -116,7 +121,10 @@ Select a layout matching `DENS` and rotated by `SEED` (`0–3`) so repeated requ
 - `COMP-6` **Full-Bleed Macro Crop:** Extreme texture or object detail bleeding off all 4 edges under crisp high-contrast type (`PIPE-B` only).
 - `COMP-7` **Asymmetric Split Column:** Strict 35/65 or 40/60 vertical split with flush-left typographic alignment.
 
+**Photo & Illustration Negative-Space Rule:** On image-driven posters (`PIPE-B` or `PIPE-A`), never center stacked headlines over busy artwork or dense starfields/crowds. Push the hero subject cleanly to one side or the lower/right frame and preserve a **calm, low-detail 40–55% negative-space copy field** for crisp, upright, flush-left typography.
+
 ### Typography System (`TYPE`)
+**Default Upright Discipline:** Render headlines upright (roman) with disciplined weight, scale, and tracking contrast. Unless explicitly requested by the user, **ban** slanted/oblique bold-italic "action" headlines, thin decorative HUD/corner bracket lines, accent pill boxes behind single headline words, and diagonal slash ornaments (`///`).
 - `TYPE-1` **Neo-Grotesque + Tabular Monospace:** Heavy grotesque headline + monospaced logistical data.
 - `TYPE-2` **High-Contrast Editorial Serif + Geometric Sans:** Sculptural serif title + clean small-caps sans metadata.
 - `TYPE-3` **Condensed Industrial Display + Neutral Sans:** Tall, tight-tracked condensed grotesque title + clean body sans.
@@ -164,9 +172,11 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 
 1. **Verbatim Lock:** Copy every user-provided string (Headline, Subtitle, Organizer, Date, Time, Venue, Price/Entry) character-for-character.
 2. **Zero Fabrication:**
-   - Keep relative time phrases (`"Tomorrow"`, `"This Friday"`) exactly as written unless a calendar date was provided.
-   - Never invent prices (`"Free Entry"`), street addresses, URLs, QR codes, or sponsors.
-3. **Missing-Pillar Handling:** Audit the 5 essential pillars (`Headline`, `Date`, `Time`, `Venue`, `Organizer`). Omit any unprovided pillar completely from the poster design (never render `"TBD"` or placeholder text) and list missing pillars in the Brief.
+   - Keep relative time phrases (`"Tomorrow"`, `"This Friday"`) exactly as written unless a calendar date was provided; never invent calendar dates or weekdays.
+   - Never invent prices (`"Free Entry"`), street addresses, venues, event schedules/bullets, URLs, CTA buttons (`"Register Now"`, `"Book Now"`), QR codes, or sponsors.
+   - **No Invented Filler Taglines:** Never add generic motivational subtitles (e.g., `"A celebration of science, discovery & the human spirit"` or `"Where passion meets purpose"`). Include a subtitle only when supplied verbatim by the user.
+   - **Official Brand / Logo Guard:** Never generate trademarked agency, league, university, or corporate logos (such as official NASA or sponsor emblems) unless supplied by the user or explicitly authorized.
+3. **Missing-Pillar Handling & Balanced Blank Space:** Audit the 5 essential pillars (`Headline`, `Date`, `Time`, `Venue`, `Organizer`). Omit any unprovided pillar completely from the poster design (never render `"TBD"` or placeholder text). Keep a calm, intentional blank margin or restrained structural band where details would sit—never fill missing space with busy wallpaper art or invented facts—and ask the user in one concise chat line for the missing pillars to complete the final poster.
 
 ---
 
@@ -201,7 +211,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 After the brief, provide one concise, image-generator-ready prompt. If an image generator is available, use it after presenting the brief; otherwise return the prompt for the user to run. Do not make the user repeat details already supplied.
 
 ```text
-[One coherent, concrete description of the finished poster, including format, composition, subject, materials or photographic treatment, lighting, palette, typography, and the exact supplied copy.]
+[One coherent, concrete description of the finished poster: explicit vertical aspect ratio (2:3 or 3:4 unless overridden), asymmetric calm negative-space copy field (40–55%) opposite the anchored subject, physical medium or photographic treatment, directional lighting, perceptual palette (no hex codes), upright flush-left typography with zero italic/bracket/slash clichés, and the exact supplied copy ONLY (no invented taglines, dates, buttons, URLs, QR codes, or unauthorized logos).]
 ```
 
 ### Part 3: Optional Production Notes
@@ -255,9 +265,16 @@ Use the requested output ratio. If none is stated, infer it from the use: portra
 
 ## 8. STAGE 8: IMAGE-MODEL LIMITS AND QUALITY PASS
 
-### Typography and exact copy
+### Typography, anti-slop bans, and exact copy
 
-Image models can distort long or small text. Keep the requested wording exact in the prompt and never invent, paraphrase, duplicate, or silently correct it. Make the headline the only large text when copy is dense, and reserve uncluttered high-contrast areas for other supplied details. Do not create pseudo-text, fake logos, QR codes, watermarks, signatures, or extra labels.
+Image models can distort long or small text and default to tacky "poster tropes." Keep the requested wording exact in the prompt and never invent, paraphrase, duplicate, or silently correct it. Make the headline the only large text when copy is dense, and place all text inside a calm, uncluttered high-contrast field (never centered across busy subjects).
+
+**Hard Typographic Anti-Slop Ban** *(override only if the user explicitly requests it)*:
+- No slanted/oblique bold-italic "action" or sci-fi headline styles.
+- No thin decorative corner/HUD bracket lines (`[ ]`) framing the title.
+- No loud highlight/accent pill boxes placed behind single headline words.
+- No diagonal racing or hazard slash bars (`///`).
+- No generic invented taglines, fake event dates/weekdays, fake venues, fake CTA buttons (`"Register Now"`), pseudo-text, fake logos (including unauthorized official marks), QR codes, watermarks, signatures, or extra labels.
 
 If the available workflow supports reliable text rendering or post-generation layout, use it for exact copy. Otherwise, when fidelity matters, generate the visual artwork with clearly reserved copy areas and provide the exact text separately as a typesetting overlay. Be transparent in the production note that this preserves spelling. Never claim the generated image contains verified text unless it has been inspected.
 
@@ -268,9 +285,10 @@ Check the brief and prompt once:
 1. Does the central visual idea directly express this specific event or subject?
 2. Are the audience, mood, setting, and user-specified references reflected in visible choices?
 3. Is there one coherent medium, one focal point, and a readable hierarchy?
-4. Are all user-provided strings exact, with no fabricated copy or props implying unsupported facts?
-5. Does the composition leave enough room for the amount of copy and fit the requested format?
-6. Have generic filler, contradictory styles, unnecessary decorations, and stock-image clichés been removed?
+4. Are all user-provided strings exact, with zero fabricated taglines, dates/weekdays, venues, URLs, CTA buttons, unauthorized logos, or props implying unsupported facts?
+5. Does the poster use vertical framing (`2:3`/`3:4` unless overridden) with a calm 40–55% negative-space copy field rather than centered text on a busy full-bleed scene?
+6. Is the headline upright and free of slanted italics, `///` diagonal slashes, thin HUD brackets, and accent pill boxes?
+7. Have generic filler, contradictory styles, unnecessary decorations, and stock-image clichés been removed?
 
 If a check fails, revise the prompt before generating. Do not add every available option to a single design; use the smallest set of details that makes this particular result convincing.
 

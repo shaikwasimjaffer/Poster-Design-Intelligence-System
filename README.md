@@ -204,9 +204,10 @@ See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **S
 
 ## Guardrails & Integrity
 
-- **Verbatim Factual Lock:** Every user-provided or verified legible string is copied character-for-character. Relative times (`"This Friday"`, `"Tomorrow"`) are never rewritten into invented dates.
-- **Zero Fabrication:** Never invents prices, `"Free Entry"` badges, street addresses, QR codes, URLs, festival laurels, ratings, or sponsors.
-- **Missing-Pillar Audit:** Fresh event posters omit absent essentials among `Headline`, `Date`, `Time`, `Venue`, and `Organizer` instead of printing `"TBD"`, and list gaps in the Brief.
+- **Verbatim Factual Lock:** Every user-provided or verified legible string is copied character-for-character. Relative times (`"This Friday"`, `"Tomorrow"`) are never rewritten into invented dates or weekdays.
+- **Zero Fabrication & Logo Guard:** Never invents prices, `"Free Entry"` badges, dates, venues, schedules, CTA buttons (`"Register Now"`), generic filler taglines (`"A celebration of..."`), street addresses, QR codes, URLs, festival laurels, ratings, sponsors, or unauthorized official brand/agency logos.
+- **Hard Typographic & Layout Anti-Slop:** Bans slanted/italic "action" headlines, `///` diagonal slashes, thin HUD corner brackets, and accent pill boxes behind single words; enforces a calm **40–55% negative-space copy field** with upright flush-left type opposing the hero subject (never centered text stamped over a busy photo).
+- **Missing-Pillar Audit:** Fresh event posters omit absent essentials among `Headline`, `Date`, `Time`, `Venue`, and `Organizer` instead of printing `"TBD"`, preserve calm blank space where details belong, and ask once in chat for missing facts.
 - **Single-Image Isolation:** Stage 9 never carries one image's derived context, element weights, or Format Lock over to another image.
 - **Typography Safety:** For dense or tiny text that image decoders frequently corrupt, Stage 8 reserves a clean high-contrast area and flags exact copy for post-layout typesetting.
 
