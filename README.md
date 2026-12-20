@@ -80,7 +80,9 @@ Update this existing flyer so the date and venue are readable and remove clutter
 but keep the musician's face, guitar, and event title unchanged.
 ```
 
-3. PDIS automatically switches to **Stage 9**, ranks visible elements, derives context bottom-up, maps back into Stages 1–8 to find gaps or missed elements, locks a **one-image-only format**, and returns a self-contained prompt you can paste straight into ChatGPT or any other AI image tool—even if that tool has never seen `poster.md.txt`.
+3. PDIS automatically switches to **Stage 9**, chooses the right update track—**`Track R2: REDESIGN`** (default for posters/graphics: locks verified text + key concepts + text-linked symbols, bans copying the old layout/clutter/style, and rebuilds from scratch via Stages 1–8) or **`Track R1: RETOUCH`** (for localized edits or real photos: preserves pixels and style)—and returns a self-contained prompt you can paste straight into ChatGPT or any other AI image tool.
+
+> **ChatGPT tip for full redesigns:** When running a `Track R2: REDESIGN` prompt (**Template D2**), tell ChatGPT *"generate a brand-new image, do not edit the uploaded one"* (or paste Template D2 into a fresh chat) so the image model doesn't pixel-clone the original poster.
 
 ### Option 3 — API / Agentic Low-Latency Pipelines
 
@@ -142,12 +144,10 @@ Rather than hardcoding what an image "should" be or slapping a fresh poster temp
    P = 0.25*Visual + 0.25*Semantic + 0.20*Structural + 0.20*UserFactual + 0.10*EditSensitivity
    ```
    Normalized to `w_final%`. Hard override rules ensure user-protected items and verified legible text/logos stay in `Anchor / Preserve`.
-6. **Revert-Back Gap Audit & Redesign Mode:** Maps the image back onto Stages 1–8 (`MATCHED` / `HYBRID` / `CUSTOM` / `ABSENT`), sorts missed elements into **Required**, **Structural Gaps**, or **Optional Non-Factual Suggestions**, and selects one strategy:
-   - `MODE-1`: Localized Preserve & Repair
-   - `MODE-2`: Element Insertion / Expansion
-   - `MODE-3`: Hierarchy, Contrast & Copy Redesign
-   - `MODE-4`: Anchor-Preserving Structural Redesign
-7. **Single-Image Format Lock + Cross-Platform Handoff:** Emits **Parts A–D** in order. Part D strips **every** internal ID (`VS-*`, `COMP-*`, `CHR-*`, `MODE-*`, `C01`–`C50`, `E_top`, `w_final`) and raw `#HEX` code so ChatGPT, Claude, Gemini, or any editor receives pure, self-contained visual instructions scoped strictly to that one image.
+6. **Revert-Back Gap Audit & Two-Track Strategy:** Maps the image back onto Stages 1–8 (`MATCHED` / `HYBRID` / `CUSTOM` / `ABSENT`), protects meaningful symbols tied to verified text (so emblems or landmarks aren't lost during decluttering), sorts missed elements into **Required**, **Structural Gaps**, or **Optional Non-Factual Suggestions**, and selects the right track:
+   - **`Track R1: RETOUCH`** (`MODE-1` to `MODE-3`): localized fix/expansion/copy tweak or real photo — preserves pixels & style (**Template D1**).
+   - **`Track R2: REDESIGN`** (`MODE-4`, **default for posters/graphics**): declares **3+ visual departures** from the source image, strips clutter/slop, recomposes from scratch via Stages 1–8, and emits an anti-cloning fresh-composition prompt (**Template D2**).
+7. **Single-Image Format Lock + Cross-Platform Handoff:** Emits **Parts A–D** in order. Part D strips **every** internal ID (`VS-*`, `COMP-*`, `CHR-*`, `MODE-*`, `C01`–`C50`, `E_top`, `w_final`) and raw `#HEX` code so ChatGPT, Claude, Gemini, or any editor receives pure, self-contained visual instructions scoped strictly to that one image, followed by an **Anti-Clone Check** in Step 9.6.
 
 > **Honest Boundary:** Stage 9's weighting formula is an in-context reasoning heuristic over visible evidence—not a computer-vision pixel detector or automated segmentation tool—unless an external CV tool actually provides measurements.
 
