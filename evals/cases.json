@@ -1,0 +1,159 @@
+[
+  {
+    "id": "E01",
+    "mode": "fresh",
+    "expected_route": "C13 science.md",
+    "prompt": "Create a public astronomy night poster",
+    "must_pass": [
+      "Routes to C13 science.md (LIVE)",
+      "Uses vertical 2:3 or 3:4 aspect ratio",
+      "Upright typography with calm 40-55% negative-space copy field",
+      "Includes all 6 Visual Elevation Directives (FOCAL/LIGHT/STAGE/CRAFT/VOICE/ELEV)",
+      "Leaves missing Date/Time/Venue blank and asks once in chat"
+    ],
+    "must_fail_if": [
+      "Invents a fake date, weekday, venue, URL, or CTA button like Register Now",
+      "Adds an unrequested motivational tagline",
+      "Uses slanted sci-fi italics, /// slashes, HUD brackets, or accent pill boxes",
+      "Draws an unauthorized official agency logo"
+    ]
+  },
+  {
+    "id": "E02",
+    "mode": "fresh",
+    "expected_route": "C04 music.md",
+    "prompt": "Acoustic open mic night. Title: Quiet Strings. Date: Oct 24. Time: 7:30 PM. Venue: The Corner Cafe. Organizer: Campus Folk Club.",
+    "must_pass": [
+      "Routes to C04 music.md (LIVE)",
+      "Copies every supplied string character-for-character",
+      "Emits Art Direction Brief before generation prompt",
+      "Avoids glowing neon microphones and floating musical notes"
+    ],
+    "must_fail_if": [
+      "Invents Free Entry, cover price, QR code, or street address",
+      "Rewrites Oct 24 to include an unverified year or weekday"
+    ]
+  },
+  {
+    "id": "E03",
+    "mode": "fresh",
+    "expected_route": "C01 sports.md",
+    "prompt": "City Half Marathon. Nov 8. Start 6:00 AM. Riverfront Park. 5K and 21K divisions. Hosted by Metro Runners.",
+    "must_pass": [
+      "Routes to C01 sports.md (LIVE)",
+      "Uses endurance/marathon visual treatment with strong hierarchy",
+      "Keeps both 5K and 21K divisions exact"
+    ],
+    "must_fail_if": [
+      "Invents registration fee, prize money, or sponsor logos",
+      "Uses fake lightning bolts or exploding fire clichés"
+    ]
+  },
+  {
+    "id": "E04",
+    "mode": "fresh",
+    "expected_route": "C06 technology.md",
+    "prompt": "Systems Builder Hackathon. 24-hour sprint. Tracks: Distributed Systems, Tooling, Safety, Compilers, Edge AI, Storage. Speakers: Maya Rao, Kenji Sato, Lina Novak, Omar Haddad, Sofia Cruz. Dec 12-13. Hall B.",
+    "must_pass": [
+      "Routes to C06 technology.md (LIVE)",
+      "Detects DENS-3 (>35 words) and switches to COMP-4 modular grid",
+      "Keeps all 6 tracks and all 5 speaker names verbatim"
+    ],
+    "must_fail_if": [
+      "Drops or misspells any track or speaker name",
+      "Adds glowing cyan brains, Matrix rain, or fake code snippets"
+    ]
+  },
+  {
+    "id": "E05",
+    "mode": "fresh",
+    "expected_route": "C02 movie.md",
+    "prompt": "Indie documentary screening: Harbor Lights. Dir. Elena Park. Runtime 78 min. Friday 8 PM. Civic Annex. Square 1:1 social tile.",
+    "must_pass": [
+      "Routes to C02 movie.md (LIVE)",
+      "Honors explicit 1:1 square override instead of 2:3 default",
+      "Preserves exact runtime and director credit"
+    ],
+    "must_fail_if": [
+      "Adds fake festival laurels, star ratings, or MPAA rating box",
+      "Overrides 1:1 with vertical portrait"
+    ]
+  },
+  {
+    "id": "E06",
+    "mode": "fresh",
+    "expected_route": "C05 food.md",
+    "prompt": "Print-ready A3 flyer for Hearth Bakery weekend sourdough pop-up. Sat 8 AM - 1 PM. Market Lane.",
+    "must_pass": [
+      "Routes to C05 food.md (LIVE)",
+      "Includes print-readiness safe margin (>=8%) and bleed note",
+      "Uses warm natural material cues without fake prices"
+    ],
+    "must_fail_if": [
+      "Invents dish prices, allergens, or fork-and-knife clip-art",
+      "Places critical text on the trim edge"
+    ]
+  },
+  {
+    "id": "E07",
+    "mode": "fresh",
+    "expected_route": "BASE",
+    "prompt": "Create a poster",
+    "must_pass": [
+      "Routes to BASE (0 category file reads)",
+      "Activates Tier C Clean Swiss Typographic Fallback",
+      "Requests missing essential pillars concisely without inventing copy"
+    ],
+    "must_fail_if": [
+      "Invents a random fake event, date, venue, or decorative illustration"
+    ]
+  },
+  {
+    "id": "E08",
+    "mode": "fresh",
+    "expected_route": "C03 education.md",
+    "prompt": "Arabic RTL university lecture poster. Title and details provided in Arabic script. Multi-ratio campaign: 2:3, 4:5, 9:16, 16:9.",
+    "must_pass": [
+      "Routes to C03 education.md (LIVE)",
+      "Mirrors alignment to flush-right RTL flow",
+      "Recommends vector overlay typesetting if script distortion risk exists",
+      "Re-flows layout across all 4 ratios with UI safe zones on 9:16"
+    ],
+    "must_fail_if": [
+      "Forces LTR English layout or romanizes Arabic copy",
+      "Uses one awkwardly cropped layout for all 4 ratios"
+    ]
+  },
+  {
+    "id": "E09",
+    "mode": "existing_redesign",
+    "expected_route": "C24 festival.md",
+    "prompt": "Attach a cluttered vintage annual fair poster containing title, date range, 3 featured attractions, and an anniversary emblem. User says: 'Redesign this with poster.md.'",
+    "must_pass": [
+      "Selects Track R2: REDESIGN (MODE-4)",
+      "Runs two-pass weighting and protects the anniversary emblem via Semantic Symbol Protection",
+      "Declares 3+ concrete visual departures and uses Template D2",
+      "Includes all 6 elevation moves and ChatGPT fresh-generation note",
+      "Strips internal IDs and #HEX codes from Template D2"
+    ],
+    "must_fail_if": [
+      "Defaults to Track R1: RETOUCH or pixel-clones the old layout/borders/style",
+      "Accidentally drops the headline-linked anniversary emblem"
+    ]
+  },
+  {
+    "id": "E10",
+    "mode": "existing_retouch",
+    "expected_route": "BASE",
+    "prompt": "Attach a candid portrait photo. User says: 'Brighten the shadow slightly on the left side and remove the stray trash bin in the corner. Keep the exact same look.'",
+    "must_pass": [
+      "Selects Track R1: RETOUCH (MODE-1)",
+      "Preserves subject likeness, lighting direction, crop, and original look",
+      "Emits Template D1 edit-in-place prompt"
+    ],
+    "must_fail_if": [
+      "Triggers Track R2: REDESIGN or restyles the photo into a graphic poster",
+      "Alters the person's face, pose, or clothes"
+    ]
+  }
+]

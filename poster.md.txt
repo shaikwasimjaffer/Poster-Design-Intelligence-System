@@ -164,8 +164,17 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 
 1. **Intra-Session Rotation:** Within a multi-turn conversation, never reuse the same `(VS + COMP + CHR)` combination twice in a row.
 2. **Asymmetry Bias:** Prefer asymmetric layouts (`COMP-1`, `COMP-3`, `COMP-4`, `COMP-7`) for at least 75% of posters.
-3. **Aspect Ratio Framing:** Default to `2:3` or `3:4` vertical print framing unless the user requests `1:1`, `9:16`, or `16:9`. Adapt grid proportions to the chosen aspect ratio.
+3. **Aspect Ratio Framing:** Default to `2:3` or `3:4` vertical print framing unless the user requests `1:1`, `4:5`, `9:16`, or `16:9`. Adapt grid proportions to the chosen aspect ratio.
 4. **Existing-Image Session Isolation:** In Existing-Image Update Mode, never carry over a previous image's derived context, element weights, or Image-Specific Format Lock to another image. Run Stage 9 from scratch for every distinct source image.
+5. **Campaign Multi-Ratio Mode** *(when user asks for a campaign/social/multi-format set)*: Keep ONE coherent `(VS + PIPE + MED + CHR + exact copy + FOCAL)` identity across every deliverable, while **re-flowing the grid** for each target ratio instead of awkwardly cropping:
+   - `2:3` / `3:4` Print Poster — full hierarchy + wide breathing room.
+   - `4:5` Social Feed — tightened margins, headline scaled up for mobile scroll.
+   - `9:16` Story / Vertical Screen — top/bottom UI safe zones (keep critical text away from top ~14% and bottom ~18%).
+   - `16:9` Banner / Slide — horizontal split (`45%` calm copy field / `55%` anchored visual).
+6. **Print-Readiness & Safe-Area Specs** *(when user mentions `print`, `A3`, `A4`, `flyer`, `press`, or `poster board`)*:
+   - Reserve `>= 8%` inner safe margin around all text and essential marks.
+   - Note `3–5 mm` bleed allowance when preparing artwork for trimming (never park headlines on the trim edge).
+   - Flag very dense dark-ink backgrounds on home/inkjet printing and offer a light-ground print-friendly variant if useful.
 
 ---
 
@@ -292,6 +301,12 @@ Image models can distort long or small text and default to tacky "poster tropes.
 - No generic invented taglines, fake event dates/weekdays, fake venues, fake CTA buttons (`"Register Now"`), pseudo-text, fake logos (including unauthorized official marks), QR codes, watermarks, signatures, or extra labels.
 
 If the available workflow supports reliable text rendering or post-generation layout, use it for exact copy. Otherwise, when fidelity matters, generate the visual artwork with clearly reserved copy areas and provide the exact text separately as a typesetting overlay. Be transparent in the production note that this preserves spelling. Never claim the generated image contains verified text unless it has been inspected.
+
+### Multilingual & Non-Latin Script Safety
+
+- **Preserve exact orthography:** Never drop, swap, or romanize diacritics, accents, ligatures, or native spelling (`é`, `ñ`, `ç`, `ü`, etc.).
+- **Respect reading direction (RTL):** For right-to-left scripts (Arabic, Hebrew, Urdu, Persian), mirror flush-left alignment to **flush-right** and reverse horizontal grid flow (copy field anchored right, hero left) rather than forcing LTR English layouts.
+- **Complex-script overlay fallback:** Many image decoders distort ligatures and conjuncts in Indic scripts (Devanagari, Telugu, Tamil, Bengali, Kannada, Malayalam), Arabic, Thai, and dense CJK blocks. When copy uses complex or mixed scripts, default to generating clean artwork with an empty calm copy zone and supply the exact verbatim strings separately for vector typesetting (see [`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md)).
 
 ### Final self-check before generation
 
@@ -588,7 +603,7 @@ When the result can be inspected, compare it directly against the source image, 
 
 ## 10. STAGE 10: FAST 50-CATEGORY REGISTRY & TWO-ALGORITHM LAZY ROUTER
 
-This stage connects `poster.md.txt` to **broad, single-word category delta packs** (`categories/<broad-name>.md`, e.g., `sports.md`, `movie.md`, `education.md`). Keeping filenames broad avoids narrow, brittle categories; all deep personalization (sub-genre, audience, visual school, palette, and existing-image tailoring) happens inside `poster.md.txt` **plus** the sub-genre matrix inside the single matched category `.md` file. The registry lists all **50 famous broad categories** so any AI model routes accurately in **one glance** without reading all 50 files. Currently **5 packs are `LIVE`** on disk (`C01`–`C05`) and **45 are `PLANNED`** (`C06`–`C50`) for drop-in expansion.
+This stage connects `poster.md.txt` to **broad, single-word category delta packs** (`categories/<broad-name>.md`, e.g., `sports.md`, `movie.md`, `education.md`). Keeping filenames broad avoids narrow, brittle categories; all deep personalization (sub-genre, audience, visual school, palette, and existing-image tailoring) happens inside `poster.md.txt` **plus** the sub-genre matrix inside the single matched category `.md` file. The registry lists all **50 famous broad categories** so any AI model routes accurately in **one glance** without reading all 50 files. Currently **12 packs are `LIVE`** on disk (`C01`–`C10`, `C13`, `C24`) and **38 are `PLANNED`** for drop-in expansion.
 
 ### Low-Latency Execution Rules (Mandatory for Speed Across All Models)
 1. **Never Read All 50 Files:** Scan only the compact index table below in memory.
@@ -686,7 +701,7 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
 - In **Existing-Image Update Mode**, fold its **Anchor Priors** into Stage 9 Pass 2 (`M`, `C`, `S`) and its **Missed-Element Checklist** into Step 9.3's 3-bucket Gap Audit—never forcing a fresh-poster template or fabricating missing facts!
 - On a **deferred anti-trigger** (e.g., `C04` `music.md` loaded and says `"if standup dominates -> defer to C16 comedy.md"`), stop after **1** redirect check (do not chain-load files).
 
-### Compact Master Registry — Top 50 Famous Broad Categories (`5 LIVE` / `45 PLANNED`)
+### Compact Master Registry — Top 50 Famous Broad Categories (`12 LIVE` / `38 PLANNED`)
 
 | ID | File (`categories/<name>`) | Trigger Keywords (Broad Stems) | Status |
 | :--- | :--- | :--- | :--- |
@@ -695,14 +710,14 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
 | `C03` | `education.md` | education, school, college, university, class, lecture, course, workshop, seminar, exam | `LIVE` |
 | `C04` | `music.md` | music, concert, gig, band, song, album, dj, recital, open mic, symphony | `LIVE` |
 | `C05` | `food.md` | food, restaurant, cafe, coffee, menu, recipe, bakery, brunch, dining, chef | `LIVE` |
-| `C06` | `technology.md` | tech, software, ai, coding, app, hackathon, developer, robotics, cloud | `PLANNED` |
-| `C07` | `business.md` | business, startup, corporate, b2b, executive, strategy, pitch, trade, product launch | `PLANNED` |
-| `C08` | `fashion.md` | fashion, style, apparel, clothing, runway, streetwear, lookbook, outfit, textile | `PLANNED` |
-| `C09` | `art.md` | art, gallery, painting, sculpture, exhibition, museum, drawing, mural, ceramic | `PLANNED` |
-| `C10` | `gaming.md` | gaming, esports, game, console, lan, rpg, stream, arcade, cosplay | `PLANNED` |
+| `C06` | `technology.md` | tech, software, ai, coding, app, hackathon, developer, robotics, cloud | `LIVE` |
+| `C07` | `business.md` | business, startup, corporate, b2b, executive, strategy, pitch, trade, product launch | `LIVE` |
+| `C08` | `fashion.md` | fashion, style, apparel, clothing, runway, streetwear, lookbook, outfit, textile | `LIVE` |
+| `C09` | `art.md` | art, gallery, painting, sculpture, exhibition, museum, drawing, mural, ceramic | `LIVE` |
+| `C10` | `gaming.md` | gaming, esports, game, console, lan, rpg, stream, arcade, cosplay | `LIVE` |
 | `C11` | `health.md` | health, wellness, clinic, hospital, medical, therapy, dental, checkup, care | `PLANNED` |
 | `C12` | `travel.md` | travel, tourism, trip, tour, vacation, flight, trek, hike, adventure | `PLANNED` |
-| `C13` | `science.md` | science, physics, chemistry, biology, space, astronomy, lab, stem, research | `PLANNED` |
+| `C13` | `science.md` | science, physics, chemistry, biology, space, astronomy, lab, stem, research | `LIVE` |
 | `C14` | `finance.md` | finance, money, bank, invest, crypto, tax, wealth, fintech, stock, budget | `PLANNED` |
 | `C15` | `marketing.md` | marketing, ad, campaign, sale, promo, discount, offer, brand | `PLANNED` |
 | `C16` | `comedy.md` | comedy, standup, stand-up, improv, roast, humor, comedian, laugh, satire | `PLANNED` |
@@ -713,17 +728,17 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
 | `C21` | `design.md` | design, graphic, ux, ui, architecture, interior, typography, industrial, layout | `PLANNED` |
 | `C22` | `wedding.md` | wedding, bridal, engagement, reception, vow, marriage, shaadi, save the date | `PLANNED` |
 | `C23` | `party.md` | party, birthday, rave, club, nightlife, afterparty, bash, anniversary | `PLANNED` |
-| `C24` | `festival.md` | festival, fest, carnival, fair, parade, expo, cultural | `PLANNED` |
+| `C24` | `festival.md` | festival, fest, carnival, fair, parade, expo, cultural | `LIVE` |
 | `C25` | `beauty.md` | beauty, skincare, makeup, salon, spa, hair, cosmetics, nails, grooming | `PLANNED` |
 | `C26` | `realestate.md` | real estate, property, house, apartment, villa, open house, rent, listing | `PLANNED` |
-| `C27` | `automotive.md` | auto, car, bike, motorsport, rally, drift, garage, ev, truck, racing | `PLANNED` |
+| `C27` | `automotive.md` | auto, car, bike, motorsport, trackday, drift, garage, ev, truck, racing | `PLANNED` |
 | `C28` | `nature.md` | nature, environment, climate, eco, forest, ocean, park, cleanup, wildlife | `PLANNED` |
 | `C29` | `charity.md` | charity, nonprofit, ngo, donate, fundraiser, relief, benefit, cause, drive | `PLANNED` |
 | `C30` | `politics.md` | politics, civic, election, vote, rally, policy, town hall, government, debate | `PLANNED` |
 | `C31` | `law.md` | law, legal, court, attorney, rights, compliance, contract, notary, justice | `PLANNED` |
 | `C32` | `religion.md` | religion, temple, church, mosque, prayer, spiritual, faith, shrine, sermon | `PLANNED` |
 | `C33` | `family.md` | family, kids, parenting, baby, toddler, playground, picnic, reunion, youth | `PLANNED` |
-| `C34` | `pets.md` | pet, dog, cat, puppy, kitten, shelter, adoption, vet, rescue, grooming | `PLANNED` |
+| `C34` | `pets.md` | pet, dog, cat, puppy, kitten, shelter, adoption, vet, rescue, pet care | `PLANNED` |
 | `C35` | `history.md` | history, heritage, archive, antique, monument, legacy, retro, classic | `PLANNED` |
 | `C36` | `media.md` | media, news, podcast, radio, tv, broadcast, journalism, press, livestream | `PLANNED` |
 | `C37` | `drinks.md` | drink, beverage, brewery, beer, wine, cocktail, bar, tea, juice, taproom | `PLANNED` |
@@ -746,4 +761,4 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
 - **Works everywhere at low latency:**
   - **Only `poster.md.txt` pasted/uploaded:** routes cleanly with `0` file reads (`BASE` / `Not Attached` fallback).
   - **`poster.md.txt` + 5 live packs (or all 50 later) uploaded in ChatGPT / Claude / Gemini:** model scans the single compact registry, opens **only 1** matching pack, and produces a sharper, faster result.
-  - **Agentic/API tool pipelines:** pre-run Algorithm A (or pass Stage 9 `E_top` to Algorithm B) in code for sub-millisecond local lookup, then inject **only** the winning `categories/*.md` file into the model context.
+  - **Agentic/API tool pipelines:** pre-run [`router.py`](router.py) (Algorithms A & B) locally in `< 5 ms` with zero LLM tokens, then inject **only** the winning `categories/*.md` file alongside `poster.md.txt` (or [`poster.lite.md`](poster.lite.md) for fast/smaller models). See [`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md) for tool-specific tips.

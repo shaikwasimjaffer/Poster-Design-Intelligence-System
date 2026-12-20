@@ -8,10 +8,10 @@
 
 <p>
   <a href="poster.md.txt"><img src="https://img.shields.io/badge/Spec-PDIS%20v2.0-181818?style=for-the-badge" alt="PDIS v2.0 Spec"></a>
-  <a href="#architecture"><img src="https://img.shields.io/badge/Pipeline-Stages%201%E2%80%9310-D9381E?style=for-the-badge" alt="Stages 1 to 10"></a>
-  <a href="#category-packs-5-live--45-planned"><img src="https://img.shields.io/badge/Categories-5%20Live%20%2F%2050%20Registry-103460?style=for-the-badge" alt="5 Live of 50 Categories"></a>
+  <a href="poster.lite.md"><img src="https://img.shields.io/badge/Lite-Fast%20Edition-B84A14?style=for-the-badge" alt="PDIS Lite"></a>
+  <a href="#category-packs-12-live--38-planned"><img src="https://img.shields.io/badge/Categories-12%20Live%20%2F%2050%20Registry-103460?style=for-the-badge" alt="12 Live of 50 Categories"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/Works%20With-ChatGPT%20%C2%B7%20Claude%20%C2%B7%20Gemini-162A21?style=for-the-badge" alt="Model Agnostic"></a>
-  <a href="#contributing"><img src="https://img.shields.io/badge/PRs-Welcome-2F855A?style=for-the-badge" alt="PRs Welcome"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2F855A?style=for-the-badge" alt="MIT License"></a>
 </p>
 
 <p>
@@ -19,7 +19,8 @@
   <a href="#why-pdis-v20">Comparison</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#existing-image-mode-stage-9">Existing-Image Engine</a> •
-  <a href="#category-packs-5-live--45-planned">Category Packs</a> •
+  <a href="#category-packs-12-live--38-planned">Category Packs</a> •
+  <a href="#tools--evals">Router & Evals</a> •
   <a href="#guardrails--integrity">Guardrails</a> •
   <a href="#faq">FAQ</a>
 </p>
@@ -52,7 +53,11 @@ Ask an AI model to *"make a poster for my open mic night"* and it usually defaul
 
 ## Quick Start
 
-Zero installs, zero dependencies, zero API keys required to get started.
+Zero installs, zero dependencies, zero API keys required. Pick the spec edition that fits your model:
+
+- **[`poster.md.txt`](poster.md.txt)** — Full PDIS v2.0 specification (maximum depth & edge-case rigor).
+- **[`poster.lite.md`](poster.lite.md)** — Fast compact edition (~8× fewer tokens, higher compliance on smaller/faster models).
+- **[`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md)** — Exact tips for ChatGPT, Gemini/Imagen, Midjourney/Flux/Ideogram, and Canva/Figma overlays.
 
 ### Option 1 — Fresh Poster (under 60 seconds)
 
@@ -153,35 +158,63 @@ Rather than hardcoding what an image "should" be or slapping a fresh poster temp
 
 ---
 
-## Category Packs (`5 Live` / `45 Planned`)
+## Category Packs (`12 Live` / `38 Planned`)
 
 Category filenames are **intentionally broad and single-word** (`sports.md`, `movie.md`, `education.md`) so the top-level registry stays clean, durable, and low-token. Deep personalization lives inside [`poster.md.txt`](poster.md.txt) and each pack's **Sub-Genre Personalization Matrix**.
 
 ### Low-Latency Routing Rules
 
-- **Never reads all 50 files:** Scans only the compact `C01`–`C50` index table in `poster.md.txt`.
+- **Never reads all 50 files:** Scans only the compact `C01`–`C50` index table in `poster.md.txt` (or `poster.lite.md`).
 - **Silent shortlist (`<= 3`):** Evaluates at most 3 candidates internally; outputs only a **1-line `Category Route:` badge**.
 - **Lazy top-1 load (`0` or `1` read):** Opens a `.md` pack only when marked `LIVE` **and** accessible in the session; falls back instantaneously to base PDIS on `PLANNED`, unattached, or weak matches (`score < 2.0` fresh / `< 2.5` existing image).
-- **Tiny delta payloads:** Each live pack is `3.6–4.1 KB` with zero duplicated base rules.
+- **Tiny delta payloads:** Each live pack is `3.2–4.2 KB` with zero duplicated base rules.
 
 ### Live Packs (`categories/`)
 
-| ID | Pack | Size | Sub-Genres Personalized Inside |
-| :--- | :--- | :---: | :--- |
-| `C01` | [`categories/sports.md`](categories/sports.md) | `3.6 KB` | Team matches & leagues, marathons/endurance, combat/individual, campus/club sports |
-| `C02` | [`categories/movie.md`](categories/movie.md) | `3.9 KB` | Blockbuster/theatrical, indie/art-house/festival, documentary/archival, community screenings |
-| `C03` | [`categories/education.md`](categories/education.md) | `4.1 KB` | Lectures/symposiums, workshops/bootcamps, school/admissions, online courses & exam prep |
-| `C04` | [`categories/music.md`](categories/music.md) | `3.8 KB` | Acoustic/open mic, jazz/classical/recital, rock/punk/indie, DJ/electronic & album covers |
-| `C05` | [`categories/food.md`](categories/food.md) | `3.9 KB` | Coffee/bakery/artisan, fine dining/menus, street food/pop-ups, recipes & packaged food |
+| ID | Pack | Sub-Genres Personalized Inside |
+| :--- | :--- | :--- |
+| `C01` | [`categories/sports.md`](categories/sports.md) | Team matches & leagues, marathons/endurance, combat/individual, campus/club sports |
+| `C02` | [`categories/movie.md`](categories/movie.md) | Blockbuster/theatrical, indie/art-house/festival, documentary/archival, community screenings |
+| `C03` | [`categories/education.md`](categories/education.md) | Lectures/symposiums, workshops/bootcamps, school/admissions, online courses & exam prep |
+| `C04` | [`categories/music.md`](categories/music.md) | Acoustic/open mic, jazz/classical/recital, rock/punk/indie, DJ/electronic & album covers |
+| `C05` | [`categories/food.md`](categories/food.md) | Coffee/bakery/artisan, fine dining/menus, street food/pop-ups, recipes & packaged food |
+| `C06` | [`categories/technology.md`](categories/technology.md) | Hackathons/sprints, dev conferences/summits, software/product releases, open-source meetups |
+| `C07` | [`categories/business.md`](categories/business.md) | Executive briefings, startup pitch nights, product launches, trade shows & grand openings |
+| `C08` | [`categories/fashion.md`](categories/fashion.md) | Couture/atelier, streetwear drops, runway shows, sustainable/textile apparel |
+| `C09` | [`categories/art.md`](categories/art.md) | Contemporary galleries, printmaking/relief fairs, museum retrospectives, sculpture/installations |
+| `C10` | [`categories/gaming.md`](categories/gaming.md) | Esports brackets, indie game showcases/jams, tabletop/RPG nights, retro arcades & LANs |
+| `C13` | [`categories/science.md`](categories/science.md) | Space/astronomy nights, research talks, natural history/biology, public STEM outreach |
+| `C24` | [`categories/festival.md`](categories/festival.md) | State/community fairs, cultural showcases, street festivals/night markets, multi-day expos |
 
 <details>
-<summary><strong>View all 45 planned broad categories (<code>C06</code>–<code>C50</code>)</strong></summary>
+<summary><strong>View all 38 planned broad categories (<code>C11</code>–<code>C50</code>)</strong></summary>
 
-`C06` `technology.md` · `C07` `business.md` · `C08` `fashion.md` · `C09` `art.md` · `C10` `gaming.md` · `C11` `health.md` · `C12` `travel.md` · `C13` `science.md` · `C14` `finance.md` · `C15` `marketing.md` · `C16` `comedy.md` · `C17` `dance.md` · `C18` `theatre.md` · `C19` `literature.md` · `C20` `photography.md` · `C21` `design.md` · `C22` `wedding.md` · `C23` `party.md` · `C24` `festival.md` · `C25` `beauty.md` · `C26` `realestate.md` · `C27` `automotive.md` · `C28` `nature.md` · `C29` `charity.md` · `C30` `politics.md` · `C31` `law.md` · `C32` `religion.md` · `C33` `family.md` · `C34` `pets.md` · `C35` `history.md` · `C36` `media.md` · `C37` `drinks.md` · `C38` `agriculture.md` · `C39` `careers.md` · `C40` `fitness.md` · `C41` `crafts.md` · `C42` `social.md` · `C43` `shopping.md` · `C44` `hospitality.md` · `C45` `holiday.md` · `C46` `awards.md` · `C47` `community.md` · `C48` `engineering.md` · `C49` `safety.md` · `C50` `lifestyle.md`
+`C11` `health.md` · `C12` `travel.md` · `C14` `finance.md` · `C15` `marketing.md` · `C16` `comedy.md` · `C17` `dance.md` · `C18` `theatre.md` · `C19` `literature.md` · `C20` `photography.md` · `C21` `design.md` · `C22` `wedding.md` · `C23` `party.md` · `C25` `beauty.md` · `C26` `realestate.md` · `C27` `automotive.md` · `C28` `nature.md` · `C29` `charity.md` · `C30` `politics.md` · `C31` `law.md` · `C32` `religion.md` · `C33` `family.md` · `C34` `pets.md` · `C35` `history.md` · `C36` `media.md` · `C37` `drinks.md` · `C38` `agriculture.md` · `C39` `careers.md` · `C40` `fitness.md` · `C41` `crafts.md` · `C42` `social.md` · `C43` `shopping.md` · `C44` `hospitality.md` · `C45` `holiday.md` · `C46` `awards.md` · `C47` `community.md` · `C48` `engineering.md` · `C49` `safety.md` · `C50` `lifestyle.md`
 
 See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **Stage 10**.
 
 </details>
+
+---
+
+## Tools & Evals
+
+### Local Category Router (`router.py`)
+Stdlib-only Python CLI that parses the `C01`–`C50` table directly from `poster.md.txt` (zero duplicate config, `< 5 ms` lookup, zero LLM tokens):
+
+```bash
+# Route a fresh text prompt (Algorithm A)
+python router.py --fresh "acoustic open mic night at the campus cafe"
+
+# Route an existing image from Stage 9 E_top elements (Algorithm B)
+python router.py --image --elements "runner:42,finish arch:24" --text "City 5K" --request "redesign this poster"
+
+# Validate all 50 rows, LIVE files, poster.lite.md sync, and keyword collisions
+python router.py --validate
+```
+
+### Regression Eval Suite (`evals/`)
+[`evals/cases.json`](evals/cases.json) provides 10 neutral pass/fail test cases covering minimal prompts, dense `DENS-3` lineups, explicit aspect-ratio overrides, print-ready A3 specs, Arabic RTL + multi-ratio campaigns, `Track R2: REDESIGN`, and `Track R1: RETOUCH`. See [`evals/README.md`](evals/README.md).
 
 ---
 
@@ -209,6 +242,8 @@ See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **S
 - **Hard Typographic & Layout Anti-Slop:** Bans slanted/italic "action" headlines, `///` diagonal slashes, thin HUD corner brackets, and accent pill boxes behind single words; enforces a calm **40–55% negative-space copy field** with upright flush-left type opposing the hero subject (never centered text stamped over a busy photo).
 - **Missing-Pillar Audit:** Fresh event posters omit absent essentials among `Headline`, `Date`, `Time`, `Venue`, and `Organizer` instead of printing `"TBD"`, preserve calm blank space where details belong, and ask once in chat for missing facts.
 - **Single-Image Isolation:** Stage 9 never carries one image's derived context, element weights, or Format Lock over to another image.
+- **Campaign Multi-Ratio & Print Safety:** Stage 4 re-flows grids cleanly across `2:3`, `4:5`, `9:16` (with UI safe zones), and `16:9` banners, and enforces `>= 8%` safe margins + `3–5 mm` bleed notes for print requests.
+- **Multilingual & RTL Script Safety:** Stage 8 preserves diacritics, mirrors alignment for RTL scripts (`Arabic`, `Hebrew`, `Urdu`, `Persian`), and defaults complex scripts to clean vector overlay typesetting.
 - **Typography Safety:** For dense or tiny text that image decoders frequently corrupt, Stage 8 reserves a clean high-contrast area and flags exact copy for post-layout typesetting.
 
 ---
@@ -217,7 +252,7 @@ See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **S
 
 <details>
 <summary><strong>Do I have to upload all 50 category files?</strong></summary>
-<p>No. Only 5 broad packs exist today (<code>sports.md</code>, <code>movie.md</code>, <code>education.md</code>, <code>music.md</code>, <code>food.md</code>), and even once all 50 exist, Stage 10 reads <strong>at most one</strong> matching file per request. If a pack is <code>PLANNED</code> or not attached, PDIS falls back instantly with zero extra file reads.</p>
+<p>No. Only 12 broad packs exist today (<code>sports</code>, <code>movie</code>, <code>education</code>, <code>music</code>, <code>food</code>, <code>technology</code>, <code>business</code>, <code>fashion</code>, <code>art</code>, <code>gaming</code>, <code>science</code>, <code>festival</code>), and even once all 50 exist, Stage 10 reads <strong>at most one</strong> matching file per request. If a pack is <code>PLANNED</code> or not attached, PDIS falls back instantly with zero extra file reads.</p>
 </details>
 
 <details>
@@ -252,16 +287,31 @@ See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **S
 ```text
 Poster-Design-Intelligence-System/
 ├── poster.md.txt             # Full PDIS v2.0 specification (Stages 1–10)
-├── categories/               # Broad single-word delta packs (5 live / 45 planned)
+├── poster.lite.md            # Compact fast edition (~8× fewer tokens)
+├── router.py                 # Local Stage 10 router & registry validator (stdlib only)
+├── PLATFORM_GUIDE.md         # ChatGPT, Gemini/Imagen, Midjourney/Flux & Canva/Figma tips
+├── categories/               # Broad single-word delta packs (12 live / 38 planned)
+│   ├── _TEMPLATE.md          # Starter template for adding C11–C50 packs
 │   ├── sports.md             # C01 — Sports
 │   ├── movie.md              # C02 — Movie
 │   ├── education.md          # C03 — Education
 │   ├── music.md              # C04 — Music
-│   └── food.md               # C05 — Food
+│   ├── food.md               # C05 — Food
+│   ├── technology.md         # C06 — Technology
+│   ├── business.md           # C07 — Business
+│   ├── fashion.md            # C08 — Fashion
+│   ├── art.md                # C09 — Art
+│   ├── gaming.md             # C10 — Gaming
+│   ├── science.md            # C13 — Science
+│   └── festival.md           # C24 — Festival
+├── evals/
+│   ├── README.md             # Eval runner instructions
+│   └── cases.json            # 10 neutral pass/fail regression cases
 ├── images/
 │   ├── problem-vs-solution.jpg
 │   └── workflow-overview.jpg
 ├── AGENTS.md                 # Repository workflow rules for coding agents
+├── LICENSE                   # MIT License
 └── README.md                 # You are here
 ```
 
@@ -270,32 +320,27 @@ Poster-Design-Intelligence-System/
 ## Roadmap
 
 - [x] Core PDIS v2.0 specification (`Stages 1–6`: semantic analysis, schools, pipelines, contrast lock, factual audit)
-- [x] Intent & image-model quality passes (`Stages 7–8`)
-- [x] Adaptive existing-image two-pass weighting, revert-back gap audit & single-image format lock (`Stage 9`)
+- [x] Intent, Context-to-Visual Elevation Engine & anti-slop quality passes (`Stages 7–8`)
+- [x] Adaptive existing-image two-pass weighting, `R1`/`R2` tracks & single-image format lock (`Stage 9`)
 - [x] Compact 50-category registry + dual low-latency lazy router (`Stage 10`)
-- [x] First 5 broad live category packs (`C01`–`C05`: `sports`, `movie`, `education`, `music`, `food`)
-- [ ] Next wave of broad category packs (`C06` `technology.md`, `C07` `business.md`, `C08` `fashion.md`, `C09` `art.md`, `C10` `gaming.md`)
-- [ ] Remaining planned packs (`C11`–`C50`)
-- [ ] Side-by-side before/after showcase gallery for existing-image redesigns
-- [ ] Optional standalone CLI/script implementing Algorithms A & B for API pipelines
-- [ ] Add an explicit `LICENSE` file
+- [x] First 12 broad live category packs (`C01`–`C10`, `C13`, `C24`)
+- [x] Compact fast edition (`poster.lite.md`), `PLATFORM_GUIDE.md`, `categories/_TEMPLATE.md`
+- [x] Standalone local router & validator (`router.py`) + 10-case eval suite (`evals/`)
+- [x] Campaign multi-ratio mode, print-readiness safe areas, and multilingual/RTL safety
+- [x] MIT `LICENSE`
+- [ ] Remaining 38 planned broad packs (`C11`–`C50`)
+- [ ] Verified before/after showcase gallery from re-runs on v2.0
 
 ---
 
 ## Contributing
 
-Contributions—especially new broad packs from `C06`–`C50`—are welcome!
+Contributions—especially new broad packs from `C11`–`C50`—are welcome!
 
-1. Pick an exact `PLANNED` filename from the Stage 10 table in [`poster.md.txt`](poster.md.txt) (keep it broad and single-word).
-2. Create `categories/<name>.md` following the compact delta format (`<= ~60 lines`, no duplicated base rules):
-   - Trigger Keywords & Anti-Triggers
-   - Sub-Genre Personalization Matrix
-   - Existing-Image Anchor Priors (Stage 9 Pass 2 helper)
-   - Missed-Element Checklist (ask/omit only, never fabricate)
-   - Anti-Cliché & Craft Guardrails
-   - Fast-Path Fresh vs. Existing-Image Micro-Directives
-3. Flip its status from `PLANNED` to `LIVE` in Stage 10 of [`poster.md.txt`](poster.md.txt) and add it to the **Live Packs** table in this `README.md` in the same pull request.
-4. Keep anti-trigger references pointing to valid `C01`–`C50` IDs.
+1. Copy [`categories/_TEMPLATE.md`](categories/_TEMPLATE.md) to `categories/<exact-name-from-Stage-10-table>.md` (keep it broad and single-word, `<= ~55 lines`, delta-only).
+2. Flip its status from `PLANNED` to `LIVE` in [`poster.md.txt`](poster.md.txt), [`poster.lite.md`](poster.lite.md), and the **Live Packs** table in this `README.md` in the same pull request.
+3. Run `python router.py --validate` to verify 50 rows, file sync, and zero keyword collisions.
+4. Keep anti-trigger references pointing to valid `C01`–`C50` IDs and avoid test-specific hardcoded examples.
 
 ---
 
@@ -309,4 +354,4 @@ Contributions—especially new broad packs from `C06`–`C50`—are welcome!
 
 ## License
 
-No `LICENSE` file is currently committed to this repository. Until one is added, standard copyright applies by default—feel free to open an issue if you'd like to discuss licensing terms.
+Released under the [MIT License](LICENSE).
