@@ -9,8 +9,8 @@
 <p>
   <a href="poster.md.txt"><img src="https://img.shields.io/badge/Spec-PDIS%20v2.0-181818?style=for-the-badge" alt="PDIS v2.0 Spec"></a>
   <a href="poster.lite.md"><img src="https://img.shields.io/badge/Lite-Fast%20Edition-B84A14?style=for-the-badge" alt="PDIS Lite"></a>
+  <a href=".github/workflows/validate.yml"><img src="https://github.com/shaikwasimjaffer/Poster-Design-Intelligence-System/actions/workflows/validate.yml/badge.svg" alt="Validate PDIS Spec & Tools"></a>
   <a href="#category-packs-12-live--38-planned"><img src="https://img.shields.io/badge/Categories-12%20Live%20%2F%2050%20Registry-103460?style=for-the-badge" alt="12 Live of 50 Categories"></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Works%20With-ChatGPT%20%C2%B7%20Claude%20%C2%B7%20Gemini-162A21?style=for-the-badge" alt="Model Agnostic"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2F855A?style=for-the-badge" alt="MIT License"></a>
 </p>
 
@@ -213,6 +213,26 @@ python router.py --image --elements "runner:42,finish arch:24" --text "City 5K" 
 python router.py --validate
 ```
 
+### Poster Critique Mode (`CRITIQUE_MODE`)
+Upload **any** poster (PDIS-made or not) and say `"critique this poster"` or `"score this"`. Returns a **0–100 scorecard** across **Hierarchy (20)**, **Contrast (20)**, **Typography/Anti-Slop (20)**, **Factual Integrity (15)**, **Focal Impact (15)**, and **Format Fit (10)** — plus the **Top 3 Concrete Fixes** and whether to run `R1: RETOUCH` or `R2: REDESIGN`.
+
+### WCAG Contrast Checker (`contrast.py`)
+Stdlib-only WCAG 2.1 luminance & contrast auditor reading `CHR-01`–`CHR-12` directly from `poster.md.txt`:
+
+```bash
+# Audit all 12 built-in PDIS palettes (BG/Ink, BG/Accent, Ink/Accent)
+python contrast.py --check-all
+
+# Check any custom brand #HEX pair (auto-suggests a safe ink if <4.5:1)
+python contrast.py --pair "#F3EFE6" "#181818"
+```
+
+### Automated CI (`.github/workflows/validate.yml`)
+Runs automatically on every push and PR to `main`:
+- `python router.py --validate` (50 rows, live file sync, `poster.lite.md` sync, zero keyword collisions)
+- `python contrast.py --check-all` (verifies all 12 `CHR` palettes pass WCAG AAA `>= 7:1`)
+- Validates `evals/cases.json` schema, enforces `categories/*.md` `<= 60` line budgets, and guards against hardcoded test-specific references.
+
 ### Regression Eval Suite (`evals/`)
 [`evals/cases.json`](evals/cases.json) provides 10 neutral pass/fail test cases covering minimal prompts, dense `DENS-3` lineups, explicit aspect-ratio overrides, print-ready A3 specs, Arabic RTL + multi-ratio campaigns, `Track R2: REDESIGN`, and `Track R1: RETOUCH`. See [`evals/README.md`](evals/README.md).
 
@@ -286,9 +306,12 @@ python router.py --validate
 
 ```text
 Poster-Design-Intelligence-System/
-├── poster.md.txt             # Full PDIS v2.0 specification (Stages 1–10)
+├── .github/workflows/
+│   └── validate.yml          # CI checks: router, WCAG contrast, evals JSON, line budgets, neutrality
+├── poster.md.txt             # Full PDIS v2.0 specification (Stages 1–10 + CRITIQUE_MODE)
 ├── poster.lite.md            # Compact fast edition (~8× fewer tokens)
 ├── router.py                 # Local Stage 10 router & registry validator (stdlib only)
+├── contrast.py               # WCAG 2.1 contrast auditor for CHR-01..12 & custom #HEX pairs
 ├── PLATFORM_GUIDE.md         # ChatGPT, Gemini/Imagen, Midjourney/Flux & Canva/Figma tips
 ├── categories/               # Broad single-word delta packs (12 live / 38 planned)
 │   ├── _TEMPLATE.md          # Starter template for adding C11–C50 packs
@@ -326,6 +349,7 @@ Poster-Design-Intelligence-System/
 - [x] First 12 broad live category packs (`C01`–`C10`, `C13`, `C24`)
 - [x] Compact fast edition (`poster.lite.md`), `PLATFORM_GUIDE.md`, `categories/_TEMPLATE.md`
 - [x] Standalone local router & validator (`router.py`) + 10-case eval suite (`evals/`)
+- [x] WCAG 2.1 contrast checker (`contrast.py`), `CRITIQUE_MODE` (0–100 scorecard) & GitHub Actions CI
 - [x] Campaign multi-ratio mode, print-readiness safe areas, and multilingual/RTL safety
 - [x] MIT `LICENSE`
 - [ ] Remaining 38 planned broad packs (`C11`–`C50`)

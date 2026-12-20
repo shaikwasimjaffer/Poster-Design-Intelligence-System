@@ -5,6 +5,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 > 1. **No image supplied (Fresh text prompt):** Run Stage 10 **Algorithm A** -> Stages 1–8 -> Stage 6 Brief -> Fresh generation prompt.
 > 2. **Existing poster/flyer/graphic + `"redesign"`, `"improve"`, `"upgrade"`, `"make it better"`, `"remove slop"`, `"apply poster.md"`, or general `"update"`:** Run **Stage 9 — `Track R2: REDESIGN` (DEFAULT)**. Extract verified text + core concepts + text-linked symbols **ONLY** — **DO NOT** copy, trace, repaint, or preserve the source image's old layout, borders, clutter, palette, or illustration style. Recompose **from scratch** using Stages 1–8 and emit **Template D2**.
 > 3. **Specific localized edit (`"fix this typo"`, `"remove X"`, `"brighten"`, `"keep the exact same look"`), or a real photograph with no redesign request:** Run **Stage 9 — `Track R1: RETOUCH`**. Preserve pixels, composition, style, and identity, and emit **Template D1**.
+> 3b. **Critique / score request (`"critique"`, `"score"`, `"rate"`, `"review"`, `"what's wrong"` on ANY uploaded poster):** Run **Stage 9 — `CRITIQUE_MODE`**. Emit the **0–100 Scorecard** + **Top 3 Concrete Fixes** (do NOT regenerate unless asked).
 > 4. **Hard Anti-Slop & Integrity Lock (ALL MODES — NEVER SKIP):**
 >    - **Aspect Ratio:** Default to vertical poster framing (`2:3` or `3:4`) unless the user explicitly asks for `1:1`, `9:16`, or `16:9`.
 >    - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal racing/hazard slashes (`///`); NO thin HUD/corner bracket lines (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with clean weight/scale contrast.
@@ -598,6 +599,39 @@ When the result can be inspected, compare it directly against the source image, 
    - In **`Track R2: REDESIGN` (**Anti-Clone Pass**)**, confirm the **3+ declared visual departures** actually happened (new layout, medium/style, palette, hierarchy, clutter removed). **If the output still looks ~80%+ like a repainted copy of the original, mark the redesign FAILED** and emit a fresh **Template D2** prompt telling the model explicitly to generate from scratch with zero pixel reference to the source image!
 3. Confirm zero fabricated text, logos, QR codes, or props crept in.
 4. If a defect is visible and another pass is available, emit a focused correction prompt addressing only the defect. If the output cannot be inspected, never claim it succeeded—state clearly that visual review is still required.
+
+### `CRITIQUE_MODE`: 0–100 Poster Scorecard & 3 Concrete Fixes
+
+Activate whenever the user uploads **any** poster (PDIS-made or not) and asks to `"critique"`, `"score"`, `"rate"`, `"review"`, `"audit"`, or `"what's wrong"`. Do **not** regenerate an image unless requested. Score strictly from visible evidence (note any uncertainty; never invent pixel-level CV metrics).
+
+| Dimension | Max | What to Evaluate |
+| :--- | :---: | :--- |
+| **Hierarchy & Readability** | `20` | Clear 3-tier order (Title > Context > Logistics); legible at phone-thumbnail scale; clean alignment |
+| **Contrast & Value Separation** | `20` | Crisp text-over-background separation (flag weak stacking or muddy mid-tones); clear figure-ground pop |
+| **Typography & Anti-Slop** | `20` | Upright intentional letterforms; free of slanted italics, `///` slashes, HUD brackets, accent pill boxes, and pseudo-text |
+| **Factual Integrity & Safety** | `15` | Spelling accuracy; no fabricated dates/wrong weekdays, fake URLs, fake CTA buttons, fake QR codes, or unauthorized logos *(mark `N/A — unverified source` where intent cannot be confirmed)* |
+| **Focal Impact & Composition** | `15` | 1 dominant focal anchor (`>= 3:1` scale edge), 2-second squint clarity, calm 40–55% copy field vs. crowded wallpaper |
+| **Format & Aspect Fit** | `10` | Aspect ratio matches stated use (`2:3`/`3:4` print, `4:5` feed, `9:16` story, `16:9` banner) + safe margins |
+
+**Grade Bands:** `90–100` Print-Ready · `75–89` Strong (minor polish) · `60–74` Mixed (needs focused fixes) · `< 60` Rebuild Recommended (`Track R2: REDESIGN`).
+
+**Required Output Format (keep crisp & scannable):**
+```markdown
+#### Poster Critique Scorecard — [Total]/100 ([Grade Band])
+- **Hierarchy & Readability:** [x/20] — [1-line observation]
+- **Contrast & Value Separation:** [x/20] — [1-line observation]
+- **Typography & Anti-Slop:** [x/20] — [1-line observation]
+- **Factual Integrity & Safety:** [x/15] — [1-line observation; flag suspicious dates/weekdays/marks]
+- **Focal Impact & Composition:** [x/15] — [1-line observation]
+- **Format & Aspect Fit:** [x/10] — [1-line observation]
+
+#### Top 3 Concrete Fixes (Highest Impact First)
+1. **[Fix 1 — dimension]:** [exact visual change, never vague praise/criticism]
+2. **[Fix 2 — dimension]:** [exact visual change]
+3. **[Fix 3 — dimension]:** [exact visual change]
+
+**Recommended Next Step:** [`Track R1: RETOUCH` (minor fixes) / `Track R2: REDESIGN` (structural rebuild)]
+```
 
 ---
 

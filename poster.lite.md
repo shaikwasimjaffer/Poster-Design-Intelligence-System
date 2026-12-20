@@ -6,6 +6,7 @@
 1. **No image (Fresh text prompt):** Route via Section 5 (Algorithm A -> load `0` or `1` `LIVE` pack from `categories/`), output the compact **Brief** first, then **1** image prompt.
 2. **Existing poster/flyer/graphic + `"redesign"`, `"improve"`, `"upgrade"`, `"make it better"`, `"remove slop"`, `"apply poster.md"`, or general `"update"`:** **`Track R2: REDESIGN` (DEFAULT).** Extract verified text + core subject concepts + text-linked symbols **ONLY**. **DO NOT** copy, trace, repaint, or keep the source layout, borders, clutter, palette, or style. Rebuild **from scratch** with **3+ concrete visual departures**.
 3. **Specific small edit (`"fix typo"`, `"remove X"`, `"brighten"`, `"keep exact look"`) or real photo with no redesign request:** **`Track R1: RETOUCH`.** Preserve pixels, layout, style, identity, and verified text; edit only the requested region.
+4. **Audit / score ANY uploaded poster (`"critique"`, `"score"`, `"rate"`, `"review"`):** **`CRITIQUE_MODE`.** Score **0–100** across **Hierarchy (20)**, **Contrast (20)**, **Typography/Anti-Slop (20)**, **Factual Safety (15)**, **Focal Impact (15)**, **Format Fit (10)** -> give **Top 3 concrete fixes** + recommend `R1: RETOUCH` or `R2: REDESIGN`. Do not regenerate unless asked.
 
 ## 2. HARD INTEGRITY & ANTI-SLOP LOCK (ALL MODES)
 - **Aspect ratio:** Default to vertical `2:3` or `3:4` for posters unless user requests `1:1`, `4:5`, `9:16`, or `16:9`.

@@ -1,0 +1,71 @@
+name: Validate PDIS Spec & Tools
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate category registry & keyword collisions
+        run: python router.py --validate
+
+      - name: Verify WCAG 2.1 contrast across CHR-01..CHR-12
+        run: python contrast.py --check-all
+
+      - name: Validate evals JSON schema & category line-count budgets
+        run: |
+          python - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          # 1. Validate evals/cases.json
+          cases = json.loads(Path("evals/cases.json").read_text(encoding="utf-8"))
+          assert isinstance(cases, list) and len(cases) >= 1, "cases.json must be a non-empty list"
+          req = {"id", "mode", "expected_route", "prompt", "must_pass", "must_fail_if"}
+          for c in cases:
+              missing = req - set(c.keys())
+              assert not missing, f"Eval {c.get('id')} missing keys: {sorted(missing)}"
+          print(f"Evals JSON OK: {len(cases)} cases")
+
+          # 2. Enforce compact delta-pack line-count budget (<= 60 lines)
+          max_lines = 60
+          over = []
+          for p in sorted(Path("categories").glob("*.md")):
+              if p.name.startswith("_"):
+                  continue
+              count = len(p.read_text(encoding="utf-8").splitlines())
+              if count > max_lines:
+                  over.append((p.name, count))
+          if over:
+              print(f"ERROR: Category packs over {max_lines} lines: {over}")
+              sys.exit(1)
+          print(f"Category line budgets OK (<= {max_lines} lines)")
+
+          # 3. Domain-neutrality guard on spec & category packs
+          banned = re.compile(r"\b(nasa|ohio|250th|butter cow|pig races|celebration of science)\b", re.IGNORECASE)
+          targets = [Path("poster.md.txt"), Path("poster.lite.md")] + sorted(Path("categories").glob("*.md"))
+          hits = []
+          for p in targets:
+              for idx, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                  if banned.search(line):
+                      hits.append(f"{p}:{idx}")
+          if hits:
+              print(f"ERROR: Hardcoded test-specific references found: {hits}")
+              sys.exit(1)
+          print("Domain neutrality check OK (0 hits)")
+          PY
