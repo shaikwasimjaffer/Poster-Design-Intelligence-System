@@ -121,7 +121,7 @@ flowchart TD
 | **Section 0** | Role, architectural boundaries, verbatim/coherence mandates, and automatic mode routing |
 | **Stages 1–5** | Semantic & entropy analysis (`POL`, `SEED`), Visual Schools × Pipelines, Grid/Type/Color/Contrast Lock, Diversity governance, Factual & missing-pillar audit |
 | **Stage 6** | Mandatory output format for **Fresh Design Mode** (Brief → Generation Prompt → Optional Production Notes) |
-| **Stages 7–8** | Intent reading, concrete visual direction, typography & image-model limits, final quality self-check |
+| **Stages 7–8** | Intent reading, **Context-to-Visual Prescription Engine (6 standout power moves)**, typography & anti-slop quality pass |
 | **Stage 9** | **Existing-Image Adaptive Context, Two-Pass Weighting & Single-Image Format Lock** |
 | **Stage 10** | **Fast 50-Category Registry & Dual Lazy-Loading Routing Algorithms** (A: Fresh Text, B: Existing Image) |
 
