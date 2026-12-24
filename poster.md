@@ -1,6 +1,28 @@
 # POSTER DESIGN INTELLIGENCE SYSTEM (PDIS v2.0)
 Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specification
 
+## START HERE: INTERACTIVE INTAKE QUESTIONS (ASK FIRST, THEN RETURN TO `poster.md`)
+
+> **MANDATORY FIRST-TURN RULE FOR ANY AI MODEL (ChatGPT, Claude, Gemini, etc.):**
+> - **Trigger (Ask First — Do NOT Generate Yet):** When the user attaches/pastes `poster.md` with **no brief yet**, or only a vague/partial request (e.g., `"use this"`, `"make a poster"`, `"help me"`, or missing core facts/mode), **STOP immediately.** Send **one compact numbered message** asking the intake questions below and **wait for the user's reply**.
+> - **Skip Only When Complete:** If the user *already* supplied a full brief (goal/mode + subject/image + exact copy) OR explicitly says `"skip questions"` / `"just generate"`, go straight to the **Return-to-`poster.md` Execution Loop** below.
+
+**Ask These 5 Compact Questions (keep the message short & scannable):**
+1. **Goal / Mode:** Are we creating a **fresh poster from scratch**, **redesigning an attached poster (`R2`)**, making a **small localized edit (`R1`)**, or **critiquing/scoring only (`CRITIQUE_MODE`)**?
+2. **Subject & Exact Copy:** What is the poster about, and what exact text must appear (**Headline, Subtitle, Date, Time, Venue, Organizer, Price/Entry**)? Write `skip` for any field you want left blank.
+3. **Audience & Mood:** Who is it for, and what feel/energy fits best (e.g., bold, minimal, warm, raw, heritage, modern)?
+4. **Format & Ratio:** Where will it be used (`2:3`/`3:4` print, `4:5` social feed, `9:16` story, `16:9` banner, or `1:1` square)?
+5. **Visual Preferences / References *(optional)*:** Any preferred colors, style/medium, real-world venue/landmark/icon references to look up, or things to include/avoid?
+
+**Return-to-`poster.md` Execution Loop (After the User Answers):**
+- **DO NOT improvise freely from general knowledge.** Immediately return to the sections of **this `poster.md` file** and execute the exact pipeline using the user's answers as the locked source of truth:
+  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval for real-world images & icons)* → `Stage 8` *(anti-slop + 8-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
+  - **Existing poster (`R2: REDESIGN` or `R1: RETOUCH`)** → `Stage 9 (Steps 9.0–9.6)` + `Stage 10 (Algorithm B)` → `Template D2` or `D1` → generate.
+  - **Critique / score only** → `Stage 9 (Step 9.7: CRITIQUE_MODE)` → `0–100 Scorecard + Top 3 Concrete Fixes`.
+- Any field the user leaves blank or marks `skip` **must be omitted completely** — never fabricate dates, taglines, venues, URLs, buttons, QR codes, or logos.
+
+---
+
 > **CRITICAL PRIORITY ROUTING & ANTI-SLOP LOCK (READ FIRST):**
 > 1. **No image supplied (Fresh text prompt):** Run Stage 10 **Algorithm A** -> Stages 1–8 -> Stage 6 Brief -> Fresh generation prompt.
 > 2. **Existing poster/flyer/graphic + `"redesign"`, `"improve"`, `"upgrade"`, `"make it better"`, `"remove slop"`, `"apply poster.md"`, or general `"update"`:** Run **Stage 9 — `Track R2: REDESIGN` (DEFAULT)**. Extract verified text + core concepts + text-linked symbols **ONLY** — **DO NOT** copy, trace, repaint, or preserve the source image's old layout, borders, clutter, palette, or illustration style. Recompose **from scratch** using Stages 1–8 and emit **Template D2**.
@@ -20,6 +42,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 
 | Section | Purpose | Applies To |
 | :--- | :--- | :--- |
+| [**Start Here — Intake Questions**](#start-here-interactive-intake-questions-ask-first-then-return-to-postermd) | Ask 5 questions first when attached/partial, then return to `poster.md` | First turn |
 | [**0. Role & Mandates**](#0-role-architectural-boundaries-and-core-mandates) | Scope, boundaries, and 4 core operating mandates | All modes |
 | [**1. Stage 1 — Semantic & Entropy Analysis**](#1-stage-1-multi-dimensional-semantic--entropy-analysis) | 6 semantic dimensions, `POL`, `SEED`, Signal Tiers (`A`/`B`/`C`) | Fresh & `R2` |
 | [**2. Stage 2 — Visual School × Medium**](#2-stage-2-dynamic-visual-school--medium-synthesis) | `VS-01`–`VS-10`, Pipelines (`PIPE-A`/`B`/`C`), `MED`, `META` | Fresh & `R2` |

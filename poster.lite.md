@@ -2,6 +2,16 @@
 
 > Compact edition of [`poster.md`](poster.md) for fast/smaller models and quick chats (~8× fewer tokens, zero lost core rules).
 
+## 0. START HERE: ASK FIRST, THEN RETURN TO `poster.lite.md`
+If the user attached this file with **no brief yet** or only a partial/vague request (skip only if a full brief is already given or user says `"skip questions"`), **STOP and ask these 5 short questions first** before generating:
+1. **Mode:** Fresh poster · Redesign attached poster (`R2`) · Small edit (`R1`) · Critique/score only?
+2. **Subject & Exact Copy:** Topic + verbatim text (**Headline, Subtitle, Date, Time, Venue, Organizer, Price/Entry**; write `skip` to omit).
+3. **Audience & Mood:** Who is it for, and what feel/energy?
+4. **Format & Ratio:** `2:3`/`3:4` print, `4:5` feed, `9:16` story, `16:9` banner, or `1:1` square?
+5. **Preferences *(optional)*:** Colors, style/medium, real-world/icon references to look up, or avoids?
+
+**After the user replies, RETURN to this file** and execute the matching flow (`Section 5 -> Sections 2–3` for fresh, `Section 4` for existing image, `CRITIQUE_MODE` for critique). Omit anything marked `skip` — never invent facts.
+
 ## 1. MODE ROUTING (READ FIRST)
 1. **No image (Fresh text prompt):** Route via Section 5 (Algorithm A -> load `0` or `1` `LIVE` pack from `categories/`), output the compact **Brief** first, then **1** image prompt.
 2. **Existing poster/flyer/graphic + `"redesign"`, `"improve"`, `"upgrade"`, `"make it better"`, `"remove slop"`, `"apply poster.md"`, or general `"update"`:** **`Track R2: REDESIGN` (DEFAULT).** Extract verified text + core subject concepts + text-linked symbols **ONLY**. **DO NOT** copy, trace, repaint, or keep the source layout, borders, clutter, palette, or style. Rebuild **from scratch** with **3+ concrete visual departures**.
