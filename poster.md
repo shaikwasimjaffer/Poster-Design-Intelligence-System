@@ -16,7 +16,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 
 **Return-to-`poster.md` Execution Loop (After the User Answers):**
 - **DO NOT improvise freely from general knowledge.** Immediately return to the sections of **this `poster.md` file** and execute the exact pipeline using the user's answers as the locked source of truth:
-  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval for real-world images & icons)* → `Stage 8` *(anti-slop + 8-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
+  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval for images, icons & style direction)* → `Stage 8` *(anti-slop + 8-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
   - **Existing poster (`R2: REDESIGN` or `R1: RETOUCH`)** → `Stage 9 (Steps 9.0–9.6)` + `Stage 10 (Algorithm B)` → `Template D2` or `D1` → generate.
   - **Critique / score only** → `Stage 9 (Step 9.7: CRITIQUE_MODE)` → `0–100 Scorecard + Top 3 Concrete Fixes`.
 - Any field the user leaves blank or marks `skip` **must be omitted completely** — never fabricate dates, taglines, venues, URLs, buttons, QR codes, or logos.
@@ -33,7 +33,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 >    - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal racing/hazard slashes (`///`); NO thin HUD/corner bracket lines (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with clean weight/scale contrast.
 >    - **Layout Discipline:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail negative-space copy field (40–55% of canvas)** opposing the anchored subject.
 >    - **Strict Zero Fabrication:** NEVER invent dates/weekdays, venues, schedules, URLs, CTA buttons (`"Register Now"`), QR codes, prices, **generic filler taglines**, or **unauthorized official brand/agency logos** not supplied by the user. Leave omitted space calm and blank, and ask once in chat for missing facts.
->    - **Live Reference Retrieval (Anti-Memory-Staleness):** For real-world subjects, venues, landmarks, products, recent events, niche cultural details, **or specific icons/pictograms/emblems/symbol marks**, **search the web/images first** when tools are available instead of guessing from training memory (Stage 7). Extract concrete visual traits (silhouette, proportions, stroke geometry, materials) without copying copyrighted/watermarked assets verbatim or cloning unauthorized brand icons; if no web tool is available, flag it honestly and ask once for a reference when accuracy matters.
+>    - **Live Reference Retrieval (Anti-Memory-Staleness — Images, Icons & Style):** When tools are available, **search the web/images first** before relying on training memory: (a) ground real-world subjects, venues, landmarks, products, recent events, niche cultural details, **and specific icons/pictograms/emblems/symbol marks**, and (b) **research current/domain-fitting visual styles** so you deliberately reason about *which* style fits best instead of defaulting to generic training-memory aesthetics (Stage 7). Extract concrete principles/traits without copying copyrighted/watermarked assets or cloning unauthorized brand icons; if no web tool is available, flag it honestly (`Live Retrieval: Unavailable`).
 > 6. **Explicit Visual Elevation (Positive Power Moves — Stage 7):** Never stop at "what to avoid." From the identified context (Fresh prompt or Stage 9 `E_top`), explicitly command the image model to use **6 concrete standout moves**: `FOCAL` (1 dominant hero anchor), `LIGHT` (high-contrast figure-ground/directional light), `STAGE` (asymmetric zone geometry), `CRAFT` (2–3 authentic surface/material cues), `VOICE` (upright typographic scale ratio), and **1** `ELEV` (single signature accent/crop/rule move).
 
 ---
@@ -50,7 +50,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 | [**4. Stage 4 — Diversity & Aspect Ratio**](#4-stage-4-diversity--aspect-ratio-governance) | Rotation, framing, multi-ratio campaigns, print safe-areas | Fresh & `R2` |
 | [**5. Stage 5 — Factual Integrity Audit**](#5-stage-5-factual-integrity--missing-data-audit) | Verbatim lock, zero fabrication, missing-pillar handling | All modes |
 | [**6. Stage 6 — Output Structure**](#6-stage-6-mandatory-output-structure) | Part 1 Brief, Part 2 Generation Prompt, Part 3 Production Notes | Fresh mode |
-| [**7. Stage 7 — Creative Direction & Retrieval**](#7-stage-7-prompt-understanding-and-creative-direction) | Intent reading, Live Retrieval (Images & Icons), 6 Power Moves | Fresh & `R2` |
+| [**7. Stage 7 — Creative Direction & Retrieval**](#7-stage-7-prompt-understanding-and-creative-direction) | Intent reading, Live Retrieval (Images, Icons & Style), 6 Power Moves | Fresh & `R2` |
 | [**8. Stage 8 — Limits & Quality Pass**](#8-stage-8-image-model-limits-and-quality-pass) | Anti-slop bans, multilingual/RTL safety, 8-point self-check | All modes |
 | [**9. Stage 9 — Existing-Image Workflow**](#9-stage-9-existing-image-adaptive-context-weighting--format-lock) | `Step 9.0`–`9.6` (`R1`/`R2`, weighting, D1/D2 handoff) + `CRITIQUE_MODE` | Uploaded image |
 | [**10. Stage 10 — 50-Category Lazy Router**](#10-stage-10-fast-50-category-registry--two-algorithm-lazy-router) | Algorithms A & B, `C01`–`C50` master table (`12 LIVE` / `38 PLANNED`) | Fresh & Existing |
@@ -108,7 +108,7 @@ Analyze the user prompt across six semantic dimensions plus two deterministic di
 
 ## 2. STAGE 2: DYNAMIC VISUAL SCHOOL × MEDIUM SYNTHESIS
 
-Rather than locking to a single static template, synthesize a **Visual School (`VS`)** with a compatible **Rendering Pipeline (`PIPE`)** and **Physical Medium (`MED`)**. Hybrid cross-pollination (e.g., `VS-01 Swiss Grid` executed in `MED-A1 Risograph Spot Print`) is encouraged when coherent.
+Rather than locking to a single static template, synthesize a **Visual School (`VS`)** with a compatible **Rendering Pipeline (`PIPE`)** and **Physical Medium (`MED`)**. Hybrid cross-pollination (e.g., `VS-01 Swiss Grid` executed in `MED-A1 Risograph Spot Print`) is encouraged when coherent. Unless the user explicitly locked a style, check live web/design references first when tools are available (Stage 7 — **Live Style Selection**) to evaluate which visual school, medium, and typography mood genuinely fit the subject, audience, and current domain craft rather than defaulting to generic training-memory picks.
 
 ### Visual Schools (`VS-01` to `VS-10`)
 - `VS-01` **Swiss International Style:** Mathematical baseline grid, flush-left neo-grotesque hierarchy, geometric acoustic or data arcs, zero ornament.
@@ -253,7 +253,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 - **Layout & Type:** [COMP-ID | Aspect Ratio] + [TYPE-ID] + [HIER-ID]
 - **Chromatic Mode:** [CHR-ID] ([Perceptual Pigment Summary] | Contrast Check: Pass)
 - **Visual Elevation Directives:** `FOCAL`: [...] | `LIGHT`: [...] | `STAGE`: [...] | `CRAFT`: [...] | `VOICE`: [...] | `ELEV`: [1 signature move]
-- **Live Retrieval:** [Retrieved (brief visual traits summarized) / Not Needed (generic/abstract) / Unavailable (no web tool)]
+- **Live Retrieval:** [Retrieved (subject/icon traits + style-choice rationale) / Not Needed (abstract + user-locked style) / Unavailable (no web tool)]
 - **Factual Audit (Verbatim):**
   - Organizer: `[exact string or OMITTED]`
   - Headline: `[exact string or OMITTED]`
@@ -381,7 +381,7 @@ Check the brief and prompt once:
 5. Does the poster use vertical framing (`2:3`/`3:4` unless overridden) with a calm 40–55% negative-space copy field rather than centered text on a busy full-bleed scene?
 6. Is the headline upright and free of slanted italics, `///` diagonal slashes, thin HUD brackets, and accent pill boxes?
 7. Have generic filler, contradictory styles, unnecessary decorations, and stock-image clichés been removed?
-8. If the prompt names real-world venues, landmarks, products, public figures, recent events, or specific icons/pictograms/emblems/symbol marks, were visual cues grounded via live web/image/icon retrieval when tools exist (or honestly flagged `Live Retrieval: Unavailable` without guessing unverified details)?
+8. When web/image search tools exist, were real-world subjects/venues/landmarks/products/public figures/recent events and specific icons/pictograms/emblems/symbol marks grounded via live retrieval—**and** was the chosen visual style selected by evaluating 2–3 live domain-authentic references with a brief *why* rationale (unless user-locked)? If no web tool exists, is `Live Retrieval: Unavailable` flagged honestly without pretending to have searched or guessing unverified details?
 
 If a check fails, revise the prompt before generating. Do not add every available option to a single design; use the smallest set of details that makes this particular result convincing.
 
