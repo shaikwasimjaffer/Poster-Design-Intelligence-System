@@ -58,7 +58,7 @@ jobs:
 
           # 3. Domain-neutrality guard on spec & category packs
           banned = re.compile(r"\b(nasa|ohio|250th|butter cow|pig races|celebration of science)\b", re.IGNORECASE)
-          targets = [Path("poster.md.txt"), Path("poster.lite.md")] + sorted(Path("categories").glob("*.md"))
+          targets = [Path("poster.md"), Path("poster.lite.md")] + sorted(Path("categories").glob("*.md"))
           hits = []
           for p in targets:
               for idx, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):

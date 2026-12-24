@@ -3,7 +3,7 @@
 PDIS v2.0 — WCAG 2.1 Contrast Checker & Palette Auditor.
 
 Zero external dependencies (Python 3.9+ stdlib only).
-Reads CHR-01..CHR-12 directly from poster.md.txt as the single source of truth.
+Reads CHR-01..CHR-12 directly from poster.md as the single source of truth.
 
 Usage:
   python contrast.py --check-all
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SPEC_PATH = ROOT / "poster.md.txt"
+SPEC_PATH = ROOT / "poster.md"
 
 HEX_RE = re.compile(r"^#?([0-9a-fA-F]{6}|[0-9a-fA-F]{3})$")
 CHR_RE = re.compile(
@@ -162,7 +162,7 @@ def check_pair(bg: str, fg: str, as_json: bool = False) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="PDIS v2.0 WCAG 2.1 contrast checker")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--check-all", action="store_true", help="Audit all 12 CHR palettes in poster.md.txt")
+    group.add_argument("--check-all", action="store_true", help="Audit all 12 CHR palettes in poster.md")
     group.add_argument("--pair", nargs=2, metavar=("BG", "FG"), help="Check contrast ratio of any two #HEX colors")
     parser.add_argument("--json", action="store_true", help="Emit JSON output")
     args = parser.parse_args()

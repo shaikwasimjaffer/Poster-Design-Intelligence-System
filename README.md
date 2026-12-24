@@ -7,7 +7,7 @@
 *A declarative, model-agnostic specification for fresh poster generation, weighted existing-image redesign, and low-latency category routing.*
 
 <p>
-  <a href="poster.md.txt"><img src="https://img.shields.io/badge/Spec-PDIS%20v2.0-181818?style=for-the-badge" alt="PDIS v2.0 Spec"></a>
+  <a href="poster.md"><img src="https://img.shields.io/badge/Spec-PDIS%20v2.0-181818?style=for-the-badge" alt="PDIS v2.0 Spec"></a>
   <a href="poster.lite.md"><img src="https://img.shields.io/badge/Lite-Fast%20Edition-B84A14?style=for-the-badge" alt="PDIS Lite"></a>
   <a href=".github/workflows/validate.yml"><img src="https://github.com/shaikwasimjaffer/Poster-Design-Intelligence-System/actions/workflows/validate.yml/badge.svg" alt="Validate PDIS Spec & Tools"></a>
   <a href="#category-packs-12-live--38-planned"><img src="https://img.shields.io/badge/Categories-12%20Live%20%2F%2050%20Registry-103460?style=for-the-badge" alt="12 Live of 50 Categories"></a>
@@ -37,7 +37,7 @@
 
 Ask an AI model to *"make a poster for my open mic night"* and it usually defaults to the same failure modes: glowing neon gradients, fake `"FREE ENTRY"` stickers, invented QR codes, broken spelling, and unreadable contrast.
 
-**PDIS v2.0 fixes this at the prompt-architecture level.** Drop [`poster.md.txt`](poster.md.txt) into any AI model and it acts like an Executive Art Director before generating a single pixel—locking every verified string, choosing one coherent physical medium, checking contrast, and handling **both** new posters and existing-image updates through a fast, modular routing system.
+**PDIS v2.0 fixes this at the prompt-architecture level.** Drop [`poster.md`](poster.md) into any AI model and it acts like an Executive Art Director before generating a single pixel—locking every verified string, choosing one coherent physical medium, checking contrast, and handling **both** new posters and existing-image updates through a fast, modular routing system.
 
 | Capability | Unstructured AI Prompt | PDIS v2.0 |
 | :--- | :--- | :--- |
@@ -55,13 +55,13 @@ Ask an AI model to *"make a poster for my open mic night"* and it usually defaul
 
 Zero installs, zero dependencies, zero API keys required. Pick the spec edition that fits your model:
 
-- **[`poster.md.txt`](poster.md.txt)** — Full PDIS v2.0 specification (maximum depth & edge-case rigor).
+- **[`poster.md`](poster.md)** — Full PDIS v2.0 specification (maximum depth & edge-case rigor).
 - **[`poster.lite.md`](poster.lite.md)** — Fast compact edition (~8× fewer tokens, higher compliance on smaller/faster models).
 - **[`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md)** — Exact tips for ChatGPT, Gemini/Imagen, Midjourney/Flux/Ideogram, and Canva/Figma overlays.
 
 ### Option 1 — Fresh Poster (under 60 seconds)
 
-1. Upload [`poster.md.txt`](poster.md.txt) (or paste its contents into custom/system instructions).
+1. Upload [`poster.md`](poster.md) (or paste its contents into custom/system instructions).
 2. *(Optional, recommended)* Upload the live packs from [`categories/`](categories/) — the router automatically reads **at most one** matching file.
 3. Send your raw event details in plain English:
 
@@ -77,7 +77,7 @@ Venue: The Corner Cafe
 
 ### Option 2 — Update or Redesign an Existing Image
 
-1. Provide [`poster.md.txt`](poster.md.txt) (+ optional `categories/*.md` packs).
+1. Provide [`poster.md`](poster.md) (+ optional `categories/*.md` packs).
 2. Attach or reference your existing image with your goal:
 
 ```text
@@ -91,7 +91,7 @@ but keep the musician's face, guitar, and event title unchanged.
 
 ### Option 3 — API / Agentic Low-Latency Pipelines
 
-Pre-run **Algorithm A** (`RouteFreshCategory`) locally against the 50-row table in Stage 10, then inject **only** `poster.md.txt` + the single matched `categories/<name>.md` file into your model call. In Existing-Image Mode, feed Stage 9's `E_top` list into **Algorithm B** (`RouteImageCategory`) before running Pass 2.
+Pre-run **Algorithm A** (`RouteFreshCategory`) locally against the 50-row table in Stage 10, then inject **only** `poster.md` + the single matched `categories/<name>.md` file into your model call. In Existing-Image Mode, feed Stage 9's `E_top` list into **Algorithm B** (`RouteImageCategory`) before running Pass 2.
 
 ---
 
@@ -119,7 +119,7 @@ flowchart TD
   <img src="images/workflow-overview.jpg" alt="Four-step PDIS v2.0 fresh poster workflow: Analyze and Audit, Pick Style and Medium, Lock Grid and Color, Brief First Then Art" width="100%">
 </p>
 
-### Stage-by-Stage Map (`poster.md.txt`)
+### Stage-by-Stage Map (`poster.md`)
 
 | Section | Role |
 | :--- | :--- |
@@ -160,11 +160,11 @@ Rather than hardcoding what an image "should" be or slapping a fresh poster temp
 
 ## Category Packs (`12 Live` / `38 Planned`)
 
-Category filenames are **intentionally broad and single-word** (`sports.md`, `movie.md`, `education.md`) so the top-level registry stays clean, durable, and low-token. Deep personalization lives inside [`poster.md.txt`](poster.md.txt) and each pack's **Sub-Genre Personalization Matrix**.
+Category filenames are **intentionally broad and single-word** (`sports.md`, `movie.md`, `education.md`) so the top-level registry stays clean, durable, and low-token. Deep personalization lives inside [`poster.md`](poster.md) and each pack's **Sub-Genre Personalization Matrix**.
 
 ### Low-Latency Routing Rules
 
-- **Never reads all 50 files:** Scans only the compact `C01`–`C50` index table in `poster.md.txt` (or `poster.lite.md`).
+- **Never reads all 50 files:** Scans only the compact `C01`–`C50` index table in `poster.md` (or `poster.lite.md`).
 - **Silent shortlist (`<= 3`):** Evaluates at most 3 candidates internally; outputs only a **1-line `Category Route:` badge**.
 - **Lazy top-1 load (`0` or `1` read):** Opens a `.md` pack only when marked `LIVE` **and** accessible in the session; falls back instantaneously to base PDIS on `PLANNED`, unattached, or weak matches (`score < 2.0` fresh / `< 2.5` existing image).
 - **Tiny delta payloads:** Each live pack is `3.2–4.2 KB` with zero duplicated base rules.
@@ -191,7 +191,7 @@ Category filenames are **intentionally broad and single-word** (`sports.md`, `mo
 
 `C11` `health.md` · `C12` `travel.md` · `C14` `finance.md` · `C15` `marketing.md` · `C16` `comedy.md` · `C17` `dance.md` · `C18` `theatre.md` · `C19` `literature.md` · `C20` `photography.md` · `C21` `design.md` · `C22` `wedding.md` · `C23` `party.md` · `C25` `beauty.md` · `C26` `realestate.md` · `C27` `automotive.md` · `C28` `nature.md` · `C29` `charity.md` · `C30` `politics.md` · `C31` `law.md` · `C32` `religion.md` · `C33` `family.md` · `C34` `pets.md` · `C35` `history.md` · `C36` `media.md` · `C37` `drinks.md` · `C38` `agriculture.md` · `C39` `careers.md` · `C40` `fitness.md` · `C41` `crafts.md` · `C42` `social.md` · `C43` `shopping.md` · `C44` `hospitality.md` · `C45` `holiday.md` · `C46` `awards.md` · `C47` `community.md` · `C48` `engineering.md` · `C49` `safety.md` · `C50` `lifestyle.md`
 
-See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **Stage 10**.
+See the full trigger keyword stems in [`poster.md`](poster.md) under **Stage 10**.
 
 </details>
 
@@ -200,7 +200,7 @@ See the full trigger keyword stems in [`poster.md.txt`](poster.md.txt) under **S
 ## Tools & Evals
 
 ### Local Category Router (`router.py`)
-Stdlib-only Python CLI that parses the `C01`–`C50` table directly from `poster.md.txt` (zero duplicate config, `< 5 ms` lookup, zero LLM tokens):
+Stdlib-only Python CLI that parses the `C01`–`C50` table directly from `poster.md` (zero duplicate config, `< 5 ms` lookup, zero LLM tokens):
 
 ```bash
 # Route a fresh text prompt (Algorithm A)
@@ -217,7 +217,7 @@ python router.py --validate
 Upload **any** poster (PDIS-made or not) and say `"critique this poster"` or `"score this"`. Returns a **0–100 scorecard** across **Hierarchy (20)**, **Contrast (20)**, **Typography/Anti-Slop (20)**, **Factual Integrity (15)**, **Focal Impact (15)**, and **Format Fit (10)** — plus the **Top 3 Concrete Fixes** and whether to run `R1: RETOUCH` or `R2: REDESIGN`.
 
 ### WCAG Contrast Checker (`contrast.py`)
-Stdlib-only WCAG 2.1 luminance & contrast auditor reading `CHR-01`–`CHR-12` directly from `poster.md.txt`:
+Stdlib-only WCAG 2.1 luminance & contrast auditor reading `CHR-01`–`CHR-12` directly from `poster.md`:
 
 ```bash
 # Audit all 12 built-in PDIS palettes (BG/Ink, BG/Accent, Ink/Accent)
@@ -282,11 +282,11 @@ Runs automatically on every push and PR to `main`:
 
 <details>
 <summary><strong>Why are category files named <code>sports.md</code> and <code>movie.md</code> instead of narrow niches?</strong></summary>
-<p>Broad single-word filenames keep the 50-category registry small, fast to scan, and non-overlapping. Sub-genre nuances (e.g., <em>campus 5K</em> vs. <em>floodlit league derby</em>) are handled by <code>poster.md.txt</code> plus the Sub-Genre Personalization Matrix inside each pack.</p>
+<p>Broad single-word filenames keep the 50-category registry small, fast to scan, and non-overlapping. Sub-genre nuances (e.g., <em>campus 5K</em> vs. <em>floodlit league derby</em>) are handled by <code>poster.md</code> plus the Sub-Genre Personalization Matrix inside each pack.</p>
 </details>
 
 <details>
-<summary><strong>Can I paste Stage 9's output into another AI that has never seen <code>poster.md.txt</code>?</strong></summary>
+<summary><strong>Can I paste Stage 9's output into another AI that has never seen <code>poster.md</code>?</strong></summary>
 <p>Yes. Stage 9 Part D translates every internal ID, score, and hex reference into plain, self-contained visual language with an explicit single-image scope rule.</p>
 </details>
 
@@ -308,7 +308,7 @@ Runs automatically on every push and PR to `main`:
 Poster-Design-Intelligence-System/
 ├── .github/workflows/
 │   └── validate.yml          # CI checks: router, WCAG contrast, evals JSON, line budgets, neutrality
-├── poster.md.txt             # Full PDIS v2.0 specification (Stages 1–10 + CRITIQUE_MODE)
+├── poster.md             # Full PDIS v2.0 specification (Stages 1–10 + CRITIQUE_MODE)
 ├── poster.lite.md            # Compact fast edition (~8× fewer tokens)
 ├── router.py                 # Local Stage 10 router & registry validator (stdlib only)
 ├── contrast.py               # WCAG 2.1 contrast auditor for CHR-01..12 & custom #HEX pairs
@@ -362,7 +362,7 @@ Poster-Design-Intelligence-System/
 Contributions—especially new broad packs from `C11`–`C50`—are welcome!
 
 1. Copy [`categories/_TEMPLATE.md`](categories/_TEMPLATE.md) to `categories/<exact-name-from-Stage-10-table>.md` (keep it broad and single-word, `<= ~55 lines`, delta-only).
-2. Flip its status from `PLANNED` to `LIVE` in [`poster.md.txt`](poster.md.txt), [`poster.lite.md`](poster.lite.md), and the **Live Packs** table in this `README.md` in the same pull request.
+2. Flip its status from `PLANNED` to `LIVE` in [`poster.md`](poster.md), [`poster.lite.md`](poster.lite.md), and the **Live Packs** table in this `README.md` in the same pull request.
 3. Run `python router.py --validate` to verify 50 rows, file sync, and zero keyword collisions.
 4. Keep anti-trigger references pointing to valid `C01`–`C50` IDs and avoid test-specific hardcoded examples.
 

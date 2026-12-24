@@ -1,7 +1,7 @@
 # Category Pack C01 — Sports
 
 - **File:** `categories/sports.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL sports (matches, leagues, races, athletics, combat, water, outdoor, campus, and amateur events). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL sports (matches, leagues, races, athletics, combat, water, outdoor, campus, and amateur events). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `match day`, `half marathon`, `5k run`, `10k run`, `sports day`, `world cup`, `championship final`, `trail run`, `title fight`, `league opener`

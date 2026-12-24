@@ -358,7 +358,7 @@ This stage runs a **closed-loop 6-step workflow**:
 2. Run a **two-pass weighted salience algorithm** so the highest-weight elements determine the image's context bottom-up (**Step 9.2**).
 3. **Revert back** into this document's existing framework (Stages 1–5 & 7–8) as a diagnostic lens to detect coherence issues and missed elements (**Step 9.3**).
 4. Compile an **Image-Specific Format Lock** scoped strictly to this single image (**Step 9.4**).
-5. Emit a **platform-agnostic handoff packet** in plain visual language so ChatGPT or any other AI model can execute the exact update format for this image—even without loading `poster.md.txt` (**Step 9.5**).
+5. Emit a **platform-agnostic handoff packet** in plain visual language so ChatGPT or any other AI model can execute the exact update format for this image—even without loading `poster.md` (**Step 9.5**).
 6. Verify the edited output against the weighted anchors and format lock (**Step 9.6**).
 
 ### Input & Edge-Case Guards
@@ -551,7 +551,7 @@ Emit Parts A–D in order before executing any edit or calling an image generato
 
 **Part D — Portable Cross-Platform AI Handoff Prompt (ChatGPT or Any AI Model)**
 
-**CRITICAL TRANSLATION RULE:** Strip **every** internal code (`VS-*`, `COMP-*`, `CHR-*`, `MODE-*`, `C01`–`C50`, `categories/*.md`, `E_top`, `P=4.1`, `w_final`), every raw `#HEX` code, and every invented coordinate before writing Part D. Write purely in direct, self-contained, plain visual language so **any** AI model—even one that has never seen `poster.md.txt`—executes the right track accurately. **Emit ONLY the one template matching the selected track (D1 OR D2—not both).**
+**CRITICAL TRANSLATION RULE:** Strip **every** internal code (`VS-*`, `COMP-*`, `CHR-*`, `MODE-*`, `C01`–`C50`, `categories/*.md`, `E_top`, `P=4.1`, `w_final`), every raw `#HEX` code, and every invented coordinate before writing Part D. Write purely in direct, self-contained, plain visual language so **any** AI model—even one that has never seen `poster.md`—executes the right track accurately. **Emit ONLY the one template matching the selected track (D1 OR D2—not both).**
 
 - **Template D1 — `Track R1: RETOUCH` (Use ONLY for localized edits or preserving a real photo):**
 
@@ -652,12 +652,12 @@ Activate whenever the user uploads **any** poster (PDIS-made or not) and asks to
 
 ## 10. STAGE 10: FAST 50-CATEGORY REGISTRY & TWO-ALGORITHM LAZY ROUTER
 
-This stage connects `poster.md.txt` to **broad, single-word category delta packs** (`categories/<broad-name>.md`, e.g., `sports.md`, `movie.md`, `education.md`). Keeping filenames broad avoids narrow, brittle categories; all deep personalization (sub-genre, audience, visual school, palette, and existing-image tailoring) happens inside `poster.md.txt` **plus** the sub-genre matrix inside the single matched category `.md` file. The registry lists all **50 famous broad categories** so any AI model routes accurately in **one glance** without reading all 50 files. Currently **12 packs are `LIVE`** on disk (`C01`–`C10`, `C13`, `C24`) and **38 are `PLANNED`** for drop-in expansion.
+This stage connects `poster.md` to **broad, single-word category delta packs** (`categories/<broad-name>.md`, e.g., `sports.md`, `movie.md`, `education.md`). Keeping filenames broad avoids narrow, brittle categories; all deep personalization (sub-genre, audience, visual school, palette, and existing-image tailoring) happens inside `poster.md` **plus** the sub-genre matrix inside the single matched category `.md` file. The registry lists all **50 famous broad categories** so any AI model routes accurately in **one glance** without reading all 50 files. Currently **12 packs are `LIVE`** on disk (`C01`–`C10`, `C13`, `C24`) and **38 are `PLANNED`** for drop-in expansion.
 
 ### Low-Latency Execution Rules (Mandatory for Speed Across All Models)
 1. **Never Read All 50 Files:** Scan only the compact index table below in memory.
 2. **Shortlist `<= 3` Silently:** Filter to at most 3 matching candidates in one pass; never score or print all 50 rows in the output.
-3. **Lazy Load at Most `1` File:** Open/read `categories/<winner>.md` **only** when `Status == LIVE` **and** the file is actually accessible/attached in the current session. Otherwise use **0 file reads** and proceed directly with base `poster.md.txt` (zero stall, zero retry loop).
+3. **Lazy Load at Most `1` File:** Open/read `categories/<winner>.md` **only** when `Status == LIVE` **and** the file is actually accessible/attached in the current session. Otherwise use **0 file reads** and proceed directly with base `poster.md` (zero stall, zero retry loop).
 4. **Reuse `E_top` in Existing-Image Mode:** Algorithm B reuses Stage 9 Pass 1's weighted element list—never run a second image-inspection pass.
 5. **1-Line Routing Output Overhead:** Print only the single `Category Route:` line inside Stage 6 / Stage 9 Part B (never dump the loaded category `.md` file into the final answer).
 
@@ -812,6 +812,6 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
 ### Adding Future Packs (`38 PLANNED`) & Cross-Platform Usage
 - **Drop-in expansion:** Create `categories/<exact-name-from-table>`, flip its status from `PLANNED` to `LIVE`, and keep each file compact (`<= ~60 lines` delta-only: broad triggers, sub-genre personalization matrix, Stage 9 anchor priors, missed-element checklist, anti-clichés, fresh/update micro-directives).
 - **Works everywhere at low latency:**
-  - **Only `poster.md.txt` pasted/uploaded:** routes cleanly with `0` file reads (`BASE` / `Not Attached` fallback).
-  - **`poster.md.txt` + 12 live packs (or all 50 later) uploaded in ChatGPT / Claude / Gemini:** model scans the single compact registry, opens **only 1** matching pack, and produces a sharper, faster result.
-  - **Agentic/API tool pipelines:** pre-run [`router.py`](router.py) (Algorithms A & B) locally in `< 5 ms` with zero LLM tokens, then inject **only** the winning `categories/*.md` file alongside `poster.md.txt` (or [`poster.lite.md`](poster.lite.md) for fast/smaller models). See [`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md) for tool-specific tips.
+  - **Only `poster.md` pasted/uploaded:** routes cleanly with `0` file reads (`BASE` / `Not Attached` fallback).
+  - **`poster.md` + 12 live packs (or all 50 later) uploaded in ChatGPT / Claude / Gemini:** model scans the single compact registry, opens **only 1** matching pack, and produces a sharper, faster result.
+  - **Agentic/API tool pipelines:** pre-run [`router.py`](router.py) (Algorithms A & B) locally in `< 5 ms` with zero LLM tokens, then inject **only** the winning `categories/*.md` file alongside `poster.md` (or [`poster.lite.md`](poster.lite.md) for fast/smaller models). See [`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md) for tool-specific tips.

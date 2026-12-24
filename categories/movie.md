@@ -1,7 +1,7 @@
 # Category Pack C02 — Movie
 
 - **File:** `categories/movie.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL cinema and moving-image releases (features, indie films, screenings, premieres, documentaries, short films, festivals, retrospectives). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL cinema and moving-image releases (features, indie films, screenings, premieres, documentaries, short films, festivals, retrospectives). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `film festival`, `movie night`, `short film`, `outdoor screening`, `world premiere`, `director q&a`, `opening night`, `special screening`, `double feature`, `box office`

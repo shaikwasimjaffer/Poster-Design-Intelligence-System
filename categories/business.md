@@ -1,7 +1,7 @@
 # Category Pack C07 — Business
 
 - **File:** `categories/business.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL business, startup, corporate, trade, launch, executive, and commercial announcements. Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL business, startup, corporate, trade, launch, executive, and commercial announcements. Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `product launch`, `pitch night`, `annual report`, `grand opening`, `panel discussion`, `investor briefing`, `founder meetup`, `trade show`

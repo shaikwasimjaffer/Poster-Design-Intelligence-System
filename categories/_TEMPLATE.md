@@ -1,9 +1,9 @@
 # Category Pack Cxx — [Broad Single-Word Category Name]
 
-<!-- Copy this template to categories/<exact-name-from-Stage-10-table>.md. Keep <= ~55 lines, delta-only (never duplicate poster.md.txt rules), and flip PLANNED -> LIVE in poster.md.txt, poster.lite.md, and README.md in the same commit. Run `python router.py --validate` before opening a PR. -->
+<!-- Copy this template to categories/<exact-name-from-Stage-10-table>.md. Keep <= ~55 lines, delta-only (never duplicate poster.md rules), and flip PLANNED -> LIVE in poster.md, poster.lite.md, and README.md in the same commit. Run `python router.py --validate` before opening a PR. -->
 
 - **File:** `categories/<name>.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL [category] visuals and events ([list 6–10 sub-genres concisely]). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL [category] visuals and events ([list 6–10 sub-genres concisely]). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `[2-word phrase]`, `[2-word phrase]`, `[2-word phrase]`

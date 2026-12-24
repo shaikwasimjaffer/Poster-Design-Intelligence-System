@@ -1,7 +1,7 @@
 # Category Pack C06 — Technology
 
 - **File:** `categories/technology.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL tech projects and events (hackathons, AI/ML events, software releases, developer meetups, cloud/systems talks, robotics demos, hardware/app launches). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL tech projects and events (hackathons, AI/ML events, software releases, developer meetups, cloud/systems talks, robotics demos, hardware/app launches). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `developer meetup`, `demo day`, `open source`, `ai summit`, `build sprint`, `tech conference`, `release notes`, `api workshop`

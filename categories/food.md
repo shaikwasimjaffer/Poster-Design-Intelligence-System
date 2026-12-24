@@ -1,7 +1,7 @@
 # Category Pack C05 — Food
 
 - **File:** `categories/food.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL culinary and dining visuals (restaurants, cafes, coffee, bakeries, street food, menus, pop-up dinners, food festivals, catering, recipes, culinary products). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL culinary and dining visuals (restaurants, cafes, coffee, bakeries, street food, menus, pop-up dinners, food festivals, catering, recipes, culinary products). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `coffee shop`, `pop-up dinner`, `tasting menu`, `supper club`, `brunch special`, `chef table`, `street food`, `food truck`, `cooking class`, `grand tasting`

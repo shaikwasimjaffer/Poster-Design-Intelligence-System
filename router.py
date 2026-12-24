@@ -3,7 +3,7 @@
 PDIS v2.0 Stage 10 — Fast Local Category Router & Registry Validator.
 
 Zero external dependencies (Python 3.9+ stdlib only).
-Reads the C01–C50 table directly from poster.md.txt so there is ONE source of truth.
+Reads the C01–C50 table directly from poster.md so there is ONE source of truth.
 
 Usage:
   python router.py --fresh "acoustic open mic night at the campus cafe"
@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SPEC_PATH = ROOT / "poster.md.txt"
+SPEC_PATH = ROOT / "poster.md"
 LITE_PATH = ROOT / "poster.lite.md"
 CATEGORIES_DIR = ROOT / "categories"
 

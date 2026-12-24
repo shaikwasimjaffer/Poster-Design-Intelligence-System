@@ -1,6 +1,6 @@
 # PDIS v2.0 — LITE (Fast High-Compliance Edition)
 
-> Compact edition of [`poster.md.txt`](poster.md.txt) for fast/smaller models and quick chats (~8× fewer tokens, zero lost core rules).
+> Compact edition of [`poster.md`](poster.md) for fast/smaller models and quick chats (~8× fewer tokens, zero lost core rules).
 
 ## 1. MODE ROUTING (READ FIRST)
 1. **No image (Fresh text prompt):** Route via Section 5 (Algorithm A -> load `0` or `1` `LIVE` pack from `categories/`), output the compact **Brief** first, then **1** image prompt.

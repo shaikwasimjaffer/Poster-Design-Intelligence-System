@@ -1,7 +1,7 @@
 # Category Pack C24 — Festival
 
 - **File:** `categories/festival.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL festivals, fairs, carnivals, expos, parades, cultural showcases, state/county fairs, and multi-attraction public gatherings. Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL festivals, fairs, carnivals, expos, parades, cultural showcases, state/county fairs, and multi-attraction public gatherings. Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `state fair`, `county fair`, `cultural festival`, `street festival`, `summer fest`, `arts festival`, `food festival`, `annual fair`, `night market`, `campus fest`

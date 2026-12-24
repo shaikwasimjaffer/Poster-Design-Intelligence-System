@@ -1,11 +1,11 @@
 # Platform Adapter Guide (PDIS v2.0)
 
-Short cheat-sheet for getting the sharpest results from `poster.md.txt` (or `poster.lite.md`) across different AI image tools.
+Short cheat-sheet for getting the sharpest results from `poster.md` (or `poster.lite.md`) across different AI image tools.
 
 ---
 
 ## 1. ChatGPT (GPT Image)
-- **Fastest setup:** Upload `poster.lite.md` (or `poster.md.txt` for full depth) + only the relevant `categories/*.md` packs.
+- **Fastest setup:** Upload `poster.lite.md` (or `poster.md` for full depth) + only the relevant `categories/*.md` packs.
 - **Avoid pixel-cloning on `Track R2: REDESIGN`:** When you attach an existing poster, ChatGPT's image editor strongly copies pixels, colors, and borders by default. Explicitly say:
   > *"Generate a brand-new image from Template D2 — do NOT edit or trace the uploaded poster."*
   Even cleaner: copy Template D2 into a **fresh chat** with no image attached (unless a real human face or brand logo must match pixel-for-pixel).

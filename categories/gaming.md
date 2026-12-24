@@ -1,7 +1,7 @@
 # Category Pack C10 — Gaming
 
 - **File:** `categories/gaming.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL gaming and interactive entertainment visuals (esports tournaments, LAN events, indie game showcases, RPG nights, streams, arcades, cosplay meetups, game jams). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL gaming and interactive entertainment visuals (esports tournaments, LAN events, indie game showcases, RPG nights, streams, arcades, cosplay meetups, game jams). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `game jam`, `esports tournament`, `lan party`, `indie showcase`, `watch party`, `cosplay contest`, `board game night`, `arcade night`, `grand finals`

@@ -1,6 +1,6 @@
 # PDIS v2.0 Evaluation Suite (`evals/`)
 
-10 neutral, domain-diverse regression cases to test changes to [`poster.md.txt`](../poster.md.txt) and [`poster.lite.md`](../poster.lite.md) without guessing.
+10 neutral, domain-diverse regression cases to test changes to [`poster.md`](../poster.md) and [`poster.lite.md`](../poster.lite.md) without guessing.
 
 ## How to Run
 1. For **routing checks** (automated, `< 5 ms`):
@@ -9,7 +9,7 @@
    python router.py --fresh "<case.prompt>"
    ```
 2. For **model-output checks** (manual in ChatGPT / Claude / Gemini):
-   - Paste or upload `poster.md.txt` (or `poster.lite.md`) + `categories/`.
+   - Paste or upload `poster.md` (or `poster.lite.md`) + `categories/`.
    - Run the prompt from [`cases.json`](cases.json) in a **fresh chat** so previous turns do not leak.
    - Check every item in `must_pass` and `must_fail_if`. Record `PASS` / `FAIL` before merging spec edits.
 

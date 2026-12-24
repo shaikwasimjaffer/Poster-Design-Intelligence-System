@@ -1,7 +1,7 @@
 # Category Pack C08 — Fashion
 
 - **File:** `categories/fashion.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL fashion and apparel visuals (runway shows, lookbooks, streetwear drops, couture, pop-up shops, trunk shows, textile showcases). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL fashion and apparel visuals (runway shows, lookbooks, streetwear drops, couture, pop-up shops, trunk shows, textile showcases). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `fashion week`, `runway show`, `streetwear drop`, `capsule collection`, `trunk show`, `pop-up store`, `spring summer`, `autumn winter`

@@ -1,7 +1,7 @@
 # Category Pack C09 — Art
 
 - **File:** `categories/art.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL fine arts and exhibition visuals (galleries, museums, painting, sculpture, ceramics, printmaking, installations, murals, art fairs, open studios). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL fine arts and exhibition visuals (galleries, museums, painting, sculpture, ceramics, printmaking, installations, murals, art fairs, open studios). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `art exhibition`, `group show`, `solo show`, `opening reception`, `open studio`, `art fair`, `artist talk`, `gallery night`

@@ -1,7 +1,7 @@
 # Category Pack C03 — Education
 
 - **File:** `categories/education.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL learning and academic communication (schools, colleges, universities, lectures, workshops, bootcamps, courses, symposiums, tutoring, exams, libraries, admissions). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL learning and academic communication (schools, colleges, universities, lectures, workshops, bootcamps, courses, symposiums, tutoring, exams, libraries, admissions). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `open house`, `guest lecture`, `summer school`, `study abroad`, `exam prep`, `crash course`, `career guidance`, `science fair`, `admission open`, `hands-on workshop`

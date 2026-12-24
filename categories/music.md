@@ -1,7 +1,7 @@
 # Category Pack C04 — Music
 
 - **File:** `categories/music.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL music projects and events (concerts, gigs, recitals, tours, DJ sets, open mics, albums, singles, vinyl releases, choirs, orchestras, music festivals). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL music projects and events (concerts, gigs, recitals, tours, DJ sets, open mics, albums, singles, vinyl releases, choirs, orchestras, music festivals). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `open mic`, `live music`, `album release`, `listening party`, `battle of the bands`, `concert series`, `acoustic night`, `dj set`, `music festival`, `cover art`

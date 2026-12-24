@@ -1,7 +1,7 @@
 # Category Pack C13 — Science
 
 - **File:** `categories/science.md` | **Status:** `LIVE`
-- **Scope:** Broad umbrella for ALL scientific, research, discovery, and STEM communication (physics, chemistry, biology, astronomy, space, earth science, labs, observatories, planetariums, public science talks, exhibitions). Deep personalization happens below + inside `poster.md.txt`.
+- **Scope:** Broad umbrella for ALL scientific, research, discovery, and STEM communication (physics, chemistry, biology, astronomy, space, earth science, labs, observatories, planetariums, public science talks, exhibitions). Deep personalization happens below + inside `poster.md`.
 
 ## 1. Trigger Keywords & Disambiguation
 - **Exact phrases (+4):** `public lecture`, `star party`, `science week`, `open lab`, `research symposium`, `space exploration`, `climate data`, `planetarium show`, `lab demo`
