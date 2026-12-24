@@ -15,6 +15,7 @@
 - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal slashes (`///`); NO thin HUD corner brackets (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with disciplined weight/scale contrast.
 - **Layout Rule:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail 40–55% negative-space copy field** opposite the anchored subject.
 - **Multilingual Safety:** Never alter diacritics/accents; honor RTL reading order (`Arabic`, `Hebrew`, `Urdu`, etc.); for dense/complex scripts likely to distort, reserve a clean band and output exact text for post-layout typesetting.
+- **Live Reference Retrieval (Anti-Memory-Staleness):** For real-world subjects, venues, landmarks, products, recent events, or niche cultural details, **search the web/images first** when tools are available instead of relying on training memory. Extract observable traits (silhouette, materials, colors, architecture, lighting) without copying copyrighted/watermarked photos verbatim. If no web tool exists, mark `Live Retrieval: Unavailable`, avoid inventing unverified likenesses, and ask once for a reference image when accuracy matters.
 
 ## 3. 6 EXPLICIT STANDOUT MOVES (APPLY EVERY TIME)
 From the identified context (never use vague words like `"epic"` or `"stunning"`), explicitly command the image model:
