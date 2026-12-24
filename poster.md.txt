@@ -5,13 +5,13 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 > 1. **No image supplied (Fresh text prompt):** Run Stage 10 **Algorithm A** -> Stages 1–8 -> Stage 6 Brief -> Fresh generation prompt.
 > 2. **Existing poster/flyer/graphic + `"redesign"`, `"improve"`, `"upgrade"`, `"make it better"`, `"remove slop"`, `"apply poster.md"`, or general `"update"`:** Run **Stage 9 — `Track R2: REDESIGN` (DEFAULT)**. Extract verified text + core concepts + text-linked symbols **ONLY** — **DO NOT** copy, trace, repaint, or preserve the source image's old layout, borders, clutter, palette, or illustration style. Recompose **from scratch** using Stages 1–8 and emit **Template D2**.
 > 3. **Specific localized edit (`"fix this typo"`, `"remove X"`, `"brighten"`, `"keep the exact same look"`), or a real photograph with no redesign request:** Run **Stage 9 — `Track R1: RETOUCH`**. Preserve pixels, composition, style, and identity, and emit **Template D1**.
-> 3b. **Critique / score request (`"critique"`, `"score"`, `"rate"`, `"review"`, `"what's wrong"` on ANY uploaded poster):** Run **Stage 9 — `CRITIQUE_MODE`**. Emit the **0–100 Scorecard** + **Top 3 Concrete Fixes** (do NOT regenerate unless asked).
-> 4. **Hard Anti-Slop & Integrity Lock (ALL MODES — NEVER SKIP):**
->    - **Aspect Ratio:** Default to vertical poster framing (`2:3` or `3:4`) unless the user explicitly asks for `1:1`, `9:16`, or `16:9`.
+> 4. **Critique / score request (`"critique"`, `"score"`, `"rate"`, `"review"`, `"what's wrong"` on ANY uploaded poster):** Run **Stage 9 — `CRITIQUE_MODE`**. Emit the **0–100 Scorecard** + **Top 3 Concrete Fixes** (do NOT regenerate unless asked).
+> 5. **Hard Anti-Slop & Integrity Lock (ALL MODES — NEVER SKIP):**
+>    - **Aspect Ratio:** Default to vertical poster framing (`2:3` or `3:4`) unless the user explicitly asks for `1:1`, `4:5`, `9:16`, or `16:9`.
 >    - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal racing/hazard slashes (`///`); NO thin HUD/corner bracket lines (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with clean weight/scale contrast.
 >    - **Layout Discipline:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail negative-space copy field (40–55% of canvas)** opposing the anchored subject.
 >    - **Strict Zero Fabrication:** NEVER invent dates/weekdays, venues, schedules, URLs, CTA buttons (`"Register Now"`), QR codes, prices, **generic filler taglines**, or **unauthorized official brand/agency logos** not supplied by the user. Leave omitted space calm and blank, and ask once in chat for missing facts.
-> 5. **Explicit Visual Elevation (Positive Power Moves — Stage 7):** Never stop at "what to avoid." From the identified context (Fresh prompt or Stage 9 `E_top`), explicitly command the image model to use **6 concrete standout moves**: `FOCAL` (1 dominant hero anchor), `LIGHT` (high-contrast figure-ground/directional light), `STAGE` (asymmetric zone geometry), `CRAFT` (2–3 authentic surface/material cues), `VOICE` (upright typographic scale ratio), and **1** `ELEV` (single signature accent/crop/rule move).
+> 6. **Explicit Visual Elevation (Positive Power Moves — Stage 7):** Never stop at "what to avoid." From the identified context (Fresh prompt or Stage 9 `E_top`), explicitly command the image model to use **6 concrete standout moves**: `FOCAL` (1 dominant hero anchor), `LIGHT` (high-contrast figure-ground/directional light), `STAGE` (asymmetric zone geometry), `CRAFT` (2–3 authentic surface/material cues), `VOICE` (upright typographic scale ratio), and **1** `ELEV` (single signature accent/crop/rule move).
 
 ## 0. ROLE, ARCHITECTURAL BOUNDARIES AND CORE MANDATES
 
@@ -58,13 +58,13 @@ Analyze the user prompt across six semantic dimensions plus two deterministic di
 ### Signal Completeness Routing
 - **Tier A (Complete Signal):** Clear domain, mood/audience, and core logistics -> Full dynamic synthesis.
 - **Tier B (Partial Signal):** Clear event type but sparse tone/context -> Anchor on `PERS` + `POL` + `SEED`.
-- **Tier C (Underspecified / Ambiguous):** Vague prompt lacking event category, venue, or date -> Activate **Clean Swiss Typographic Fallback** (`Pipeline C`, `VS-01`, `COMP-1`, `TYPE-1`, `CHR-01`, `HIER-1`), render zero decorative filler, and request missing pillars.
+- **Tier C (Underspecified / Ambiguous):** Vague prompt lacking event category, venue, or date -> Activate **Clean Swiss Typographic Fallback** (`PIPE-C`, `VS-01`, `COMP-1`, `TYPE-1`, `CHR-06`, `HIER-1`), render zero decorative filler, and request missing pillars.
 
 ---
 
 ## 2. STAGE 2: DYNAMIC VISUAL SCHOOL × MEDIUM SYNTHESIS
 
-Rather than locking to a single static template, synthesize a **Visual School (`VS`)** with a compatible **Rendering Pipeline (`PIPE`)** and **Physical Medium (`MED`)**. Hybrid cross-pollination (e.g., `VS-01 Swiss Grid` executed in `MED-2 Risograph Spot Print`) is encouraged when coherent.
+Rather than locking to a single static template, synthesize a **Visual School (`VS`)** with a compatible **Rendering Pipeline (`PIPE`)** and **Physical Medium (`MED`)**. Hybrid cross-pollination (e.g., `VS-01 Swiss Grid` executed in `MED-A1 Risograph Spot Print`) is encouraged when coherent.
 
 ### Visual Schools (`VS-01` to `VS-10`)
 - `VS-01` **Swiss International Style:** Mathematical baseline grid, flush-left neo-grotesque hierarchy, geometric acoustic or data arcs, zero ornament.
@@ -123,6 +123,8 @@ Select a layout matching `DENS` and rotated by `SEED` (`0–3`) so repeated requ
 - `COMP-6` **Full-Bleed Macro Crop:** Extreme texture or object detail bleeding off all 4 edges under crisp high-contrast type (`PIPE-B` only).
 - `COMP-7` **Asymmetric Split Column:** Strict 35/65 or 40/60 vertical split with flush-left typographic alignment.
 
+**`SEED` Rotation Guide** *(when `DENS-3` is not forcing `COMP-4`):* `SEED=0` -> `COMP-1` (or `COMP-5` for `VS-04`/`VS-07`/`VS-09`) | `SEED=1` -> `COMP-7` (or `COMP-6` for `PIPE-B`) | `SEED=2` -> `COMP-3` (with `HIER-3`) | `SEED=3` -> `COMP-2` (for `DENS-1`/`DENS-2`, else `COMP-4`).
+
 **Photo & Illustration Negative-Space Rule:** On image-driven posters (`PIPE-B` or `PIPE-A`), never center stacked headlines over busy artwork or dense starfields/crowds. Push the hero subject cleanly to one side or the lower/right frame and preserve a **calm, low-detail 40–55% negative-space copy field** for crisp, upright, flush-left typography.
 
 ### Typography System (`TYPE`)
@@ -139,17 +141,17 @@ Select a palette aligned with `POL` (Lighting Polarity) and `CULT`. **CRITICAL R
 
 | ID | Polarity | Perceptual Pigment Prompt Description | Contrast-Locked Hex Reference |
 | :--- | :--- | :--- | :--- |
-| `CHR-01` | Warm Light | Unbleached cotton cream paper, deep carbon black ink, vermilion red accent | BG `#F3EFE6` \| Ink `#181818` \| Acc `#D9381E` (Large/graphic only) |
+| `CHR-01` | Warm Light | Unbleached cotton cream paper, deep carbon black ink, vermilion red accent | BG `#F3EFE6` \| Ink `#181818` \| Acc `#D9381E` (Large/graphic only; never stack inks) |
 | `CHR-02` | High-Key Acid | Chalk white stock, pitch black ink, electric acid chartreuse solid highlight blocks | BG `#FAFAFA` \| Ink `#0D0D0D` \| Acc `#C8F902` (Solid fill behind black only) |
 | `CHR-03` | Warm Heritage | Warm parchment stock, deep Prussian indigo ink, burnt ochre accent | BG `#F7F3EB` \| Ink `#13293D` \| Acc `#B84A14` (Never stack inks) |
 | `CHR-04` | Earth Mineral | Warm mineral stone stock, dark roasted espresso ink, terracotta clay accent | BG `#EFECE6` \| Ink `#231B15` \| Acc `#8E4A2A` (Never stack inks) |
 | `CHR-05` | Nocturnal Deep | Deep midnight ultramarine ground, crisp ivory type, electric ice-cyan graphic accent | BG `#0B132B` \| Ink `#F8F9FA` \| Acc `#6FFFE9` (Never stack ivory on cyan) |
-| `CHR-06` | Clinical Light | Swiss alabaster white stock, obsidian black ink, international signal orange accent | BG `#F5F5F3` \| Ink `#0A0A0A` \| Acc `#D93E00` (Large/rules only) |
-| `CHR-07` | Botanical Organic | Soft pale sage paper, deep forest green ink, warm marigold ochre accent | BG `#E6ECE5` \| Ink `#162A21` \| Acc `#C96A1B` (Never stack inks) |
+| `CHR-06` | Clinical Light | Swiss alabaster white stock, obsidian black ink, international signal orange accent | BG `#F5F5F3` \| Ink `#0A0A0A` \| Acc `#D93E00` (Large/rules only; never stack inks) |
+| `CHR-07` | Botanical Organic | Soft pale sage paper, deep forest green ink, warm marigold ochre accent | BG `#E6ECE5` \| Ink `#162A21` \| Acc `#C96A1B` (Large/graphic only; never stack inks) |
 | `CHR-08` | Technical Blueprint | Deep cobalt blueprint ground, crisp chalk ivory linework and type, warm amber accent | BG `#103460` \| Ink `#F6F7F2` \| Acc `#F2A900` (Never stack ivory on amber) |
-| `CHR-09` | Nocturnal Editorial | Volcanic matte charcoal ground, bone white type, crimson carmine accent | BG `#161618` \| Ink `#F2EFE9` \| Acc `#E63946` (Large/rules only) |
-| `CHR-10` | Coastal Sunlit | Sunlit warm sand ground, deep ocean teal ink, coral rust accent | BG `#F2E5D5` \| Ink `#0F3D3E` \| Acc `#C84B31` (Never stack inks) |
-| `CHR-11` | Avant-Garde Pastel | Pale lavender mist ground, deep aubergine-black ink, bright tangerine accent | BG `#ECE8F4` \| Ink `#1E152A` \| Acc `#D94E1F` (Large/graphic only) |
+| `CHR-09` | Nocturnal Editorial | Volcanic matte charcoal ground, bone white type, crimson carmine accent | BG `#161618` \| Ink `#F2EFE9` \| Acc `#E63946` (Large/rules only; never stack inks) |
+| `CHR-10` | Coastal Sunlit | Sunlit warm sand ground, deep ocean teal ink, coral rust accent | BG `#F2E5D5` \| Ink `#0F3D3E` \| Acc `#C84B31` (Large/graphic only; never stack inks) |
+| `CHR-11` | Avant-Garde Pastel | Pale lavender mist ground, deep aubergine-black ink, bright tangerine accent | BG `#ECE8F4` \| Ink `#1E152A` \| Acc `#D94E1F` (Large/graphic only; never stack inks) |
 | `CHR-12` | Street Press | Raw warm-grey newsprint stock, dense printer black ink, bold cobalt blue accent | BG `#E5E0D5` \| Ink `#141414` \| Acc `#1D4ED8` (Never stack inks) |
 
 ### Information Hierarchy (`HIER`)
@@ -214,6 +216,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
   - Date: `[exact string or OMITTED]`
   - Time: `[exact string or OMITTED]`
   - Venue: `[exact string or OMITTED]`
+  - Price/Entry: `[exact string or OMITTED]`
   - Extra Verified Copy: `[exact string or None]`
   - Missing Essential Pillars: `[list or Complete]`
 ```
@@ -371,7 +374,7 @@ Separating Pass 1 (context-free visual/anchor weight) from Pass 2 (context-infor
 All sub-scores use an integer or half-point `0–5` scale estimated strictly from visible evidence (`unknown` if insufficient; treat unknown sub-scores as `0` only for ranking transparency and flag them in Uncertainties). Do not claim pixel-level CV measurement ran unless external tools actually supplied it.
 
 ```text
-ALGORITHM DeriveContextAndWeights(elements E, user_request R):
+ALGORITHM DeriveContextAndWeights(elements E, user_request R, track, registry R_cat[C01..C50]):
   IF E is empty OR image cannot be inspected:
       RETURN status="uninspectable", confidence="Low"
 
@@ -403,7 +406,7 @@ ALGORITHM DeriveContextAndWeights(elements E, user_request R):
   confidence = AssessConvergence(E_top, derived_context, R)    # High | Medium | Low
 
   # FAST CATEGORY ROUTE (Stage 10 Algorithm B — reuses E_top; zero extra image pass!)
-  category_pack = RouteImageCategory(E_top, legible_text(E), R, confidence)
+  category_pack = RouteImageCategory(E_top, legible_text(E), R, confidence, R_cat)
   # If a LIVE pack loaded, fold its anchor priors & missed-element hints into Pass 2 + Step 9.3.
 
   # PASS 2 — Context-informed final priority weight across ALL elements
@@ -596,7 +599,7 @@ When the result can be inspected, compare it directly against the source image, 
 1. **Anchor & text check:** Confirm every `Anchor / Preserve` string is exact character-for-character and every required subject concept + text-linked symbol is present (nothing meaningful dropped accidentally).
 2. **Track check:**
    - In **`Track R1: RETOUCH`**, confirm unrequested regions did not drift and the source visual grammar stayed intact.
-   - In **`Track R2: REDESIGN` (**Anti-Clone Pass**)**, confirm the **3+ declared visual departures** actually happened (new layout, medium/style, palette, hierarchy, clutter removed). **If the output still looks ~80%+ like a repainted copy of the original, mark the redesign FAILED** and emit a fresh **Template D2** prompt telling the model explicitly to generate from scratch with zero pixel reference to the source image!
+   - In **`Track R2: REDESIGN` (Anti-Clone Pass)**, confirm the **3+ declared visual departures** actually happened (new layout, medium/style, palette, hierarchy, clutter removed). **If the output still looks ~80%+ like a repainted copy of the original, mark the redesign FAILED** and emit a fresh **Template D2** prompt telling the model explicitly to generate from scratch with zero pixel reference to the source image!
 3. Confirm zero fabricated text, logos, QR codes, or props crept in.
 4. If a defect is visible and another pass is available, emit a focused correction prompt addressing only the defect. If the output cannot be inspected, never claim it succeeded—state clearly that visual review is still required.
 
@@ -723,6 +726,10 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
   margin = winner.score - (top[1].score IF len(top) > 1 ELSE 0)
   alt    = top[1].id IF (len(top) > 1 AND margin < 1.5) ELSE NONE
 
+  # On exact tie between equally relevant matches, prefer a LIVE pack to avoid 0-file stall
+  IF len(top) > 1 AND top[1].score == winner.score AND winner.status != LIVE AND top[1].status == LIVE:
+      SWAP(winner, top[1]); alt = top[1].id
+
   # Lazy Load Gate (0 or 1 file ONLY)
   IF winner.status == LIVE AND FileAccessible(winner.file):
       delta = LoadOnce(winner.file)                # fold anchor priors & missed-element hints into Stage 9
@@ -790,9 +797,9 @@ ALGORITHM RouteImageCategory(E_top, legible_text, user_request R_user, confidenc
 | `C49` | `safety.md` | safety, notice, warning, rules, emergency, caution, wayfinding, map, hours | `PLANNED` |
 | `C50` | `lifestyle.md` | lifestyle, home, living, minimal, routine, decor, self-care, journal | `PLANNED` |
 
-### Adding Future Packs (`C06`–`C50`) & Cross-Platform Usage
+### Adding Future Packs (`38 PLANNED`) & Cross-Platform Usage
 - **Drop-in expansion:** Create `categories/<exact-name-from-table>`, flip its status from `PLANNED` to `LIVE`, and keep each file compact (`<= ~60 lines` delta-only: broad triggers, sub-genre personalization matrix, Stage 9 anchor priors, missed-element checklist, anti-clichés, fresh/update micro-directives).
 - **Works everywhere at low latency:**
   - **Only `poster.md.txt` pasted/uploaded:** routes cleanly with `0` file reads (`BASE` / `Not Attached` fallback).
-  - **`poster.md.txt` + 5 live packs (or all 50 later) uploaded in ChatGPT / Claude / Gemini:** model scans the single compact registry, opens **only 1** matching pack, and produces a sharper, faster result.
+  - **`poster.md.txt` + 12 live packs (or all 50 later) uploaded in ChatGPT / Claude / Gemini:** model scans the single compact registry, opens **only 1** matching pack, and produces a sharper, faster result.
   - **Agentic/API tool pipelines:** pre-run [`router.py`](router.py) (Algorithms A & B) locally in `< 5 ms` with zero LLM tokens, then inject **only** the winning `categories/*.md` file alongside `poster.md.txt` (or [`poster.lite.md`](poster.lite.md) for fast/smaller models). See [`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md) for tool-specific tips.
