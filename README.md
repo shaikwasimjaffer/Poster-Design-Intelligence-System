@@ -42,8 +42,9 @@ Ask an AI model to *"make a poster for my open mic night"* and it usually defaul
 | Capability | Unstructured AI Prompt | PDIS v2.0 |
 | :--- | :--- | :--- |
 | **Visual style** | Random neon gradients, stock clichés, repetitive layouts | 10 visual schools × 3 typed rendering pipelines, rotated via entropy `SEED` |
-| **Text & factual accuracy** | Hallucinates prices, addresses, QR codes, `"TBD"`, or fake badges | **Verbatim Factual Lock** — preserves exact strings and omits unprovided fields |
-| **Typography & contrast** | Low-contrast text over noisy backgrounds | 6 type systems + 12 contrast-locked perceptual pigment palettes |
+| **Text & factual accuracy** | Hallucinates prices, addresses, QR codes, `"TBD"`, or wrong weekdays | **Verbatim Factual Lock + Date/Weekday Cross-Check** — preserves exact strings, omits missing fields, and flags conflicting dates |
+| **Freshness & real-world accuracy** | Relies on stale training memory for landmarks, icons, or styles | **Live Reference Retrieval** — searches live references for images, icons & style direction (flags `Unavailable` honestly if offline) |
+| **Typography & contrast** | Low-contrast text over noisy backgrounds | 6 type systems + 12 contrast-locked perceptual pigment palettes + viewing-distance readability scaling |
 | **Existing-image updates** | Overwrites faces, logos, text, or applies a fresh template blindly | **Stage 9 two-pass weighting** derives context from dominant elements & locks a one-image format |
 | **Cross-platform handoff** | Breaks when moved between tools or models | Plain-language Part D prompt strips internal codes & hex values for any AI platform |
 | **Category specialization** | Either generic one-size-fits-all or bloated mega-prompts | **Stage 10 lazy router** scans 50 broad categories and reads **0 or 1** compact pack (`3.6–4.1 KB`) |
@@ -55,7 +56,7 @@ Ask an AI model to *"make a poster for my open mic night"* and it usually defaul
 
 Zero installs, zero dependencies, zero API keys required. Pick the spec edition that fits your model:
 
-- **[`poster.md`](poster.md)** — Full PDIS v2.0 specification (maximum depth & edge-case rigor).
+- **[`poster.md`](poster.md)** — Full PDIS v2.0 specification (Quick Nav TOC, Start-Here Intake, Stages 1–10, `CRITIQUE_MODE`, Appendix).
 - **[`poster.lite.md`](poster.lite.md)** — Fast compact edition (~8× fewer tokens, higher compliance on smaller/faster models).
 - **[`PLATFORM_GUIDE.md`](PLATFORM_GUIDE.md)** — Exact tips for ChatGPT, Gemini/Imagen, Midjourney/Flux/Ideogram, and Canva/Figma overlays.
 
@@ -63,7 +64,7 @@ Zero installs, zero dependencies, zero API keys required. Pick the spec edition 
 
 1. Upload [`poster.md`](poster.md) (or paste its contents into custom/system instructions).
 2. *(Optional, recommended)* Upload the live packs from [`categories/`](categories/) — the router automatically reads **at most one** matching file.
-3. Send your raw event details in plain English:
+3. Either **just send a short message** (PDIS **Start-Here Intake** stops and asks 5 compact questions first—mode, exact copy, audience/mood, ratio, and preferences—then returns to `poster.md` once you answer) **or** send your complete event details right away to skip straight to generation:
 
 ```text
 Open mic night — Acoustic Fingerstyle
@@ -73,7 +74,7 @@ Time: 7:30 PM
 Venue: The Corner Cafe
 ```
 
-4. PDIS outputs the **Art Direction Brief** first (with exact locked copy and missing-pillar audit), followed by one image-generator-ready prompt and optional production notes.
+4. PDIS outputs the **Art Direction Brief** first (including live-retrieval notes/style rationale, locked verbatim copy, date/weekday check, and missing-pillar audit), followed by one image-generator-ready prompt and optional production notes.
 
 ### Option 2 — Update or Redesign an Existing Image
 
@@ -123,12 +124,14 @@ flowchart TD
 
 | Section | Role |
 | :--- | :--- |
+| **Start Here & Quick Nav** | **5 Interactive Intake Questions** + explicit **Return-to-`poster.md` Execution Loop**, Priority Routing & Anti-Slop Lock, and clickable TOC |
 | **Section 0** | Role, architectural boundaries, verbatim/coherence mandates, and automatic mode routing |
-| **Stages 1–5** | Semantic & entropy analysis (`POL`, `SEED`), Visual Schools × Pipelines, Grid/Type/Color/Contrast Lock, Diversity governance, Factual & missing-pillar audit |
-| **Stage 6** | Mandatory output format for **Fresh Design Mode** (Brief → Generation Prompt → Optional Production Notes) |
-| **Stages 7–8** | Intent reading, **Context-to-Visual Prescription Engine (6 standout power moves)**, typography & anti-slop quality pass |
-| **Stage 9** | **Existing-Image Adaptive Context, Two-Pass Weighting & Single-Image Format Lock** |
+| **Stages 1–5** | Semantic & entropy analysis (`POL`, `SEED`), Visual Schools × Pipelines, Grid/Type/Color/Contrast Lock, Diversity + **Viewing-Distance Readability**, Factual + **Date/Weekday Cross-Check** & missing-pillar audit |
+| **Stage 6** | Mandatory output format for **Fresh Design Mode** (Brief with `Live Retrieval` → Generation Prompt → Optional Production Notes) |
+| **Stages 7–8** | Intent reading, **Live Reference Retrieval (Images, Icons & Style Selection)**, **6 standout power moves**, anti-slop & multilingual safety, **9-point self-check** |
+| **Stage 9** | **Existing-Image Adaptive Context, Two-Pass Weighting & Format-Lock** (`Steps 9.0–9.6` for `R1`/`R2` + `Step 9.7: CRITIQUE_MODE`) |
 | **Stage 10** | **Fast 50-Category Registry & Dual Lazy-Loading Routing Algorithms** (A: Fresh Text, B: Existing Image) |
+| **Appendix** | Quick-reference table of companion scripts, guides, templates, and evals |
 
 ---
 
@@ -257,9 +260,11 @@ Runs automatically on every push and PR to `main`:
 
 ## Guardrails & Integrity
 
-- **Verbatim Factual Lock:** Every user-provided or verified legible string is copied character-for-character. Relative times (`"This Friday"`, `"Tomorrow"`) are never rewritten into invented dates or weekdays.
+- **Verbatim Factual Lock & Date/Weekday Check:** Every user-provided or verified legible string is copied character-for-character. Relative times (`"This Friday"`, `"Tomorrow"`) are never rewritten into invented dates or weekdays; when **both** a full calendar date (month/day/year) and weekday are given, PDIS verifies they match and flags any mismatch before generating.
 - **Zero Fabrication & Logo Guard:** Never invents prices, `"Free Entry"` badges, dates, venues, schedules, CTA buttons (`"Register Now"`), generic filler taglines or slogans, street addresses, QR codes, URLs, festival laurels, ratings, sponsors, or unauthorized official brand/agency logos.
+- **Live Reference Retrieval (Images, Icons & Style):** When search tools exist, PDIS grounds real-world subjects, venues, landmarks, products, and icons/pictograms/emblems via live web retrieval—and evaluates 2–3 live domain-authentic style references with a brief *why* rationale instead of relying blindly on training memory (without copying copyrighted/watermarked assets verbatim). Offline tools honestly flag `Live Retrieval: Unavailable`.
 - **Hard Typographic & Layout Anti-Slop:** Bans slanted/italic "action" headlines, `///` diagonal slashes, thin HUD corner brackets, and accent pill boxes behind single words; enforces a calm **40–55% negative-space copy field** with upright flush-left type opposing the hero subject (never centered text stamped over a busy photo).
+- **Viewing-Distance Readability:** Calibrates word density, stroke weight, and headline dominance to the target viewing distance (`~1 ft` phone feed vs. `1.5–3 ft` A4/A3 print vs. `3–10 ft` hallway/outdoor poster).
 - **Missing-Pillar Audit:** Fresh event posters omit absent essentials among `Headline`, `Date`, `Time`, `Venue`, and `Organizer` instead of printing `"TBD"`, preserve calm blank space where details belong, and ask once in chat for missing facts.
 - **Single-Image Isolation:** Stage 9 never carries one image's derived context, element weights, or Format Lock over to another image.
 - **Campaign Multi-Ratio & Print Safety:** Stage 4 re-flows grids cleanly across `2:3`, `4:5`, `9:16` (with UI safe zones), and `16:9` banners, and enforces `>= 8%` safe margins + `3–5 mm` bleed notes for print requests.
@@ -308,7 +313,7 @@ Runs automatically on every push and PR to `main`:
 Poster-Design-Intelligence-System/
 ├── .github/workflows/
 │   └── validate.yml          # CI checks: router, WCAG contrast, evals JSON, line budgets, neutrality
-├── poster.md             # Full PDIS v2.0 specification (Stages 1–10 + CRITIQUE_MODE)
+├── poster.md                 # Full PDIS v2.0 spec (Intake, Quick Nav, Stages 1–10, CRITIQUE_MODE, Appendix)
 ├── poster.lite.md            # Compact fast edition (~8× fewer tokens)
 ├── router.py                 # Local Stage 10 router & registry validator (stdlib only)
 ├── contrast.py               # WCAG 2.1 contrast auditor for CHR-01..12 & custom #HEX pairs

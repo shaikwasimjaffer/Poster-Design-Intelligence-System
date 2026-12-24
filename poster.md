@@ -222,6 +222,10 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
    - Reserve `>= 8%` inner safe margin around all text and essential marks.
    - Note `3–5 mm` bleed allowance when preparing artwork for trimming (never park headlines on the trim edge).
    - Flag very dense dark-ink backgrounds on home/inkjet printing and offer a light-ground print-friendly variant if useful.
+7. **Viewing-Distance Readability Rule:** Calibrate word density, stroke weight, and minimum headline dominance to the primary viewing distance:
+   - **Phone Feed / Thumbnail (`~1 ft`, rapid scroll):** Favor `DENS-1` or tight `DENS-2` (`<= 15–22 words`), `>= 8:1` headline-to-detail contrast, a dominant focal anchor filling `35–50%` of the visual zone, and zero ultra-thin hairline details that collapse on small screens.
+   - **Handheld Print (`A4` / `A3` / Flyer, `1.5–3 ft`):** Full 3-tier hierarchy allowed (`DENS-1`–`DENS-3` using `COMP-4` modular compartments for dense copy), crisp tabular metadata, and comfortable reading margins (`>= 8%` safe area + `3–5 mm` bleed).
+   - **Hallway / Outdoor Poster (`3–10 ft` viewing):** Keep copy tight (`DENS-1` or `<= 18–25 words`), push headline scale to `>= 10:1` over secondary text (occupying `25–40%` of the canvas field), maximize figure-ground value separation, and use bold/medium upright strokes rather than delicate serifs or low-contrast textures.
 
 ---
 
@@ -234,6 +238,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
    - **No Invented Filler Taglines:** Never add generic motivational subtitles or slogans that the user did not write. Include a subtitle only when supplied verbatim by the user.
    - **Official Brand / Logo Guard:** Never generate trademarked agency, league, university, sponsor, or corporate logos unless supplied by the user or explicitly authorized.
 3. **Missing-Pillar Handling & Balanced Blank Space:** Audit the 5 essential pillars (`Headline`, `Date`, `Time`, `Venue`, `Organizer`). Omit any unprovided pillar completely from the poster design (never render `"TBD"` or placeholder text). Keep a calm, intentional blank margin or restrained structural band where details would sit—never fill missing space with busy wallpaper art or invented facts—and ask the user in one concise chat line for the missing pillars to complete the final poster.
+4. **Date + Weekday Cross-Check:** Whenever the user supplies **both** a full calendar date (month, day, and year) **and** a weekday name, verify against the real calendar that they actually match **before generating**. Never silently print a contradictory pair or silently rewrite the user's text—flag the mismatch clearly in one concise chat line (and note it in the Stage 6 `Factual Audit`) and ask the user which value to keep. If no year is supplied, do not guess a year to manufacture a weekday.
 
 ---
 
@@ -258,7 +263,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
   - Organizer: `[exact string or OMITTED]`
   - Headline: `[exact string or OMITTED]`
   - Subtitle: `[exact string or OMITTED]`
-  - Date: `[exact string or OMITTED]`
+  - Date: `[exact string or OMITTED; add "(Weekday mismatch flagged — awaiting confirmation)" if conflicting]`
   - Time: `[exact string or OMITTED]`
   - Venue: `[exact string or OMITTED]`
   - Price/Entry: `[exact string or OMITTED]`
@@ -377,11 +382,12 @@ Check the brief and prompt once:
 1. Does the central visual idea directly express this specific event or subject?
 2. Are the audience, mood, setting, and user-specified references reflected in visible choices?
 3. Is there one coherent medium, one focal point, and a readable hierarchy?
-4. Are all user-provided strings exact, with zero fabricated taglines, dates/weekdays, venues, URLs, CTA buttons, unauthorized logos, or props implying unsupported facts?
+4. Are all user-provided strings exact—with any date+weekday conflict cross-checked and flagged before generating—and zero fabricated taglines, dates/weekdays, venues, URLs, CTA buttons, unauthorized logos, or props implying unsupported facts?
 5. Does the poster use vertical framing (`2:3`/`3:4` unless overridden) with a calm 40–55% negative-space copy field rather than centered text on a busy full-bleed scene?
 6. Is the headline upright and free of slanted italics, `///` diagonal slashes, thin HUD brackets, and accent pill boxes?
 7. Have generic filler, contradictory styles, unnecessary decorations, and stock-image clichés been removed?
 8. When web/image search tools exist, were real-world subjects/venues/landmarks/products/public figures/recent events and specific icons/pictograms/emblems/symbol marks grounded via live retrieval—**and** was the chosen visual style selected by evaluating 2–3 live domain-authentic references with a brief *why* rationale (unless user-locked)? If no web tool exists, is `Live Retrieval: Unavailable` flagged honestly without pretending to have searched or guessing unverified details?
+9. Does word density, stroke weight, and headline scale match the target **viewing distance** (`~1 ft` phone feed vs. `1.5–3 ft` A4/A3 print vs. `3–10 ft` hallway/outdoor poster)?
 
 If a check fails, revise the prompt before generating. Do not add every available option to a single design; use the smallest set of details that makes this particular result convincing.
 

@@ -20,7 +20,8 @@ If the user attached this file with **no brief yet** or only a partial/vague req
 
 ## 2. HARD INTEGRITY & ANTI-SLOP LOCK (ALL MODES)
 - **Aspect ratio:** Default to vertical `2:3` or `3:4` for posters unless user requests `1:1`, `4:5`, `9:16`, or `16:9`.
-- **Verbatim Factual Lock:** Copy every user-provided or verified legible string character-for-character. Omit unprovided fields (`Date`, `Time`, `Venue`, `Organizer`) — never print `"TBD"`.
+- **Verbatim Factual Lock & Date Check:** Copy every user-provided or verified legible string character-for-character. Omit unprovided fields (`Date`, `Time`, `Venue`, `Organizer`) — never print `"TBD"`. If the user supplies **both** a full calendar date (month/day/year) **and** a weekday, verify they match before generating and flag any mismatch instead of silently printing a conflict or rewriting it.
+- **Viewing-Distance Readability:** Phone feed (`~1 ft`): `<= 15–22 words`, `>= 8:1` headline contrast, no disappearing hairlines. A4/A3 print (`1.5–3 ft`): full 3-tier grid (`>= 8%` safe margin + `3–5 mm` bleed). Hallway/outdoor (`3–10 ft`): `<= 18–25 words`, `>= 10:1` headline dominance, bold upright strokes.
 - **Zero Fabrication & Logo Guard:** NEVER invent dates/weekdays, venues, schedules, prices, `"Free Entry"`, URLs, CTA buttons (`"Register Now"`), QR codes, **generic filler taglines**, or **unauthorized official brand/agency logos**. Leave missing space calm and blank; ask once in chat for missing facts.
 - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal slashes (`///`); NO thin HUD corner brackets (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with disciplined weight/scale contrast.
 - **Layout Rule:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail 40–55% negative-space copy field** opposite the anchored subject.
