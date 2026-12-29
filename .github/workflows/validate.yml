@@ -27,6 +27,9 @@ jobs:
       - name: Verify WCAG 2.1 contrast across CHR-01..CHR-12
         run: python contrast.py --check-all
 
+      - name: Run unit & routing regression tests
+        run: python -m unittest discover -s tests -v
+
       - name: Validate evals JSON schema & category line-count budgets
         run: |
           python - <<'PY'

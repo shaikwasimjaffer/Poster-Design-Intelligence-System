@@ -62,23 +62,77 @@ def load_registry(spec_path: Path = SPEC_PATH) -> list[CategoryRow]:
 
 
 def tokenize(text: str) -> tuple[set[str], set[str]]:
-    words = [w for w in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", text.lower()) if w not in STOPWORDS]
-    bigrams = {f"{words[i]} {words[i + 1]}" for i in range(len(words) - 1)}
-    return set(words), bigrams
+    raw_words = re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", text.lower())
+    tokens = {w for w in raw_words if w not in STOPWORDS}
+    phrases: set[str] = set()
+    for n in (2, 3, 4):
+        for i in range(len(raw_words) - n + 1):
+            phrases.add(" ".join(raw_words[i : i + n]))
+    return tokens, phrases
 
 
-def score_terms(tokens: set[str], bigrams: set[str], keywords: tuple[str, ...]) -> int:
+def score_terms(tokens: set[str], phrases: set[str], keywords: tuple[str, ...]) -> int:
     score = 0
     for kw in keywords:
         if " " in kw:
-            if kw in bigrams:
+            if kw in phrases or kw.replace(" ", "-") in tokens:
                 score += 4
         else:
-            if kw in tokens:
+            if kw in tokens or ("-" in kw and kw.replace("-", " ") in phrases):
                 score += 2
             elif len(kw) >= 4 and any(t.startswith(kw) and len(t) <= len(kw) + 3 for t in tokens):
                 score += 1
     return score
+
+
+def parse_anti_triggers(pack_path: Path) -> list[tuple[tuple[str, ...], str]]:
+    """Extract (trigger_terms, target_cid) rules from a LIVE pack's Anti-triggers line."""
+    rules: list[tuple[tuple[str, ...], str]] = []
+    for line in pack_path.read_text(encoding="utf-8").splitlines():
+        if "Anti-triggers" not in line:
+            continue
+        for clause in line.split("If "):
+            if "->" not in clause:
+                continue
+            cond_part, target_part = clause.split("->", 1)
+            terms = tuple(t.strip().lower() for t in re.findall(r"`([^`]+)`", cond_part) if t.strip())
+            target_match = re.search(r"`(C\d{2})`", target_part)
+            if terms and target_match:
+                rules.append((terms, target_match.group(1)))
+    return rules
+
+
+def apply_anti_trigger_deferral(
+    candidates: list[tuple[CategoryRow, float]],
+    bag: list[tuple[set[str], set[str], float]],
+    registry: list[CategoryRow],
+    floor: float,
+) -> list[tuple[CategoryRow, float]]:
+    """Lazy-check at most 1 LIVE pack's anti-triggers and defer once if triggered."""
+    if not candidates or candidates[0][1] < floor:
+        return candidates
+    winner, w_score = candidates[0]
+    if winner.status != "LIVE" or not winner.path.is_file():
+        return candidates
+
+    by_cid = {row.cid: row for row in registry}
+    score_map = {row.cid: s for row, s in candidates}
+    for terms, target_cid in parse_anti_triggers(winner.path):
+        if any(score_terms(t, ph, terms) > 0 for t, ph, _ in bag):
+            target_row = by_cid.get(target_cid)
+            if not target_row:
+                continue
+            target_score = score_map.get(target_cid)
+            if target_score is None:
+                target_score = sum(score_terms(t, ph, target_row.keywords) * wt for t, ph, wt in bag)
+            adjusted_winner = w_score - 3.0
+            if target_score >= floor and target_score > adjusted_winner:
+                updated = [(r, adjusted_winner if r.cid == winner.cid else s) for r, s in candidates]
+                if target_cid not in score_map:
+                    updated.append((target_row, target_score))
+                updated.sort(key=lambda item: (-item[1], item[0].status != "LIVE", item[0].cid))
+                return updated[:3]
+    return candidates
 
 
 def finalize_route(
@@ -115,14 +169,15 @@ def finalize_route(
 
 
 def route_fresh(prompt: str, registry: list[CategoryRow]) -> dict:
-    tokens, bigrams = tokenize(prompt)
+    tokens, phrases = tokenize(prompt)
     candidates: list[tuple[CategoryRow, float]] = []
     for row in registry:
-        s = float(score_terms(tokens, bigrams, row.keywords))
+        s = float(score_terms(tokens, phrases, row.keywords))
         if s > 0:
             candidates.append((row, s))
-    candidates.sort(key=lambda item: -item[1])
-    return finalize_route(candidates[:3], floor=2.0, tie_margin=2.0)
+    candidates.sort(key=lambda item: (-item[1], item[0].status != "LIVE", item[0].cid))
+    top = apply_anti_trigger_deferral(candidates[:3], [(tokens, phrases, 1.0)], registry, floor=2.0)
+    return finalize_route(top, floor=2.0, tie_margin=2.0)
 
 
 def parse_elements(raw: str) -> list[tuple[str, float]]:
@@ -167,8 +222,9 @@ def route_image(
         total = sum(score_terms(t, bg, row.keywords) * wt for t, bg, wt in bag)
         if total > 0:
             candidates.append((row, total))
-    candidates.sort(key=lambda item: -item[1])
-    return finalize_route(candidates[:3], floor=2.5, tie_margin=1.5)
+    candidates.sort(key=lambda item: (-item[1], item[0].status != "LIVE", item[0].cid))
+    top = apply_anti_trigger_deferral(candidates[:3], bag, registry, floor=2.5)
+    return finalize_route(top, floor=2.5, tie_margin=1.5)
 
 
 def validate_registry(registry: list[CategoryRow]) -> int:

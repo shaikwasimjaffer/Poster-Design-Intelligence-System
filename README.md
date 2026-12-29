@@ -47,7 +47,7 @@ Ask an AI model to *"make a poster for my open mic night"* and it usually defaul
 | **Typography & contrast** | Low-contrast text over noisy backgrounds | 6 type systems + 12 contrast-locked perceptual pigment palettes + viewing-distance readability scaling |
 | **Existing-image updates** | Overwrites faces, logos, text, or applies a fresh template blindly | **Stage 9 two-pass weighting** derives context from dominant elements & locks a one-image format |
 | **Cross-platform handoff** | Breaks when moved between tools or models | Plain-language Part D prompt strips internal codes & hex values for any AI platform |
-| **Category specialization** | Either generic one-size-fits-all or bloated mega-prompts | **Stage 10 lazy router** scans 50 broad categories and reads **0 or 1** compact pack (`3.6–4.1 KB`) |
+| **Category specialization** | Either generic one-size-fits-all or bloated mega-prompts | **Stage 10 lazy router** scans 50 broad categories and reads **0 or 1** compact pack (`3.1–4.2 KB`) |
 | **Model & platform lock-in** | Often tied to one proprietary app or plugin | Pure Markdown — works in ChatGPT, Claude, Gemini, APIs, and local LLMs |
 
 ---
@@ -170,7 +170,7 @@ Category filenames are **intentionally broad and single-word** (`sports.md`, `mo
 - **Never reads all 50 files:** Scans only the compact `C01`–`C50` index table in `poster.md` (or `poster.lite.md`).
 - **Silent shortlist (`<= 3`):** Evaluates at most 3 candidates internally; outputs only a **1-line `Category Route:` badge**.
 - **Lazy top-1 load (`0` or `1` read):** Opens a `.md` pack only when marked `LIVE` **and** accessible in the session; falls back instantaneously to base PDIS on `PLANNED`, unattached, or weak matches (`score < 2.0` fresh / `< 2.5` existing image).
-- **Tiny delta payloads:** Each live pack is `3.2–4.2 KB` with zero duplicated base rules.
+- **Tiny delta payloads:** Each live pack is `3.1–4.2 KB` with zero duplicated base rules.
 
 ### Live Packs (`categories/`)
 
