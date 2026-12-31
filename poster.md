@@ -16,7 +16,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 
 **Return-to-`poster.md` Execution Loop (After the User Answers):**
 - **DO NOT improvise freely from general knowledge.** Immediately return to the sections of **this `poster.md` file** and execute the exact pipeline using the user's answers as the locked source of truth:
-  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval for images, icons & style direction)* → `Stage 8` *(anti-slop + 6-tell slop scan + 9-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
+  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval, Earned Context & Dynamic Effects)* → `Stage 8` *(anti-slop + 7-tell slop & anti-sterility scan + 10-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
   - **Existing poster (`R2: REDESIGN` or `R1: RETOUCH`)** → `Stage 9 (Steps 9.0–9.6)` + `Stage 10 (Algorithm B)` → `Template D2` or `D1` → generate.
   - **Critique / score only** → `Stage 9 (Step 9.7: CRITIQUE_MODE)` → `0–100 Scorecard + Top 3 Concrete Fixes`.
 - Any field the user leaves blank or marks `skip` **must be omitted completely** — never fabricate dates, taglines, venues, URLs, buttons, QR codes, or logos.
@@ -31,10 +31,10 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 > 5. **Hard Anti-Slop & Integrity Lock (ALL MODES — NEVER SKIP):**
 >    - **Aspect Ratio:** Default to vertical poster framing (`2:3` or `3:4`) unless the user explicitly asks for `1:1`, `4:5`, `9:16`, or `16:9`.
 >    - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal racing/hazard slashes (`///`); NO thin HUD/corner bracket lines (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with clean weight/scale contrast.
->    - **Layout Discipline:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail negative-space copy field (40–55% of canvas)** opposing the anchored subject.
+>    - **Layout & Atmosphere Discipline (No Busy Mess, No Dead Void):** Never stack centered headlines over a busy full-bleed photo/scene—AND never strip the poster into a sterile flat solid rectangle. Carve a **calm, low-frequency atmospheric copy field (40–55% of canvas)** that still belongs to the event's world (e.g., quiet sky, shadowed wall, soft natural tonal falloff, or textured surface) opposing the grounded scene/subject.
 >    - **Strict Zero Fabrication:** NEVER invent dates/weekdays, venues, schedules, URLs, CTA buttons (`"Register Now"`), QR codes, prices, **generic filler taglines**, or **unauthorized official brand/agency logos** not supplied by the user. Leave omitted space calm and blank, and ask once in chat for missing facts.
 >    - **Live Reference Retrieval (Anti-Memory-Staleness — Images, Icons & Style):** When tools are available, **search the web/images first** before relying on training memory: (a) ground real-world subjects, venues, landmarks, products, recent events, niche cultural details, **and specific icons/pictograms/emblems/symbol marks**, and (b) **research current/domain-fitting visual styles** so you deliberately reason about *which* style fits best instead of defaulting to generic training-memory aesthetics (Stage 7). Extract concrete principles/traits without copying copyrighted/watermarked assets or cloning unauthorized brand icons; if no web tool is available, flag it honestly (`Live Retrieval: Unavailable`).
-> 6. **Explicit Visual Elevation (Positive Power Moves — Stage 7):** Never stop at "what to avoid." From the identified context (Fresh prompt or Stage 9 `E_top`), explicitly command the image model to use **6 concrete standout moves**: `FOCAL` (1 dominant hero anchor), `LIGHT` (high-contrast figure-ground/directional light), `STAGE` (asymmetric zone geometry), `CRAFT` (2–3 authentic surface/material cues), `VOICE` (upright typographic scale ratio), and **1** `ELEV` (single signature accent/crop/rule move).
+> 6. **Contextual Purpose & Explicit Visual Elevation (Stage 7):** Never stop at "what to avoid," and never over-clean into a soulless diagram. Even with all text covered, the visual must still show **what the event is, where it happens, and who it is for**—pairing **grounded environmental context + 1–2 earned dynamic non-slop effects** with **6 concrete standout moves**: `FOCAL`, `LIGHT`, `STAGE`, `CRAFT`, `VOICE`, and **1** `ELEV`.
 
 ---
 
@@ -50,8 +50,8 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 | [**4. Stage 4 — Diversity & Aspect Ratio**](#4-stage-4-diversity--aspect-ratio-governance) | Rotation, framing, multi-ratio campaigns, print safe-areas, viewing distance | Fresh & `R2` |
 | [**5. Stage 5 — Factual Integrity Audit**](#5-stage-5-factual-integrity--missing-data-audit) | Verbatim lock, zero fabrication, date/weekday check, missing pillars | All modes |
 | [**6. Stage 6 — Output Structure**](#6-stage-6-mandatory-output-structure) | Part 1 Brief, Part 2 Generation Prompt, Part 3 Production Notes | Fresh mode |
-| [**7. Stage 7 — Creative Direction & Retrieval**](#7-stage-7-prompt-understanding-and-creative-direction) | Intent reading, Live Retrieval (Images, Icons & Style), 6 Power Moves | Fresh & `R2` |
-| [**8. Stage 8 — Limits & Quality Pass**](#8-stage-8-image-model-limits-and-quality-pass) | Anti-slop bans, 6-tell slop scan, multilingual/RTL safety, 9-point self-check | All modes |
+| [**7. Stage 7 — Creative Direction & Retrieval**](#7-stage-7-prompt-understanding-and-creative-direction) | Intent reading, Live Retrieval, Earned Context & Dynamic Effects, 6 Power Moves | Fresh & `R2` |
+| [**8. Stage 8 — Limits & Quality Pass**](#8-stage-8-image-model-limits-and-quality-pass) | Anti-slop bans, 7-tell slop & anti-sterility scan, multilingual/RTL safety, 10-point self-check | All modes |
 | [**9. Stage 9 — Existing-Image Workflow**](#9-stage-9-existing-image-adaptive-context-weighting--format-lock) | `Step 9.0`–`9.6` (`R1`/`R2`, weighting, D1/D2 handoff) + `CRITIQUE_MODE` | Uploaded image |
 | [**10. Stage 10 — 50-Category Lazy Router**](#10-stage-10-fast-50-category-registry--two-algorithm-lazy-router) | Algorithms A & B, `C01`–`C50` master table (`12 LIVE` / `38 PLANNED`) | Fresh & Existing |
 
@@ -169,7 +169,7 @@ Select a layout matching `DENS` and rotated by `SEED` (`0–3`) so repeated requ
 
 **`SEED` Rotation Guide** *(when `DENS-3` is not forcing `COMP-4`):* `SEED=0` -> `COMP-1` (or `COMP-5` for `VS-04`/`VS-07`/`VS-09`) | `SEED=1` -> `COMP-7` (or `COMP-6` for `PIPE-B`) | `SEED=2` -> `COMP-3` (with `HIER-3`) | `SEED=3` -> `COMP-2` (for `DENS-1`/`DENS-2`, else `COMP-4`).
 
-**Photo & Illustration Negative-Space Rule:** On image-driven posters (`PIPE-B` or `PIPE-A`), never center stacked headlines over busy artwork or dense starfields/crowds. Push the hero subject cleanly to one side or the lower/right frame and preserve a **calm, low-detail 40–55% negative-space copy field** for crisp, upright, flush-left typography.
+**Photo & Illustration Atmospheric Copy-Field Rule:** On image-driven posters (`PIPE-B` or `PIPE-A`), never center stacked headlines over cluttered artwork or busy crowds. Push the hero subject and primary scene action cleanly to one side or lower/right zone, and preserve a **calm, low-frequency 40–55% copy field** that stays **part of the real environment** (soft natural tonal sky/dusk falloff, shadowed architectural surface, calm out-of-focus depth, or subtle paper texture) rather than an empty flat blank box. Keep text legible through value separation—never by deleting the setting.
 
 ### Typography System (`TYPE`)
 **Default Upright Discipline:** Render headlines upright (roman) with disciplined weight, scale, and tracking contrast. Unless explicitly requested by the user, **ban** slanted/oblique bold-italic "action" headlines, thin decorative HUD/corner bracket lines, accent pill boxes behind single headline words, and diagonal slash ornaments (`///`).
@@ -257,6 +257,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 - **Coherent System:** [PIPE-ID] + [VS-ID] + [MED-ID] + [META-ID]
 - **Layout & Type:** [COMP-ID | Aspect Ratio] + [TYPE-ID] + [HIER-ID]
 - **Chromatic Mode:** [CHR-ID] ([Perceptual Pigment Summary] | Contrast Check: Pass)
+- **Scene & Atmosphere:** [Real-world setting + layered depth + audience mood readable with text hidden + 1–2 earned dynamic non-slop light/atmosphere effects]
 - **Visual Elevation Directives:** `FOCAL`: [...] | `LIGHT`: [...] | `STAGE`: [...] | `CRAFT`: [...] | `VOICE`: [...] | `ELEV`: [1 signature move]
 - **Live Retrieval:** [Retrieved (subject/icon traits + style-choice rationale) / Not Needed (abstract + user-locked style) / Unavailable (no web tool)]
 - **Slop Scan:** [Clean / Fixed: tell #(s) removed]
@@ -277,7 +278,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 After the brief, provide one concise, image-generator-ready prompt. If an image generator is available, use it after presenting the brief; otherwise return the prompt for the user to run. Do not make the user repeat details already supplied.
 
 ```text
-[One coherent, concrete description of the finished poster: explicit vertical aspect ratio (2:3 or 3:4 unless overridden), asymmetric calm negative-space copy field (40–55%) opposite the anchored subject, physical medium or photographic treatment, directional lighting, perceptual palette (no hex codes), upright flush-left typography with zero italic/bracket/slash clichés, and the exact supplied copy ONLY (no invented taglines, dates, buttons, URLs, QR codes, or unauthorized logos). Explicitly command the model: "To make this image stand out, specifically use: [1 dominant focal anchor], [directional/value lighting contrast], [exact zone geometry], [2–3 tactile surface/material cues], [upright display scale ratio], and [1 signature visual accent/elevation move]."]
+[One coherent, concrete description of the finished poster: explicit vertical aspect ratio (2:3 or 3:4 unless overridden) with generous >=10% outer safe margins around all text, a grounded setting/environment that communicates the event's purpose, place, and audience even with text removed, layered foreground/midground/background depth, 1–2 physically earned dynamic lighting/atmosphere effects (never generic neon fog or cartoon sparkles), an asymmetric calm low-frequency copy field (40–55%) that remains part of the scene's atmosphere opposing the anchored hero, cohesive physical medium or editorial photography treatment, perceptual palette (no hex codes), upright flush-left typography with zero italic/bracket/slash/ribbon/frame clichés, and the exact supplied copy ONLY (no leaked prompt notes, invented taglines, dates, buttons, URLs, QR codes, or unauthorized logos). Explicitly command the model: "To make this image stand out, specifically use: [1 dominant focal anchor], [directional/value lighting contrast + earned atmospheric depth], [exact zone geometry & >=10% safe text margin], [2–3 tactile surface/material cues], [upright display scale ratio], and [1 signature visual accent/elevation move]."]
 ```
 
 ### Part 3: Optional Production Notes
@@ -349,7 +350,25 @@ Anti-slop bans prevent bad output; **positive directives make the output remarka
 5. **Typographic Presence & Scale (`VOICE`):** Command display weight, width, tracking, and scale ratio (target `>= 6:1` headline-to-detail contrast) matched to `PERS`—upright and clean unless the user explicitly asks otherwise.
 6. **Single Signature Elevation Move (`ELEV`):** Choose **exactly 1** restrained focal twist that separates great art direction from merely correct design (e.g., one signal-color hairline/rule locking onto the hero edge, intentional frame-edge crop break, oversized structural numeral/letter, or stark tonal plane shift separating text from visual). Cap at **1** move so hierarchy never slips back into clutter.
 
-**2-Second Thumbnail Standout Test:** Before outputting the prompt, verify: *At phone-thumbnail size, do (a) the hero subject, (b) the headline, and (c) the mood read immediately in under 2 seconds?* If not, increase scale contrast, push figure-ground separation, drop secondary noise, and widen the calm negative-space field.
+### Earned Context & Dynamic Non-Slop Effects (Anti-Sterility Lock)
+
+Removing AI slop must **never** strip away the poster's meaning, environment, or visual energy. A sterile solid-color rectangle with a lone technical diagram or flat clipart icon fails as art direction unless the user explicitly asked for pure typography (`PIPE-C`) or a technical blueprint (`VS-10`).
+
+**Text-Removed Comprehension Test:** *Imagine covering every word on the finished poster. Can a viewer still tell in 2 seconds (a) what kind of event/experience this is, (b) its real-world setting or atmosphere, and (c) its audience warmth (e.g., welcoming public gathering vs. formal institution vs. energetic live show)?* If **no**, add grounded environmental context and match the medium to the **audience**—never default to cold clinical schematics for warm, family, community, or expressive cultural events.
+
+**Allow & Command Earned Dynamic Effects** *(physically grounded energy that separates great editorial posters from flat boring shapes)*:
+
+| Use These Earned Non-Slop Effects | Instead Of These AI-Slop Effects |
+| :--- | :--- |
+| **Natural tonal & atmospheric gradients** — twilight-to-night sky falloff, horizon glow, warm-to-cool stage wash, sunlit room bounce | Purple-cyan / magenta-blue neon mesh gradients and arbitrary rainbow fog |
+| **Motivated light & optical depth** — real directional lamp/sun/window beam, warm practical light glint, crisp rim light on silhouettes, soft natural aperture vignette, real water/glass reflection | Floating glowing halos, unmotivated lens-flare bursts, electric outer glows, and neon outlines |
+| **Restrained, realistic ambient texture** — sparse physically scaled sky pinpoints, gentle atmospheric mist/depth haze separating foreground from background, steam/wind/motion-blur cues with real origin | Cartoon 4-point sparkles, random dust/confetti overlays, dense wallpaper patterns, and duplicate celestial icons |
+| **Grounded environment & human scale** — layered foreground → midground → background depth, real horizon/architecture/surface planes, candid silhouettes or partial gestures when people define the gathering | Dead-center floating objects, crowded staring-at-camera stock groups, clipart collages, and flat empty color voids |
+| **Physical craft & directional rhythm** — honest paper grain, film grain, carved ink/screen-print edge, directional contact shadows, sweeping sightlines leading from scene into the copy field | Plastic airbrush smoothing, fake scratch/damage filters, ungrounded floating shadows, and ornate corner frames |
+
+**Keep Copy Quiet Inside Rich Scenes:** Push dense visual storytelling into the hero zone (45–60% of the frame) and let the scene's own natural calm zone (darker upper sky, shadowed wall, open floor, out-of-focus surface) carry the typography cleanly at high contrast.
+
+**2-Second Thumbnail Standout Test:** Before outputting the prompt, verify: *At phone-thumbnail size, do (a) the hero subject + setting, (b) the headline, and (c) the mood read immediately in under 2 seconds?* If not, sharpen figure-ground contrast, simplify competing props, and widen the calm atmospheric copy field—without deleting the scene.
 
 **Aspect Ratio Default:** Use the requested output ratio. If none is stated, infer it from the use: portrait for a print poster, tall portrait for a story, square for a social tile, landscape for a banner or screen. Mention a default only when helpful; do not let aspect-ratio defaults override user instructions.
 
@@ -368,16 +387,17 @@ Image models can distort long or small text and default to tacky "poster tropes.
 - No diagonal racing or hazard slash bars (`///`).
 - No generic invented taglines, fake event dates/weekdays, fake venues, fake CTA buttons (`"Register Now"`), pseudo-text, fake logos (including unauthorized official marks), QR codes, watermarks, signatures, or extra labels.
 
-**6-Tell AI-Slop Pre-Flight Scan** *(run right before emitting any generation prompt; override a tell **only** if explicitly requested by the user)*:
+**7-Tell AI-Slop & Anti-Sterility Pre-Flight Scan** *(run right before emitting any generation prompt; override a tell **only** if explicitly requested by the user)*:
 
-| # | AI-Slop Tell | Mandatory Fix Before Generating |
+| # | AI-Slop / Sterility Tell | Mandatory Fix Before Generating |
 | :-: | :--- | :--- |
-| **1** | **Neon / purple-cyan / glow gradient** | Strip unrequested glow/mesh gradients and swap to the contrast-locked `CHR` palette with flat matte ink planes or one natural light falloff (**60% ground / 30% ink & hero / ≤10% accent**). |
+| **1** | **Neon / purple-cyan / glow gradient** | Strip unrequested neon/mesh gradients and swap to the contrast-locked `CHR` palette with motivated natural tonal falloff or crisp matte ink planes (**60% atmospheric ground / 30% ink & hero / ≤10% accent**). |
 | **2** | **Dead-center symmetrical floating hero** | Shift the hero off-center (rule of thirds / asymmetric split), allow an intentional edge crop on 1–2 sides, and align headline, metadata, and visual onto **2–3 shared guide rails**. |
-| **3** | **Filler dust / sparkles / faint wallpaper icons in empty space** | Delete unrequested floating particles, smoke wisps, corner ornaments, or faint background patterns. Explicitly command the model: *"Leave empty negative space genuinely blank and flat."* |
-| **4** | **Cliché literal symbols or mixed icon/render styles** | Replace cliché tropes (glowing brains, circuit hands, floating gears, laurel wreaths, ribbons) with **1 specific, concrete subject/metaphor** (`FOCAL` + 0–2 supporting shapes) in **one unified style** (never mix 3D, flat vector, outline icons, and painterly textures). |
-| **5** | **Outline / bevel / glow text or >2 font families** | Strip thick strokes, drop shadows, bevel/emboss, and faux chrome/gold. Use flat ink on a calm high-contrast field, capped at **max 2 type families** and **max 3 sizes/weights** (no stretched all-caps body sentences). |
-| **6** | **AI buzzwords or ungrounded floating shadows** | Delete unprovided hype phrasing (*"Unleash"*, *"Elevate"*, *"Next-Gen"*, *"Ignite"*, *"Unforgettable"*). Ground every physical object on a real surface with **one shared light direction and contact shadow**. |
+| **3** | **Filler dust / cartoon sparkles / wallpaper icons in copy zone** | Delete unrequested cartoon 4-point sparkles, fake dust overlays, ribbon banners, corner ornaments, and wallpaper icons. Preserve a **quiet, scene-belonging atmospheric copy field** (calm sky, soft natural tonal falloff, shadowed wall, or textured paper)—low-frequency for readability, **NOT** a dead flat empty void. |
+| **4** | **Cliché literal symbols or mixed icon/render styles** | Replace cliché tropes (glowing brains, circuit hands, floating gears, laurel wreaths, ribbons, duplicate symbols) with **1 specific grounded focal subject + authentic setting cues** in **one unified style** (never mix 3D, flat vector, outline icons, and painterly textures). |
+| **5** | **Outline / bevel / glow text or >2 font families** | Strip thick strokes, drop shadows, bevel/emboss, and faux chrome/gold. Use flat ink on a calm high-contrast atmospheric field, capped at **max 2 type families** and **max 3 sizes/weights** (no stretched all-caps body sentences). |
+| **6** | **AI buzzwords or ungrounded floating shadows** | Delete unprovided hype phrasing (*"Unleash"*, *"Elevate"*, *"Next-Gen"*, *"Ignite"*, *"Unforgettable"*) and prevent prompt notes (e.g., audience briefs or formatting instructions) from leaking onto the artwork. Ground every physical object on a real surface with **one shared light direction and contact shadow**. |
+| **7** | **Sterile flat void / missing event context** | Apply the **Text-Removed Comprehension Test** (Stage 7): if hiding all text leaves only a blank solid rectangle + cold diagram/lone icon with zero setting, mood, or audience feel (unless user explicitly requested `PIPE-C` pure type or a technical schematic), rebuild with a **grounded environment, 2–3 layered depth cues, and 1–2 earned dynamic non-slop light/atmosphere effects**. |
 
 Record the result on the Stage 6 Brief's `Slop Scan:` line (`Clean` or `Fixed: tell #(s) removed`).
 
@@ -393,15 +413,16 @@ If the available workflow supports reliable text rendering or post-generation la
 
 Check the brief and prompt once:
 
-1. Does the central visual idea directly express this specific event or subject?
+1. **Text-Removed Comprehension Test:** If all text were hidden, does the scene/subject + atmosphere still clearly communicate this specific event, its setting, and its audience mood (not a sterile blank rectangle or cold off-tone diagram)?
 2. Are the audience, mood, setting, and user-specified references reflected in visible choices?
 3. Is there one coherent medium, one focal point, and a readable hierarchy?
 4. Are all user-provided strings exact—with any date+weekday conflict cross-checked and flagged before generating—and zero fabricated taglines, dates/weekdays, venues, URLs, CTA buttons, unauthorized logos, or props implying unsupported facts?
-5. Does the poster use vertical framing (`2:3`/`3:4` unless overridden) with a calm 40–55% negative-space copy field rather than centered text on a busy full-bleed scene?
+5. Does the poster use vertical framing (`2:3`/`3:4` unless overridden) with `>= 8–10%` clean safe margins around text and a calm 40–55% **atmospheric** copy field (part of the scene, not a dead flat void) rather than centered text on a busy full-bleed crowd/texture?
 6. Is the headline upright and free of slanted italics, `///` diagonal slashes, thin HUD brackets, and accent pill boxes?
 7. Have generic filler, contradictory styles, unnecessary decorations, and stock-image clichés been removed?
 8. When web/image search tools exist, were real-world subjects/venues/landmarks/products/public figures/recent events and specific icons/pictograms/emblems/symbol marks grounded via live retrieval—**and** was the chosen visual style selected by evaluating 2–3 live domain-authentic references with a brief *why* rationale (unless user-locked)? If no web tool exists, is `Live Retrieval: Unavailable` flagged honestly without pretending to have searched or guessing unverified details?
 9. Does word density, stroke weight, and headline scale match the target **viewing distance** (`~1 ft` phone feed vs. `1.5–3 ft` A4/A3 print vs. `3–10 ft` hallway/outdoor poster)?
+10. Did you include **1–2 earned, physically grounded dynamic effects** (natural tonal falloff, motivated light/rim glow, atmospheric depth layers, or tactile grain) rather than either sterile flat emptiness or gimmicky AI slop?
 
 If a check fails, revise the prompt before generating. Do not add every available option to a single design; use the smallest set of details that makes this particular result convincing.
 
@@ -650,7 +671,8 @@ This format applies ONLY to this specific project ([1-line subject & purpose]).
 New art direction (deliberately rebuilt):
 - Medium & visual style: [plain concrete description of new visual school, physical print/photo/type process, and surface feel].
 - Composition & negative space: [plain description of new grid, focal balance, generous breathing room, and hierarchy].
-- Palette & lighting: [perceptual pigment names only — zero hex codes — with strong figure-ground contrast and clear lighting].
+- Scene, atmosphere & dynamic effects: [grounded real-world environment readable even without text, layered depth, and 1–2 physically earned dynamic light/atmosphere cues—NOT a sterile flat empty background].
+- Palette & lighting: [perceptual pigment names only — zero hex codes — with strong figure-ground contrast and clear motivated lighting].
 - Typography: [headline style, supporting hierarchy, and clean uncluttered zone for smaller details].
 
 MUST explicitly use these elevation moves (derived from this image's context to make it stand out):
@@ -692,9 +714,9 @@ Activate whenever the user uploads **any** poster (PDIS-made or not) and asks to
 | :--- | :---: | :--- |
 | **Hierarchy & Readability** | `20` | Clear 3-tier order (Title > Context > Logistics); legible at phone-thumbnail scale; clean alignment |
 | **Contrast & Value Separation** | `20` | Crisp text-over-background separation (flag weak stacking or muddy mid-tones); clear figure-ground pop |
-| **Typography & Anti-Slop** | `20` | Upright intentional letterforms; free of slanted italics, `///` slashes, HUD brackets, accent pill boxes, pseudo-text, and the **6-Tell AI-Slop Scan** issues (Stage 8) |
+| **Typography & Anti-Slop** | `20` | Upright intentional letterforms; free of slanted italics, `///` slashes, HUD brackets, accent pill boxes, ribbon banners, pseudo-text, and the **7-Tell AI-Slop & Anti-Sterility Scan** issues (Stage 8) |
 | **Factual Integrity & Safety** | `15` | Spelling accuracy; no fabricated dates/wrong weekdays, fake URLs, fake CTA buttons, fake QR codes, or unauthorized logos *(mark `N/A — unverified source` where intent cannot be confirmed)* |
-| **Focal Impact & Composition** | `15` | 1 dominant focal anchor (`>= 3:1` scale edge), 2-second squint clarity, calm 40–55% copy field vs. crowded wallpaper |
+| **Focal Impact & Composition** | `15` | 1 dominant focal anchor (`>= 3:1` scale edge), **text-removed comprehension** (setting, mood & purpose remain clear without reading text), 2-second squint clarity, calm atmospheric 40–55% copy field (penalize both crowded wallpaper AND sterile empty voids) |
 | **Format & Aspect Fit** | `10` | Aspect ratio matches stated use (`2:3`/`3:4` print, `4:5` feed, `9:16` story, `16:9` banner) + safe margins |
 
 **Grade Bands:** `90–100` Print-Ready · `75–89` Strong (minor polish) · `60–74` Mixed (needs focused fixes) · `< 60` Rebuild Recommended (`Track R2: REDESIGN`).

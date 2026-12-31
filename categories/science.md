@@ -10,7 +10,7 @@
 - **Anti-triggers (-3):** If `software`, `coding`, `hackathon`, `api` dominate -> defer to `C06` (`technology.md`). If `school admission`, `exam prep`, `course` dominate -> defer to `C03` (`education.md`). If `cleanup`, `eco`, `tree planting` (activism/outdoors) dominate -> defer to `C28` (`nature.md`).
 
 ## 2. Sub-Genre Personalization Matrix *(pick ONE matching the prompt/image; override if user specifies)*
-- **Space / Astronomy / Observatory:** `PIPE-B` or `VS-10` technical precision, deep matte nocturnal ground (`CHR-05`/`CHR-08`/`CHR-09`) with **calm 45–55% dark copy field** opposing one crisp astronomical/hardware subject, upright grotesque + monospace specs (`TYPE-1`).
+- **Space / Astronomy / Observatory (Public Event):** `PIPE-B` editorial night photography or atmospheric illustration with real horizon/observatory depth, sparse realistic pinpoint stars, deep twilight-to-midnight sky fading into a **calm 45–55% upper dark copy field**, motivated warm practical light (lantern/dome slit glow) for welcoming warmth, and upright grotesque + monospace specs (`TYPE-1`, `CHR-05`/`CHR-08`/`CHR-09`). *(Use `VS-10` blueprint schematics only for technical/engineering talks or when requested.)*
 - **Research Talk / Colloquium / Scientific Paper:** `VS-01`/`VS-10`, `MED-A4` blueprint/schematic or clean Swiss modular grid (`COMP-4`), `CHR-06`/`CHR-08`.
 - **Natural History / Biology / Field Science:** `VS-04`/`VS-07`/`VS-08`, museum-label editorial restraint, honest specimen/diagram geometry, `CHR-01`/`CHR-03`/`CHR-07`.
 - **Public Science Day / Interactive Outreach:** `VS-01`/`VS-03`, approachable daylight or blueprint contrast, bold upright geometric clarity, `CHR-01`/`CHR-06`/`CHR-08`/`CHR-10`.

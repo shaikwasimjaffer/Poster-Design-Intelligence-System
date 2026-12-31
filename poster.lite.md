@@ -24,18 +24,19 @@ If the user attached this file with **no brief yet** or only a partial/vague req
 - **Viewing-Distance Readability:** Phone feed (`~1 ft`): `<= 15–22 words`, `>= 8:1` headline contrast, no disappearing hairlines. A4/A3 print (`1.5–3 ft`): full 3-tier grid (`>= 8%` safe margin + `3–5 mm` bleed). Hallway/outdoor (`3–10 ft`): `<= 18–25 words`, `>= 10:1` headline dominance, bold upright strokes.
 - **Zero Fabrication & Logo Guard:** NEVER invent dates/weekdays, venues, schedules, prices, `"Free Entry"`, URLs, CTA buttons (`"Register Now"`), QR codes, **generic filler taglines**, or **unauthorized official brand/agency logos**. Leave missing space calm and blank; ask once in chat for missing facts.
 - **Typography Bans (unless explicitly requested):** NO slanted/italic "action" or sci-fi headlines; NO diagonal slashes (`///`); NO thin HUD corner brackets (`[ ]`); NO loud accent pill boxes behind single headline words. Use **upright, flush-left type** with disciplined weight/scale contrast.
-- **Layout Rule:** Never stack centered headlines over a busy full-bleed photo/scene. Carve a **calm, low-detail 40–55% negative-space copy field** opposite the anchored subject.
+- **Layout & Atmosphere Rule (No Busy Mess, No Dead Void):** Never stack centered headlines over a busy full-bleed crowd/scene—AND never strip the poster into a sterile flat rectangle. Carve a **calm, low-frequency 40–55% atmospheric copy field** that still belongs to the real scene (quiet sky, soft natural tonal falloff, shadowed wall, or textured paper) opposite the grounded hero.
+- **Earned Context & Dynamic Effects (Anti-Sterility Lock):** *Text-Removed Test:* even with all words hidden, the image must still show what the event is, its real setting, and its audience mood (never a cold diagram on a blank solid color unless pure type/blueprint is requested). Use **1–2 physically earned dynamic effects** (natural dusk/horizon/stage tonal gradient, motivated lamp/rim light, realistic sparse atmosphere, layered depth, honest film/paper grain)—never neon purple-cyan fog, cartoon 4-point sparkles, ribbon banners, or fake dust overlays.
 - **Multilingual Safety:** Never alter diacritics/accents; honor RTL reading order (`Arabic`, `Hebrew`, `Urdu`, etc.); for dense/complex scripts likely to distort, reserve a clean band and output exact text for post-layout typesetting.
 - **Live Reference Retrieval (Anti-Memory-Staleness — Images, Icons & Style):** When tools are available, **search the web/images first** instead of relying on training memory: (1) ground real-world subjects, venues, landmarks, products, recent events, niche cultural details, and specific icons/pictograms/emblems/symbol marks, and (2) **research current/domain-fitting poster & design references to decide which visual style fits best** (compare 2–3 fitting directions and state briefly *why* the chosen style suits the subject, audience, and mood—unless the user already locked a style). Extract observable traits and principles (silhouette, stroke geometry, materials, palette, typography cadence, lighting) without copying copyrighted/watermarked assets or cloning unauthorized brand/app icons. If no web tool exists, mark `Live Retrieval: Unavailable` and do not pretend to have searched.
 
 ## 3. 6 EXPLICIT STANDOUT MOVES (APPLY EVERY TIME)
 From the identified context (never use vague words like `"epic"` or `"stunning"`), explicitly command the image model:
-1. **`FOCAL`** — 1 unmistakable hero subject/symbol (~35–55% of visual zone, `>= 3:1` scale over secondary items).
-2. **`LIGHT`** — 1 directional lighting or high-contrast value separation move (`raking daylight shadow`, `dark matte ground + rim edge`, or `flat opaque ink on uncoated stock`).
-3. **`STAGE`** — exact zone geometry (calm 40–55% copy field opposite hero, diagonal tension, or 25%+ archival margin).
-4. **`CRAFT`** — 2–3 physical material/process cues (paper tooth, ink edge, real material grain, cut-paper shadow).
-5. **`VOICE`** — upright display typography, `>= 6:1` headline-to-detail scale contrast, crisp readable metadata.
-6. **`ELEV`** — **exactly 1** restrained accent twist (signal-color rule, edge-crop break, oversized structural numeral/letter, or tonal plane shift).
+1. **`FOCAL`** — 1 unmistakable hero subject inside its real setting (~35–55% of visual zone, `>= 3:1` scale over secondary items).
+2. **`LIGHT`** — 1 motivated directional lighting / natural atmospheric falloff move (e.g., twilight-to-night gradient, warm practical lamp glow, rim-lit silhouette, or raking daylight shadow).
+3. **`STAGE`** — exact zone geometry (`>= 8–10%` safe margins + calm 40–55% atmospheric copy field opposing hero, diagonal tension, or 25%+ archival margin).
+4. **`CRAFT`** — 2–3 physical material/process cues (paper tooth, ink edge, film grain, real material texture, contact shadow).
+5. **`VOICE`** — upright display typography, `>= 6:1` headline-to-detail scale contrast, crisp readable metadata (max 2 font families).
+6. **`ELEV`** — **exactly 1** restrained accent twist (signal-color rule, edge-crop break, warm-vs-cool focal glint, or tonal plane shift).
 
 *2-Second Thumbnail Test:* Hero, headline, and mood must read instantly at phone-thumbnail scale.
 
