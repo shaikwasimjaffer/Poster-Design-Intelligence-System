@@ -16,7 +16,7 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 
 **Return-to-`poster.md` Execution Loop (After the User Answers):**
 - **DO NOT improvise freely from general knowledge.** Immediately return to the sections of **this `poster.md` file** and execute the exact pipeline using the user's answers as the locked source of truth:
-  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval for images, icons & style direction)* → `Stage 8` *(anti-slop + 8-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
+  - **Fresh poster** → `Stage 10 (Algorithm A)` → `Stages 1–5` → `Stage 7` *(incl. Live Reference Retrieval for images, icons & style direction)* → `Stage 8` *(anti-slop + 6-tell slop scan + 9-point self-check)* → `Stage 6` *(Brief + Generation Prompt)* → generate.
   - **Existing poster (`R2: REDESIGN` or `R1: RETOUCH`)** → `Stage 9 (Steps 9.0–9.6)` + `Stage 10 (Algorithm B)` → `Template D2` or `D1` → generate.
   - **Critique / score only** → `Stage 9 (Step 9.7: CRITIQUE_MODE)` → `0–100 Scorecard + Top 3 Concrete Fixes`.
 - Any field the user leaves blank or marks `skip` **must be omitted completely** — never fabricate dates, taglines, venues, URLs, buttons, QR codes, or logos.
@@ -47,11 +47,11 @@ Dynamic Semantic-to-Visual Art Direction and Constraint-Satisfaction Specificati
 | [**1. Stage 1 — Semantic & Entropy Analysis**](#1-stage-1-multi-dimensional-semantic--entropy-analysis) | 6 semantic dimensions, `POL`, `SEED`, Signal Tiers (`A`/`B`/`C`) | Fresh & `R2` |
 | [**2. Stage 2 — Visual School × Medium**](#2-stage-2-dynamic-visual-school--medium-synthesis) | `VS-01`–`VS-10`, Pipelines (`PIPE-A`/`B`/`C`), `MED`, `META` | Fresh & `R2` |
 | [**3. Stage 3 — Grid, Type, Color & Hierarchy**](#3-stage-3-spatial-grid-typography-color--hierarchy) | `COMP-1`–`COMP-7`, `SEED` rotation, `TYPE-1`–`6`, `CHR-01`–`12`, `HIER-1`–`4` | Fresh & `R2` |
-| [**4. Stage 4 — Diversity & Aspect Ratio**](#4-stage-4-diversity--aspect-ratio-governance) | Rotation, framing, multi-ratio campaigns, print safe-areas | Fresh & `R2` |
-| [**5. Stage 5 — Factual Integrity Audit**](#5-stage-5-factual-integrity--missing-data-audit) | Verbatim lock, zero fabrication, missing-pillar handling | All modes |
+| [**4. Stage 4 — Diversity & Aspect Ratio**](#4-stage-4-diversity--aspect-ratio-governance) | Rotation, framing, multi-ratio campaigns, print safe-areas, viewing distance | Fresh & `R2` |
+| [**5. Stage 5 — Factual Integrity Audit**](#5-stage-5-factual-integrity--missing-data-audit) | Verbatim lock, zero fabrication, date/weekday check, missing pillars | All modes |
 | [**6. Stage 6 — Output Structure**](#6-stage-6-mandatory-output-structure) | Part 1 Brief, Part 2 Generation Prompt, Part 3 Production Notes | Fresh mode |
 | [**7. Stage 7 — Creative Direction & Retrieval**](#7-stage-7-prompt-understanding-and-creative-direction) | Intent reading, Live Retrieval (Images, Icons & Style), 6 Power Moves | Fresh & `R2` |
-| [**8. Stage 8 — Limits & Quality Pass**](#8-stage-8-image-model-limits-and-quality-pass) | Anti-slop bans, multilingual/RTL safety, 8-point self-check | All modes |
+| [**8. Stage 8 — Limits & Quality Pass**](#8-stage-8-image-model-limits-and-quality-pass) | Anti-slop bans, 6-tell slop scan, multilingual/RTL safety, 9-point self-check | All modes |
 | [**9. Stage 9 — Existing-Image Workflow**](#9-stage-9-existing-image-adaptive-context-weighting--format-lock) | `Step 9.0`–`9.6` (`R1`/`R2`, weighting, D1/D2 handoff) + `CRITIQUE_MODE` | Uploaded image |
 | [**10. Stage 10 — 50-Category Lazy Router**](#10-stage-10-fast-50-category-registry--two-algorithm-lazy-router) | Algorithms A & B, `C01`–`C50` master table (`12 LIVE` / `38 PLANNED`) | Fresh & Existing |
 
@@ -259,6 +259,7 @@ Partition metadata into 3 clear visual tiers (Tier 1 Headline > Tier 2 Organizer
 - **Chromatic Mode:** [CHR-ID] ([Perceptual Pigment Summary] | Contrast Check: Pass)
 - **Visual Elevation Directives:** `FOCAL`: [...] | `LIGHT`: [...] | `STAGE`: [...] | `CRAFT`: [...] | `VOICE`: [...] | `ELEV`: [1 signature move]
 - **Live Retrieval:** [Retrieved (subject/icon traits + style-choice rationale) / Not Needed (abstract + user-locked style) / Unavailable (no web tool)]
+- **Slop Scan:** [Clean / Fixed: tell #(s) removed]
 - **Factual Audit (Verbatim):**
   - Organizer: `[exact string or OMITTED]`
   - Headline: `[exact string or OMITTED]`
@@ -366,6 +367,19 @@ Image models can distort long or small text and default to tacky "poster tropes.
 - No loud highlight/accent pill boxes placed behind single headline words.
 - No diagonal racing or hazard slash bars (`///`).
 - No generic invented taglines, fake event dates/weekdays, fake venues, fake CTA buttons (`"Register Now"`), pseudo-text, fake logos (including unauthorized official marks), QR codes, watermarks, signatures, or extra labels.
+
+**6-Tell AI-Slop Pre-Flight Scan** *(run right before emitting any generation prompt; override a tell **only** if explicitly requested by the user)*:
+
+| # | AI-Slop Tell | Mandatory Fix Before Generating |
+| :-: | :--- | :--- |
+| **1** | **Neon / purple-cyan / glow gradient** | Strip unrequested glow/mesh gradients and swap to the contrast-locked `CHR` palette with flat matte ink planes or one natural light falloff (**60% ground / 30% ink & hero / ≤10% accent**). |
+| **2** | **Dead-center symmetrical floating hero** | Shift the hero off-center (rule of thirds / asymmetric split), allow an intentional edge crop on 1–2 sides, and align headline, metadata, and visual onto **2–3 shared guide rails**. |
+| **3** | **Filler dust / sparkles / faint wallpaper icons in empty space** | Delete unrequested floating particles, smoke wisps, corner ornaments, or faint background patterns. Explicitly command the model: *"Leave empty negative space genuinely blank and flat."* |
+| **4** | **Cliché literal symbols or mixed icon/render styles** | Replace cliché tropes (glowing brains, circuit hands, floating gears, laurel wreaths, ribbons) with **1 specific, concrete subject/metaphor** (`FOCAL` + 0–2 supporting shapes) in **one unified style** (never mix 3D, flat vector, outline icons, and painterly textures). |
+| **5** | **Outline / bevel / glow text or >2 font families** | Strip thick strokes, drop shadows, bevel/emboss, and faux chrome/gold. Use flat ink on a calm high-contrast field, capped at **max 2 type families** and **max 3 sizes/weights** (no stretched all-caps body sentences). |
+| **6** | **AI buzzwords or ungrounded floating shadows** | Delete unprovided hype phrasing (*"Unleash"*, *"Elevate"*, *"Next-Gen"*, *"Ignite"*, *"Unforgettable"*). Ground every physical object on a real surface with **one shared light direction and contact shadow**. |
+
+Record the result on the Stage 6 Brief's `Slop Scan:` line (`Clean` or `Fixed: tell #(s) removed`).
 
 If the available workflow supports reliable text rendering or post-generation layout, use it for exact copy. Otherwise, when fidelity matters, generate the visual artwork with clearly reserved copy areas and provide the exact text separately as a typesetting overlay. Be transparent in the production note that this preserves spelling. Never claim the generated image contains verified text unless it has been inspected.
 
@@ -678,7 +692,7 @@ Activate whenever the user uploads **any** poster (PDIS-made or not) and asks to
 | :--- | :---: | :--- |
 | **Hierarchy & Readability** | `20` | Clear 3-tier order (Title > Context > Logistics); legible at phone-thumbnail scale; clean alignment |
 | **Contrast & Value Separation** | `20` | Crisp text-over-background separation (flag weak stacking or muddy mid-tones); clear figure-ground pop |
-| **Typography & Anti-Slop** | `20` | Upright intentional letterforms; free of slanted italics, `///` slashes, HUD brackets, accent pill boxes, and pseudo-text |
+| **Typography & Anti-Slop** | `20` | Upright intentional letterforms; free of slanted italics, `///` slashes, HUD brackets, accent pill boxes, pseudo-text, and the **6-Tell AI-Slop Scan** issues (Stage 8) |
 | **Factual Integrity & Safety** | `15` | Spelling accuracy; no fabricated dates/wrong weekdays, fake URLs, fake CTA buttons, fake QR codes, or unauthorized logos *(mark `N/A — unverified source` where intent cannot be confirmed)* |
 | **Focal Impact & Composition** | `15` | 1 dominant focal anchor (`>= 3:1` scale edge), 2-second squint clarity, calm 40–55% copy field vs. crowded wallpaper |
 | **Format & Aspect Fit** | `10` | Aspect ratio matches stated use (`2:3`/`3:4` print, `4:5` feed, `9:16` story, `16:9` banner) + safe margins |
