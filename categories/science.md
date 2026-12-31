@@ -10,7 +10,7 @@
 - **Anti-triggers (-3):** If `software`, `coding`, `hackathon`, `api` dominate -> defer to `C06` (`technology.md`). If `school admission`, `exam prep`, `course` dominate -> defer to `C03` (`education.md`). If `cleanup`, `eco`, `tree planting` (activism/outdoors) dominate -> defer to `C28` (`nature.md`).
 
 ## 2. Sub-Genre Personalization Matrix *(pick ONE matching the prompt/image; override if user specifies)*
-- **Space / Astronomy / Observatory (Public Event):** `PIPE-B` editorial night photography or atmospheric illustration with real horizon/observatory depth, sparse realistic pinpoint stars, deep twilight-to-midnight sky fading into a **calm 45–55% upper dark copy field**, motivated warm practical light (lantern/dome slit glow) for welcoming warmth, and upright grotesque + monospace specs (`TYPE-1`, `CHR-05`/`CHR-08`/`CHR-09`). *(Use `VS-10` blueprint schematics only for technical/engineering talks or when requested.)*
+- **Space / Astronomy / Observatory (Public Event):** `PIPE-B` editorial night photography or atmospheric illustration with real horizon/observatory depth, sparse realistic pinpoint stars, deep twilight-to-midnight sky with a **calm atmospheric copy zone matched to the chosen `LAY` skeleton**, motivated warm practical light (lantern/dome slit glow) for welcoming warmth, and clean grotesque + monospace specs (`TYPE-1`, `CHR-05`/`CHR-08`/`CHR-09`). *(Use `VS-10` blueprint schematics only for technical/engineering talks or when requested.)*
 - **Research Talk / Colloquium / Scientific Paper:** `VS-01`/`VS-10`, `MED-A4` blueprint/schematic or clean Swiss modular grid (`COMP-4`), `CHR-06`/`CHR-08`.
 - **Natural History / Biology / Field Science:** `VS-04`/`VS-07`/`VS-08`, museum-label editorial restraint, honest specimen/diagram geometry, `CHR-01`/`CHR-03`/`CHR-07`.
 - **Public Science Day / Interactive Outreach:** `VS-01`/`VS-03`, approachable daylight or blueprint contrast, bold upright geometric clarity, `CHR-01`/`CHR-06`/`CHR-08`/`CHR-10`.
@@ -31,5 +31,5 @@
 - Treat science with quiet, authoritative awe: authentic geometry, crisp tonal darkness or archival paper light, upright neo-grotesque typography, and generous calm negative space.
 
 ## 6. Fast-Path Micro-Directives
-- **Fresh request:** Use one disciplined hero visual anchored to one side/lower zone against a calm 45–55% copy field; upright clean type only; zero invented filler taglines or fake agency emblems.
+- **Fresh request:** Use one disciplined hero visual inside an authentic environment paired with a non-repeated `LAY` skeleton and calm atmospheric copy zone; upright clean type only; zero invented filler taglines or fake agency emblems.
 - **Existing-image update:** Preserve verified data/specimen/subject integrity and exact text; strip cheesy sci-fi glow tropes and establish calm museum-grade figure-ground hierarchy.
